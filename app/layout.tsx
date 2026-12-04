@@ -37,7 +37,8 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <body className="font-sans antialiased">
-          <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+          {/* Đã chuyển defaultTheme thành dark */}
+          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
             <FavoritesProvider>{children}</FavoritesProvider>
           </ThemeProvider>
           {process.env.NODE_ENV === 'production' && <Analytics />}
