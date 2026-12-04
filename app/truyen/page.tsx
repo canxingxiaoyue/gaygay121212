@@ -12,13 +12,13 @@ const VIEWS = {
   ongoing: {
     crumb: 'Trăng non',
     title: 'Trăng non 🌙',
-    desc: 'Những bộ truyện còn đang trên đường đến ngày trăng tròn.',
+    desc: 'Truyện chưa hoàn thành.',
     empty: 'Chưa có bộ truyện nào đang ra.',
   },
   completed: {
     crumb: 'Trăng tròn',
     title: 'Trăng tròn 🌕',
-    desc: 'Những bộ truyện đã hoàn thành, đọc một mạch không lo hụt hơi.',
+    desc: 'Những bộ truyện đã hoàn thành.',
     empty: 'Chưa có bộ truyện nào hoàn thành.',
   },
 } as const

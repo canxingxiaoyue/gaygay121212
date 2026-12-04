@@ -37,10 +37,10 @@ export function ReaderToolbar({
   containerWidth,
   setContainerWidth,
 }: ReaderToolbarProps) {
+  const isLam = readerTheme === 'lam'
+
   return (
-    // ĐỆM PHÍM CHỨC NĂNG FLOATING CỐ ĐỊNH GÓC DƯỚI
     <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-3 font-cute-quicksand">
-      {/* Nhúng mã tải font chữ Comfortaa và Quicksand mượt mà đồng bộ trực tiếp */}
       <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Quicksand:wght@500;600;700&display=swap');
         .font-cute-quicksand {
@@ -51,23 +51,30 @@ export function ReaderToolbar({
         }
       `}} />
 
-      {/* 🌟 CARD CHỈNH SỬA GIAO DIỆN CONCEPT MOON CAT (ĐÃ ĐƯỢC CHỐNG LỖI CẮT CHỮ TRÊN MỌI THIẾT BỊ) [1, 3] */}
+      {/* 🌟 LỚP 3: SIDEBAR BÊN PHẢI (#E5EFF8 KHI CHỌN MÈO LAM) */}
       {settingsOpen && (
         <div className={cn(
           "relative w-[290px] sm:w-[320px] p-5.5 rounded-[22px] border shadow-md flex flex-col gap-4 animate-in slide-in-from-bottom-2 fade-in duration-200 overflow-hidden",
-          THEME_MAPPING[readerTheme]?.container
+          THEME_MAPPING[readerTheme]?.sidebar || THEME_MAPPING[readerTheme]?.container
         )}>
           {/* Tiêu đề góc đọc của mèo */}
-          <div className="flex items-center gap-1.5 pb-2.5 border-b border-stone-200/40 dark:border-stone-850/40">
-            <span className="text-sm font-bold text-stone-800 dark:text-stone-200 font-cute-comfortaa flex items-center gap-1.5">
+          <div className={cn(
+            "flex items-center gap-1.5 pb-2.5 border-b",
+            isLam ? "border-[#C5D8E9]" : "border-stone-200/40 dark:border-stone-850/40"
+          )}>
+            <span className={cn(
+              "text-sm font-bold font-cute-comfortaa flex items-center gap-1.5",
+              isLam ? "text-[#304B65]" : "text-stone-800 dark:text-stone-200"
+            )}>
               🌙 Góc đọc của mèo
             </span>
           </div>
 
-          {/* Lựa chọn companion (Theme chuyển đổi mượt mà) */}
+          {/* Lựa chọn theme (Nút không chọn dùng xanh trắng sáng #F2F7FC, xóa sạch màu kem) */}
           <div className="grid grid-cols-3 gap-1.5">
-            {Object.entries(THEME_MAPPING).map(([key, value]) => {
+            {Object.entries(THEME_MAPPING).map(([key, value], index, all) => {
               const active = readerTheme === key
+              const spanFullRow = index === all.length - 1 && all.length % 3 === 1
               return (
                 <Button
                   key={key}
@@ -75,31 +82,38 @@ export function ReaderToolbar({
                   size="sm"
                   onClick={() => setReaderTheme(key)}
                   className={cn(
-                    "h-9 rounded-full text-[9px] sm:text-[10px] border !px-1 select-none flex items-center justify-center font-bold tracking-tighter relative transition-all duration-200 group active:scale-95 shadow-sm w-full", // 🌟 SỬA: Đã thêm !px-1 để ghi đè triệt để padding của shadcn button [MỚI]
+                    "h-9 rounded-full text-[9px] sm:text-[10px] border !px-1 select-none flex items-center justify-center font-bold tracking-tighter relative transition-all duration-200 group active:scale-95 shadow-sm w-full",
+                    spanFullRow && "col-span-3",
                     active 
                       ? cn(value.activeItem, value.accentBorder, "border-2 scale-[1.02] shadow-[0_2px_8px_rgba(0,0,0,0.03)]") 
-                      : "border-stone-250/50 hover:border-stone-400/50 bg-stone-50/10 text-stone-600 dark:border-stone-850 dark:hover:bg-stone-800 dark:text-stone-300 dark:hover:text-stone-100"
+                      : isLam
+                        ? "bg-[#F2F7FC] border-[#C5D8E9] text-[#34495E] hover:bg-[#DCEAF6] hover:border-[#669ACB] hover:text-[#304B65]"
+                        : "border-stone-250/50 hover:border-stone-400/50 bg-stone-50/10 text-stone-600 dark:border-stone-850 dark:hover:bg-stone-800 dark:text-stone-300 dark:hover:text-stone-100"
                   )}
                 >
-                  {/* 🌟 SỬA: Xóa bỏ hoàn toàn class truncate, thay thế bằng whitespace-nowrap để gỡ bỏ vĩnh viễn dấu ba chấm lửng lơ [MỚI] */}
                   <span className="z-10 whitespace-nowrap text-[9px] sm:text-[9.5px] tracking-tighter">
                     {value.name}
                   </span>
-                  {/* Ngôi sao nhỏ xuất hiện khi hover bé mèo */}
                   <span className="absolute top-1 right-1 text-[7px] opacity-0 group-hover:opacity-40 transition-opacity pointer-events-none">✦</span>
                 </Button>
               )
             })}
           </div>
 
-          {/* DIVIDER CHÒM SAO OPACITY THẤP */}
-          <div className="flex items-center justify-center text-[9px] opacity-[0.15] select-none pointer-events-none py-0.5 text-stone-400 dark:text-stone-500">
+          {/* DIVIDER CHÒM SAO */}
+          <div className={cn(
+            "flex items-center justify-center text-[9px] select-none pointer-events-none py-0.5",
+            isLam ? "text-[#669ACB] opacity-50" : "opacity-[0.15] text-stone-400 dark:text-stone-500"
+          )}>
             ⋆ ────── ☾ ────── ⋆
           </div>
 
           {/* Tiêu đề tùy chỉnh chữ */}
           <div className="flex items-center gap-1.5 pb-1">
-            <span className="text-xs font-bold text-stone-800 dark:text-stone-200 font-cute-comfortaa flex items-center gap-1.5">
+            <span className={cn(
+              "text-xs font-bold font-cute-comfortaa flex items-center gap-1.5",
+              isLam ? "text-[#304B65]" : "text-stone-800 dark:text-stone-200"
+            )}>
               📖 Tùy chỉnh chữ
             </span>
           </div>
@@ -107,24 +121,42 @@ export function ReaderToolbar({
           {/* Các nút căn chỉnh tinh tế */}
           <div className="space-y-3 font-cute-quicksand">
             {/* Cỡ chữ */}
-            <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
+            <div className={cn(
+              "flex items-center justify-between text-xs",
+              isLam ? "text-[#6D8298]" : "text-stone-500 dark:text-stone-400"
+            )}>
               <span className="font-semibold tracking-wider">Cỡ chữ:</span>
               <div className="flex items-center gap-2.5">
                 <Button
                   variant="outline"
                   size="icon"
                   onClick={() => setFontSize(prev => Math.max(12, prev - 1))}
-                  className="size-8 rounded-full flex items-center justify-center hover:text-amber-800 dark:hover:text-amber-400 border-stone-250/60 dark:border-stone-850 transition-colors relative group active:scale-95"
+                  className={cn(
+                    "size-8 rounded-full flex items-center justify-center transition-colors relative group active:scale-95",
+                    isLam
+                      ? "bg-[#F2F7FC] border-[#C5D8E9] text-[#304B65] hover:bg-[#669ACB] hover:text-white hover:border-[#669ACB]"
+                      : "hover:text-amber-800 dark:hover:text-amber-400 border-stone-250/60 dark:border-stone-850"
+                  )}
                 >
                   <Minus className="size-2.5 shrink-0" />
                   <span className="absolute -top-4 text-[7px] opacity-0 group-hover:opacity-60 transition-opacity">✦</span>
                 </Button>
-                <span className="font-bold min-w-[20px] text-center text-[13px] text-stone-700 dark:text-stone-300">{fontSize}</span>
+                <span className={cn(
+                  "font-bold min-w-[20px] text-center text-[13px]",
+                  isLam ? "text-[#304B65]" : "text-stone-700 dark:text-stone-300"
+                )}>
+                  {fontSize}
+                </span>
                 <Button
                   variant="outline"
                   size="icon"
                   onClick={() => setFontSize(prev => Math.min(30, prev + 1))}
-                  className="size-8 rounded-full flex items-center justify-center hover:text-amber-800 dark:hover:text-amber-400 border-stone-250/60 dark:border-stone-850 transition-colors relative group active:scale-95"
+                  className={cn(
+                    "size-8 rounded-full flex items-center justify-center transition-colors relative group active:scale-95",
+                    isLam
+                      ? "bg-[#F2F7FC] border-[#C5D8E9] text-[#304B65] hover:bg-[#669ACB] hover:text-white hover:border-[#669ACB]"
+                      : "hover:text-amber-800 dark:hover:text-amber-400 border-stone-250/60 dark:border-stone-850"
+                  )}
                 >
                   <Plus className="size-2.5 shrink-0" />
                   <span className="absolute -top-4 text-[7px] opacity-0 group-hover:opacity-60 transition-opacity">🐾</span>
@@ -132,17 +164,37 @@ export function ReaderToolbar({
               </div>
             </div>
 
-            {/* Font chữ sạch sẽ, áp dụng trực tiếp font để render tên */}
-            <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
+            {/* Font chữ */}
+            <div className={cn(
+              "flex items-center justify-between text-xs",
+              isLam ? "text-[#6D8298]" : "text-stone-500 dark:text-stone-400"
+            )}>
               <span className="font-semibold tracking-wider">Font chữ:</span>
               <Select value={fontFamily} onValueChange={setFontFamily}>
-                <SelectTrigger className="w-[130px] sm:w-[155px] h-8.5 rounded-full text-xs font-semibold focus:ring-0 border-stone-250/60 dark:border-stone-850 bg-stone-50/10 hover:bg-stone-100/50">
+                <SelectTrigger className={cn(
+                  "w-[130px] sm:w-[155px] h-8.5 rounded-full text-xs font-semibold focus:ring-0",
+                  isLam
+                    ? "bg-[#F2F7FC] border-[#C5D8E9] text-[#304B65] hover:bg-[#DCEAF6]/60"
+                    : "border-stone-250/60 dark:border-stone-850 bg-stone-50/10 hover:bg-stone-100/50"
+                )}>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="z-[110] font-cute-quicksand">
+                <SelectContent className={cn(
+                  "z-[110] font-cute-quicksand",
+                  isLam && "bg-[#F2F7FC] border-[#C5D8E9] text-[#34495E]"
+                )}>
                   {Object.entries(FONT_MAPPING).map(([key, value]) => (
-                    <SelectItem key={key} value={key} className="cursor-pointer">
-                      <span style={{ fontFamily: value }} className="text-[12px]">{key.charAt(0).toUpperCase() + key.slice(1)}</span>
+                    <SelectItem 
+                      key={key} 
+                      value={key} 
+                      className={cn(
+                        "cursor-pointer",
+                        isLam && "focus:bg-[#DCEAF6] focus:text-[#304B65]"
+                      )}
+                    >
+                      <span style={{ fontFamily: value }} className="text-[12px]">
+                        {key.charAt(0).toUpperCase() + key.slice(1)}
+                      </span>
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -150,7 +202,10 @@ export function ReaderToolbar({
             </div>
 
             {/* Khoảng dòng */}
-            <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
+            <div className={cn(
+              "flex items-center justify-between text-xs",
+              isLam ? "text-[#6D8298]" : "text-stone-500 dark:text-stone-400"
+            )}>
               <span className="font-semibold tracking-wider">Khoảng dòng:</span>
               <div className="flex gap-1.5">
                 {['normal', 'relaxed', 'loose'].map((v) => {
@@ -164,7 +219,9 @@ export function ReaderToolbar({
                         "h-7 px-3 text-[10.5px] rounded-full font-semibold border active:scale-95 transition-all duration-150",
                         active 
                           ? THEME_MAPPING[readerTheme]?.activeSelection 
-                          : "border-stone-250/60 hover:bg-stone-100/50 dark:border-stone-850 text-stone-500 dark:text-stone-400"
+                          : isLam
+                            ? "bg-[#F2F7FC] border-[#C5D8E9] text-[#6D8298] hover:bg-[#DCEAF6] hover:text-[#304B65] hover:border-[#669ACB]"
+                            : "border-stone-250/60 hover:bg-stone-100/50 dark:border-stone-850 text-stone-500 dark:text-stone-400"
                       )}
                     >
                       {v === 'normal' ? 'Hẹp' : v === 'relaxed' ? 'Vừa' : 'Rộng'}
@@ -175,7 +232,10 @@ export function ReaderToolbar({
             </div>
 
             {/* Chiều rộng */}
-            <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
+            <div className={cn(
+              "flex items-center justify-between text-xs",
+              isLam ? "text-[#6D8298]" : "text-stone-500 dark:text-stone-400"
+            )}>
               <span className="font-semibold tracking-wider">Chiều rộng:</span>
               <div className="flex gap-1.5">
                 {['xl', '2xl', '3xl'].map((v) => {
@@ -189,7 +249,9 @@ export function ReaderToolbar({
                         "h-7 px-3 text-[10.5px] rounded-full font-semibold border active:scale-95 transition-all duration-150",
                         active 
                           ? THEME_MAPPING[readerTheme]?.activeSelection 
-                          : "border-stone-250/60 hover:bg-stone-100/50 dark:border-stone-850 text-stone-500 dark:text-stone-400"
+                          : isLam
+                            ? "bg-[#F2F7FC] border-[#C5D8E9] text-[#6D8298] hover:bg-[#DCEAF6] hover:text-[#304B65] hover:border-[#669ACB]"
+                            : "border-stone-250/60 hover:bg-stone-100/50 dark:border-stone-850 text-stone-500 dark:text-stone-400"
                       )}
                     >
                       {v === 'xl' ? 'Hẹp' : v === '2xl' ? 'Vừa' : 'Rộng'}
@@ -202,12 +264,17 @@ export function ReaderToolbar({
         </div>
       )}
 
-      {/* Nút cài đặt trôi nổi duy nhất ở góc dưới phải */}
+      {/* Nút cài đặt trôi nổi góc dưới phải */}
       <Button
         onClick={() => setSettingsOpen(!settingsOpen)}
         variant="outline"
         size="icon"
-        className="h-11 w-11 rounded-full border border-stone-200 dark:border-stone-800 hover:bg-[#F4EEE6] dark:hover:bg-stone-800 text-stone-600 hover:text-[#5C3D2E] dark:text-stone-400 dark:hover:text-stone-100 shadow-lg active:scale-95 transition-all"
+        className={cn(
+          "h-11 w-11 rounded-full border shadow-lg active:scale-95 transition-all",
+          isLam
+            ? "bg-[#E5EFF8] border-[#C5D8E9] text-[#304B65] hover:bg-[#669ACB] hover:text-white hover:border-[#669ACB]"
+            : "border-stone-200 dark:border-stone-800 hover:bg-[#F4EEE6] dark:hover:bg-stone-800 text-stone-600 hover:text-[#5C3D2E] dark:text-stone-400 dark:hover:text-stone-100"
+        )}
         title="Góc cài đặt đọc"
       >
         <SlidersHorizontal className="size-4.5" />

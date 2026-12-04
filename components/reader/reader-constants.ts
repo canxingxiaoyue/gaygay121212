@@ -8,16 +8,37 @@ export const FONT_MAPPING: Record<string, string> = {
   literata: "'Literata', serif",
 }
 
+// Theme đọc mặc định, gắn liền với theme Sáng của trang
+export const DEFAULT_LIGHT_READER_THEME = "lam"
+
 export const THEME_MAPPING: Record<string, { 
   name: string; 
-  container: string; 
-  text: string; 
+  page?: string;     // 🌟 Lớp 1: Nền toàn trang
+  container: string; // 🌟 Lớp 2: Khung đọc truyện chính
+  sidebar?: string;  // 🌟 Lớp 3: Khung sidebar bên phải
+  title?: string;    // 🌟 Màu tiêu đề
+  muted?: string;    // 🌟 Màu chữ phụ
+  text: string;      // 🌟 Màu nội dung
   badge: string; 
   navBtn: string; 
   activeItem: string;
   accentBorder: string;
   activeSelection: string;
 }> = {
+  lam: {
+    name: "💙 Mèo Lam",
+    page: "bg-[#DCEAF6]",
+    container: "bg-[#F2F7FC] border-[#C5D8E9] shadow-[0_10px_30px_rgba(48,75,101,0.08)]",
+    sidebar: "bg-[#E5EFF8] border-[#C5D8E9] shadow-[0_12px_32px_rgba(48,75,101,0.12)]",
+    title: "text-[#304B65]",
+    text: "text-[#34495E]",
+    muted: "text-[#6D8298]",
+    badge: "bg-[#669ACB] text-white border-[#F2F7FC]",
+    navBtn: "border-[#C5D8E9] bg-[#F2F7FC] text-[#304B65] hover:bg-[#E5EFF8] hover:border-[#4F83B7] hover:text-[#4F83B7] transition-colors",
+    activeItem: "bg-[#C8DDF1] text-[#304B65] font-bold",
+    accentBorder: "border-[#669ACB] shadow-[0_0_12px_rgba(102,154,203,0.28)]",
+    activeSelection: "bg-[#669ACB] border-[#669ACB] text-white hover:bg-[#4F83B7] hover:border-[#4F83B7] hover:text-white"
+  },
   light: {
     name: "🤍 Mèo Trắng",
     container: "bg-[#FFFDFB] dark:bg-stone-900 border-stone-200/60 dark:border-stone-850",
@@ -81,6 +102,7 @@ export const THEME_MAPPING: Record<string, {
 }
 
 export const KLEIN_BTN_THEME: Record<string, string> = {
+  lam: "bg-[#E5EFF8] border-[#C5D8E9] hover:bg-[#D2E3F3] hover:border-[#669ACB] text-[#304B65]",
   light: "bg-[#F4EEE6] border-[#E5D8C8] hover:bg-[#EADBCE] text-[#5C3D2E]",
   dark: "bg-stone-850/80 border-stone-800 hover:bg-stone-800 text-[#efebe9]",
   sepia: "bg-[#EADBC8]/70 border-[#DEC4B0] hover:bg-[#DEC4B0] text-[#5C3D2E]",
@@ -90,6 +112,24 @@ export const KLEIN_BTN_THEME: Record<string, string> = {
 }
 
 export const POPUP_THEME_MAPPING: Record<string, any> = {
+  lam: {
+    container: "bg-[#F2F7FC] text-[#34495E] border-[#C5D8E9] shadow-[0_20px_50px_rgba(48,75,101,0.15)]",
+    quote: "bg-[#E5EFF8]/70 border-[#C5D8E9]/60 text-[#304B65]/80",
+    input: "border-[#C5D8E9] bg-[#F2F7FC] text-[#34495E] focus-visible:ring-[#669ACB]",
+    text: "text-[#34495E]",
+    button: "hover:bg-[#E5EFF8] text-[#304B65]",
+    reactionBg: "bg-[#E5EFF8]/60 border-[#C5D8E9]/60",
+    activeEmoji: "bg-[#669ACB] border-[#669ACB] text-white shadow-[0_0_15px_rgba(102,154,203,0.3)] scale-[1.03]",
+    sendBtn: "bg-[#669ACB] hover:bg-[#4F83B7] text-white shadow-[0_4px_10px_rgba(102,154,203,0.18)]",
+    close: "text-[#6D8298] hover:text-[#304B65]",
+    fallback: "bg-[#E5EFF8] text-[#304B65]",
+    activeBadge: "bg-[#F2F7FC] text-[#669ACB] border-[#C5D8E9]",
+    inactiveBadge: "bg-[#E5EFF8]/60 text-[#6D8298] border-[#C5D8E9]/50",
+    threadBorder: "border-[#C5D8E9]/80",
+    imgBtn: "hover:bg-[#E5EFF8] hover:border-[#669ACB]",
+    actionBtn: "text-[#6D8298] hover:text-[#304B65] hover:bg-[#669ACB]/10 active:bg-[#669ACB]/15",
+    footprintText: "text-[#6D8298]/60 drop-shadow-[0_0_8px_rgba(48,75,101,0.2)]"
+  },
   light: {
     container: "bg-[#FFFDFB] text-stone-900 border-stone-200/60 dark:border-stone-850",
     quote: "bg-[#F4EEE6]/50 border-[#E5D8C8]/40 text-stone-500",
@@ -192,7 +232,7 @@ export const POPUP_THEME_MAPPING: Record<string, any> = {
     close: "text-[#632B30]/50 hover:text-[#632B30]",
     fallback: "bg-[#F9E2E5] text-[#632B30]",
     activeBadge: "bg-[#FDF0F2] text-[#632B30] border-[#F5D6D8]/60",
-    inactiveBadge: "bg-[#F9E2E5]/50 text-[#632B30]/60 border-[#F9E2E5]/40",
+    inactiveBadge: "bg-[#F9E2E5]/50 text-[#632B30]/60 border-[#F5D6D8]/40",
     threadBorder: "border-[#F5D6D8]/70",
     imgBtn: "hover:bg-[#F9E2E5] hover:border-[#EDCCD2]",
     actionBtn: "text-[#632B30]/60 hover:text-[#632B30] hover:bg-[#632B30]/10 active:bg-[#632B30]/15",
@@ -200,7 +240,6 @@ export const POPUP_THEME_MAPPING: Record<string, any> = {
   }
 }
 
-// 🌟 ĐÃ CẬP NHẬT: Thêm đầy đủ 7 nhãn dán mèo Klein mới của bạn vào danh sách hệ thống [MỚI]
 export const KLEIN_STICKERS = [
   { id: 'blink', file: 'Kleinblink.jpg', label: 'Lấp lánh' },
   { id: 'canloi', file: 'Kleincanloi.jpg', label: 'Cạn lời' },

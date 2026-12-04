@@ -10,8 +10,7 @@ import { Button } from '@/components/ui/button'
 import { useApp } from '@/components/favorites-provider'
 import type { Chapter, Story } from '@/lib/stories'
 
-// Imports hằng số và các tệp bóc tách con [MỚI]
-import { FONT_MAPPING, THEME_MAPPING, KLEIN_BTN_THEME, POPUP_THEME_MAPPING, KLEIN_STICKERS } from './reader-constants'
+import { FONT_MAPPING, THEME_MAPPING, KLEIN_BTN_THEME, POPUP_THEME_MAPPING, KLEIN_STICKERS, DEFAULT_LIGHT_READER_THEME } from './reader-constants'
 import { ReaderNav } from './reader-nav'
 import { ReaderToolbar } from './reader-toolbar'
 import { AdminEditor } from './admin-editor'
@@ -29,7 +28,6 @@ import {
 } from '@/app/actions/paragraph-comments'
 import { cn } from '@/lib/utils'
 
-// HÀM ĐẾM TỪ
 function countWords(html: string) {
   const cleanText = html.replace(/<\/?[^>]+(>|$)/g, "").trim()
   return cleanText === "" ? 0 : cleanText.split(/\s+/).length
@@ -65,8 +63,8 @@ export function ChapterReader({
   const [fontFamily, setFontFamily] = useState<string>('serif')
   const [lineHeight, setLineHeight] = useState<string>('loose')
   const [containerWidth, setContainerWidth] = useState<string>('2xl')
-  const [readerTheme, setReaderTheme] = useState<string>('light')
-  const [mounted, setMounted] = useState(false) // 🌟 Thêm dòng này để theo dõi mount
+  const [readerTheme, setReaderTheme] = useState<string>(DEFAULT_LIGHT_READER_THEME)
+  const [mounted, setMounted] = useState(false)
 
   const [isSpeaking, setIsSpeaking] = useState(false)
   const [paraCommentOpen, setParaCommentOpen] = useState(false)
@@ -83,12 +81,10 @@ export function ChapterReader({
   const [editingCommentId, setEditingCommentId] = useState<number | null>(null)
   const [editingCommentText, setEditingCommentText] = useState('')
 
-  // States dành cho phản hồi lồng nhau
   const [replyingToId, setReplyingToId] = useState<number | null>(null)
   const [replyText, setReplyText] = useState('')
   const [expandedCommentIds, setExpandedCommentIds] = useState<number[]>([])
 
-  // States phục vụ bình luận chân trang chương
   const [chapterComments, setChapterComments] = useState<any[]>([])
   const [isLoadingChapterComments, setIsLoadingChapterComments] = useState(false)
   const [chapterCommentText, setChapterCommentText] = useState('')
@@ -105,16 +101,15 @@ export function ChapterReader({
   const [history, setHistory] = useState<{ timestamp: number; title: string; content: string; wordCount: number }[]>([])
   const [historyOpen, setHistoryOpen] = useState(false)
 
-  // State lưu số lượng bình luận cho mỗi đoạn văn
   const [paraCommentCounts, setParaCommentCounts] = useState<Record<number, number>>({})
 
-  // KHÔI PHỤC MENU CHUỘT PHẢI SOẠO THẢO ADMIN
   const [contextMenuVisible, setContextMenuVisible] = useState(false)
   const [contextMenuPosition, setContextMenuPosition] = useState({ top: 0, left: 0 })
 
   const total = story.chapters.length
   const hasPrev = chapter.number > 1
   const hasNext = chapter.number < total
+  const isLam = readerTheme === 'lam'
 
   useEffect(() => {
     recordReading(story.slug, chapter.number)
@@ -132,7 +127,6 @@ export function ChapterReader({
     savedRangeRef.current = null
   }, [story.slug, chapter.number])
 
-  // 🌟 KHỞI TẠO TẢI SỐ LƯỢNG BÌNH LUẬN TRÊN MỖI ĐOẠN VĂN
   const loadCommentCounts = async () => {
     try {
       const counts = await getChapterParagraphCommentCounts(story.slug, chapter.number)
@@ -168,12 +162,17 @@ export function ChapterReader({
     if (savedContainerWidth) setContainerWidth(savedContainerWidth)
     const savedReaderTheme = window.localStorage.getItem('qt_readertheme')
     if (savedReaderTheme) {
-      setReaderTheme(savedReaderTheme)
+      if (savedReaderTheme === 'light' && !window.localStorage.getItem('qt_readertheme_v2')) {
+        setReaderTheme(DEFAULT_LIGHT_READER_THEME)
+        window.localStorage.setItem('qt_readertheme', DEFAULT_LIGHT_READER_THEME)
+      } else if (THEME_MAPPING[savedReaderTheme]) {
+        setReaderTheme(savedReaderTheme)
+      }
     }
-    setMounted(true) // 🌟 Gán mounted thành true khi Client đã nạp xong hoàn toàn
+    window.localStorage.setItem('qt_readertheme_v2', '1')
+    setMounted(true)
   }, [setTheme])
 
-  // 🌟 ĐỒNG BỘ GIỮA THEME HỆ THỐNG (HEADER) VÀ GIAO DIỆN ĐỌC TRUYỆN (TOOLBAR)
   useEffect(() => {
     if (!mounted) return
     if (theme === 'dark') {
@@ -183,11 +182,24 @@ export function ChapterReader({
       }
     } else if (theme === 'light') {
       if (readerTheme === 'dark') {
-        setReaderTheme('light')
-        window.localStorage.setItem('qt_readertheme', 'light')
+        setReaderTheme(DEFAULT_LIGHT_READER_THEME)
+        window.localStorage.setItem('qt_readertheme', DEFAULT_LIGHT_READER_THEME)
       }
     }
   }, [theme, mounted, readerTheme])
+
+  // 🌟 ĐỒNG BỘ MÀU NỀN TOÀN TRANG (BODY) KHI BẬT THEME MÈO LAM (CHỐNG LỘ MÀU KEM KHI CUỘN)
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    if (readerTheme === 'lam') {
+      document.body.style.backgroundColor = '#DCEAF6'
+    } else {
+      document.body.style.backgroundColor = ''
+    }
+    return () => {
+      document.body.style.backgroundColor = ''
+    }
+  }, [readerTheme])
 
   const changeFontSize = (newSize: number) => {
     setFontSize(newSize)
@@ -333,7 +345,6 @@ export function ChapterReader({
     setIsSpeaking(true)
   }
 
-  // 🌟 ĐÃ KHÔI PHỤC DUY NHẤT 1 HÀM goTo Ở ĐÂY
   function goTo(n: number) {
     router.push(`/truyen/${story.slug}/${n}`)
   }
@@ -354,7 +365,6 @@ export function ChapterReader({
     setIsSaving(false)
   }
 
-  // CÁC HÀM XỬ LÝ CHUỘT VÀ MENU CỦA EDITOR
   function saveCursorPosition() {
     const selection = window.getSelection()
     if (selection && selection.rangeCount > 0) {
@@ -362,7 +372,6 @@ export function ChapterReader({
     }
   }
 
-  // 🌟 HÀM KHÔI PHỤC VỊ TRÍ CON TRỎ (ĐÃ SỬA CHỐNG LỖI)
   function restoreCursorPosition() {
     const editor = editorRef.current
     if (editor) {
@@ -450,9 +459,9 @@ export function ChapterReader({
       alert("Sự cố tải ảnh!")
       cleanMarker(); setIsUploading(false)
     } finally {
-    if (fileInputRef.current) fileInputRef.current.value = ""
+      if (fileInputRef.current) fileInputRef.current.value = ""
+    }
   }
-}
 
   const handleEditorInput = (html: string) => {
     setEditorHtml(html)
@@ -572,7 +581,6 @@ export function ChapterReader({
     } catch (e) { console.error(e) } finally { setIsSending(false) }
   }
 
-  // 🌟 DÙNG HÀM TẢI ẢNH MỚI CHO NGƯỜI DÙNG (BỎ CHECK ADMIN)
   const handleCommentImageUploadGeneral = async (e: React.ChangeEvent<HTMLInputElement>, isChapterArea: boolean) => {
     const file = e.target.files?.[0]
     if (!file) return
@@ -616,7 +624,6 @@ export function ChapterReader({
     }
   }
 
-  // 🌟 KHỞI TẠO DUY NHẤT 1 HÀM handleStickerClick TRÊN MÁY BẢO VỆ CHỐNG TRÀN SỐ INT [MỚI]
   const handleStickerClick = async (stickerId: string) => {
     if (!isSignedIn || !user) {
       alert("Vui lòng đăng nhập!")
@@ -648,7 +655,7 @@ export function ChapterReader({
         return (idParts[1] || '').split(' ||AVATAR_URL||:')[0] === user.id && comm.reaction === stickerId
       })
       if (existing) {
-        if (existing.id < 0) return // 🌟 PHÒNG VỆ: Tránh gửi ID âm tạm thời của client lên database gây lỗi tràn số INT!
+        if (existing.id < 0) return
         const res = await deleteParagraphComment(existing.id)
         if (!res.success) { 
           setParaComments(previousComments)
@@ -753,12 +760,18 @@ export function ChapterReader({
 
   return (
     <div className="relative">
-      {/* MÀNG TÀNG HÌNH MENU CHUỘT PHẢI ĐÃ KHÔI PHỤC */}
+      {/* 🌟 LỚP 1: NỀN TOÀN TRANG XANH LAM PASTEL (#DCEAF6) CHO MÈO LAM (CHỐNG SÓT NỀN KEM 2 BÊN) */}
+      {isLam && (
+        <div 
+          className="fixed inset-0 z-0 pointer-events-none bg-[#DCEAF6] transition-colors duration-300" 
+          aria-hidden="true" 
+        />
+      )}
+
       {contextMenuVisible && (
         <div className="fixed inset-0 z-[85]" onClick={() => setContextMenuVisible(false)} onContextMenu={(e) => { e.preventDefault(); setContextMenuVisible(false) }} />
       )}
 
-      {/* MENU CHUỘT PHẢI CỦA TRÌNH SOẠN THẢO ĐÃ KHÔI PHỤC */}
       {contextMenuVisible && (
         <div onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.stopPropagation()} className="fixed z-[95] flex flex-col bg-stone-950 text-stone-100 py-1.5 rounded-xl shadow-2xl border border-stone-800 w-52 text-sm font-sans" style={{ top: `${contextMenuPosition.top}px`, left: `${contextMenuPosition.left}px` }}>
           <button type="button" onClick={() => { restoreCursorPosition(); document.execCommand('insertHTML', false, '<span id="MAGIC_MARKER"></span>'); fileInputRef.current?.click(); setContextMenuVisible(false) }} className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-stone-900 text-left w-full text-amber-400 font-semibold">
@@ -774,7 +787,6 @@ export function ChapterReader({
         </div>
       )}
 
-      {/* Nút trái tim + bảng cài đặt giao diện đọc — cố định góc dưới phải viewport */}
       <ReaderToolbar
         settingsOpen={settingsOpen}
         setSettingsOpen={setSettingsOpen}
@@ -792,8 +804,8 @@ export function ChapterReader({
         setContainerWidth={changeContainerWidth}
       />
 
-      {/* THIẾT LẬP LỚP BỌC FLEX ĐỂ ÉP KHUNG LUÔN CÂN GIỮA TUYỆT ĐỐI TRÊN MỌI THIẾT BỊ */}
-      <div className="relative w-full flex flex-col items-center justify-center">
+      {/* 🌟 LỚP 2: KHUNG ĐỌC TRUYỆN CHÍNH NỔI BẬT Ở GIỮA (z-10) */}
+      <div className="relative z-10 w-full flex flex-col items-center justify-center">
         <article
           className={cn(
             "mx-auto w-full transition-all duration-300 relative border shadow-lg p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl animate-fade-in",
@@ -804,16 +816,38 @@ export function ChapterReader({
             THEME_MAPPING[readerTheme]?.text
           )}
         >
-          {/* 🌟 ĐÃ CẬP NHẬT ĐƯỜNG DẪN TẢI GOOGLE FONTS ĐẦY ĐỦ CẢ BALOO 2 VÀ PATRICK HAND */}
           <style dangerouslySetInnerHTML={{ __html: `@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Comfortaa:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lexend:wght@400;600;700&family=Literata:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Nunito:wght@400;600;700&family=Quicksand:wght@400;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');` }} />
-          {/* Toolbar - Trả về dạng thường không ghim để màn hình thông thoáng */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3">
+          
+          {/* Toolbar Mục lục & Sửa chương (Đồng bộ Xanh Lam cho Mèo Lam) */}
+          <div className={cn(
+            "mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3 transition-colors",
+            isLam 
+              ? "border-[#C5D8E9] bg-[#E5EFF8]/70" 
+              : "border-border bg-card"
+          )}>
             <div className="flex items-center gap-2">
-              <Button asChild variant="ghost" size="sm">
+              <Button 
+                asChild 
+                variant="ghost" 
+                size="sm"
+                className={cn(
+                  isLam && "text-[#304B65] hover:bg-[#DCEAF6] hover:text-[#4F83B7]"
+                )}
+              >
                 <Link href={`/truyen/${story.slug}`}><List className="size-4" /> Mục lục</Link>
               </Button>
               {isAdmin && !isEditing && (
-                <Button onClick={startEditing} variant="outline" size="sm" className="text-amber-800 dark:text-amber-400 gap-1.5 border-amber-800/30">
+                <Button 
+                  onClick={startEditing} 
+                  variant="outline" 
+                  size="sm" 
+                  className={cn(
+                    "gap-1.5",
+                    isLam
+                      ? "bg-[#F2F7FC] text-[#304B65] border-[#C5D8E9] hover:bg-[#669ACB] hover:text-white hover:border-[#669ACB] transition-colors"
+                      : "text-amber-800 dark:text-amber-400 border-amber-800/30"
+                  )}
+                >
                   <Edit className="size-4" /> Sửa chương này
                 </Button>
               )}
@@ -821,11 +855,23 @@ export function ChapterReader({
           </div>
 
           <header className="mb-6 text-center">
-            <Link href={`/truyen/${story.slug}`} className="text-sm font-semibold text-primary hover:underline">{story.title}</Link>
-            <h1 className="mt-2 font-serif text-2xl font-bold md:text-3xl">{chapter.title}</h1>
+            <Link 
+              href={`/truyen/${story.slug}`} 
+              className={cn(
+                "text-sm font-semibold hover:underline transition-colors",
+                isLam ? "text-[#6D8298] hover:text-[#4F83B7]" : "text-primary"
+              )}
+            >
+              {story.title}
+            </Link>
+            <h1 className={cn(
+              "mt-2 font-serif text-2xl font-bold md:text-3xl",
+              isLam && "text-[#304B65]"
+            )}>
+              {chapter.title}
+            </h1>
           </header>
 
-          {/* 🌟 GỌI COMPONENT NAV ĐÃ BÓC TÁCH CÓ TÍCH HỢP TÌM KIẾM CHƯƠNG */}
           <ReaderNav
             story={story}
             currentChapterNumber={chapter.number}
@@ -834,7 +880,7 @@ export function ChapterReader({
             THEME_MAPPING={THEME_MAPPING}
             hasPrev={hasPrev}
             hasNext={hasNext}
-            className="mb-8 sm:mb-10" // 🌟 Thêm căn lề dưới giãn rộng thoáng đãng [MỚI]
+            className="mb-8 sm:mb-10"
           />
 
           {isEditing ? (
@@ -868,11 +914,12 @@ export function ChapterReader({
             <div
               id="reader-body"
               className={cn(
-                "flex flex-col [&_img]:max-w-full [&_img]:mx-auto [&_img]:rounded-xl [&_img]:shadow-md [&_p]:mb-1 text-pretty break-words", // Bổ sung break-words ngăn tràn chữ khỏi viền đọc truyện
+                "flex flex-col [&_img]:max-w-full [&_img]:mx-auto [&_img]:rounded-xl [&_img]:shadow-md [&_p]:mb-1 text-pretty break-words",
                 fontFamily === 'serif' ? 'font-serif' : '',
                 lineHeight === 'normal' && "leading-normal gap-4 [&_p]:mb-4 [&_img]:my-4",
                 lineHeight === 'relaxed' && "leading-relaxed gap-6 [&_p]:mb-6 [&_img]:my-6",
-                lineHeight === 'loose' && "leading-loose gap-8 [&_p]:mb-8 [&_img]:my-8"
+                lineHeight === 'loose' && "leading-loose gap-8 [&_p]:mb-8 [&_img]:my-8",
+                isLam && "text-[#34495E]"
               )}
               style={{ fontSize, fontFamily: FONT_MAPPING[fontFamily] || "inherit" }}
             >
@@ -882,12 +929,10 @@ export function ChapterReader({
                 const count = paraCommentCounts[i] || 0
 
                 return (
-                  // THIẾP LẬP BỐ CỤC ĐOẠN pr-11 ĐỂ NÚT BÌNH LUẬN ABSOLUTE KHÔNG ĐÈ CHỮ, DÀN CHỮ ĐỀU ĐỘC LẬP
                   <div key={i} className="relative group/para py-1 pr-11 md:pr-14 w-full">
                     <div className="animate-fade-in w-full text-left">
                       {isHtml ? <div dangerouslySetInnerHTML={{ __html: p }} className="text-pretty break-words" /> : <p className="text-pretty break-words">{p}</p>}
                     </div>
-                    {/* ĐƯA NÚT BÌNH LUẬN SANG VỊ TRÍ TUYỆT ĐỐI ABSOLUTE ĐỂ GIẢI PHÓNG ĐỘ KHÍT DÒNG CHỮ CÂN GIỮA */}
                     <button
                       onClick={() => handleOpenParaComment(i, rawText)}
                       className={cn(
@@ -910,9 +955,6 @@ export function ChapterReader({
             </div>
           )}
 
-          {/* ĐÃ XÓA: Bỏ hoàn toàn phần render FavoriteButton ở đây để giao diện gọn gàng theo yêu cầu */}
-
-          {/* 🌟 GỌI COMPONENT NAV ĐÃ BÓC TÁCH CÓ TÍCH HỢP TÌM KIẾM CHƯƠNG Ở CHÂN TRANG */}
           <ReaderNav
             story={story}
             currentChapterNumber={chapter.number}
@@ -921,10 +963,9 @@ export function ChapterReader({
             THEME_MAPPING={THEME_MAPPING}
             hasPrev={hasPrev}
             hasNext={hasNext}
-            className="mt-10 sm:mt-12 mb-8" // 🌟 Thêm lề trên và dưới giãn rộng chân trang đọc truyện [MỚI]
+            className="mt-10 sm:mt-12 mb-8"
           />
 
-          {/* Comment sections giữ nguyên */}
           {!isEditing && (
             <ChapterComments
               chapterComments={chapterComments}
