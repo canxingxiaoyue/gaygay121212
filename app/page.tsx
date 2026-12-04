@@ -29,11 +29,12 @@ export default async function HomePage() {
                 priority
                 className="object-cover object-[65%_8%]"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/25 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
 
               {/* Avatar + Tên Blog */}
-              <div className="absolute inset-0 flex items-center px-6 sm:px-10 gap-4 sm:gap-6 z-10">
-                <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl border-2 border-white/90 shadow-xl bg-card">
+              <div className="absolute inset-x-0 bottom-0 flex items-end px-4 sm:px-8 pb-3 sm:pb-5 gap-3 sm:gap-4 z-10 max-w-[55%]">
+                <div className="relative h-14 w-14 sm:h-[72px] sm:w-[72px] shrink-0 overflow-hidden rounded-xl border-2 border-white/90 shadow-xl bg-card">
                   <Image
                     src="/linkclick.png"
                     alt="Avatar"
@@ -43,10 +44,10 @@ export default async function HomePage() {
                 </div>
 
                 <div className="text-white drop-shadow-md">
-                  <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide text-white">
+                  <h1 className="font-serif text-lg sm:text-2xl md:text-3xl font-bold tracking-wide text-white leading-tight">
                     Tàn Tinh Hiểu Nguyệt
                   </h1>
-                  <p className="font-serif italic text-xs sm:text-sm text-stone-200/90 mt-1 max-w-md">
+                  <p className="font-serif italic text-[10px] sm:text-xs text-stone-200/90 mt-0.5 max-w-md">
                     “Chúc cho mỗi người đều sở hữu bình minh của riêng mình.”
                   </p>
                 </div>

@@ -1,36 +1,57 @@
 import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { StoryCard } from '@/components/story-card'
-import { getMergedStories } from '@/app/actions/admin' 
-import { Home, ChevronRight, EyeOff } from 'lucide-react'
-import { auth } from '@clerk/nextjs/server' // Bổ sung import kiểm tra người dùng
+import { StatusStoryBrowser } from '@/components/status-story-browser'
+import { getMergedStories, getManagedTags } from '@/app/actions/admin'
+import { Home, ChevronRight } from 'lucide-react'
+import { auth } from '@clerk/nextjs/server'
+
+// Trăng non  = truyện chưa hoàn thành  (?status=ongoing)
+// Trăng tròn = truyện đã hoàn thành    (?status=completed)
+const VIEWS = {
+  ongoing: {
+    crumb: 'Trăng non',
+    title: 'Trăng non 🌙',
+    desc: 'Những bộ truyện còn đang trên đường đến ngày trăng tròn.',
+    empty: 'Chưa có bộ truyện nào đang ra.',
+  },
+  completed: {
+    crumb: 'Trăng tròn',
+    title: 'Trăng tròn 🌕',
+    desc: 'Những bộ truyện đã hoàn thành, đọc một mạch không lo hụt hơi.',
+    empty: 'Chưa có bộ truyện nào hoàn thành.',
+  },
+} as const
 
 export default async function TruyenPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>
+  searchParams: Promise<{ q?: string; status?: string }>
 }) {
-  const { q } = await searchParams
-  
-  // 1. Kiểm tra xem người đang truy cập có phải là Admin hay không
+  const { q, status } = await searchParams
+  const mode = status === 'ongoing' || status === 'completed' ? status : null
+  const view = mode ? VIEWS[mode] : null
+
   const { userId } = await auth()
-  const isAdmin = userId === process.env.NEXT_PUBLIC_ADMIN_ID
+  const isAdmin = !!userId && userId === process.env.NEXT_PUBLIC_ADMIN_ID
 
-  // 2. 🌟 THUẬT TOÁN THÔNG MINH: 
-  // - Nếu không phải Admin (!isAdmin -> true): Lọc bỏ truyện ẩn.
-  // - Nếu là Admin (!isAdmin -> false): Nạp toàn bộ truyện kể cả truyện đang ẩn.
-  const allStories = await getMergedStories(!isAdmin) 
+  // Admin thấy cả truyện đang ẩn, người thường thì không
+  const allStories = await getMergedStories(!isAdmin)
+  const tags = await getManagedTags()
 
-  // Bộ lọc tìm kiếm truyện thông minh
-  const filteredStories = q
-    ? allStories.filter(
-        (s) =>
-          s.title.toLowerCase().includes(q.toLowerCase()) ||
-          s.author.toLowerCase().includes(q.toLowerCase()) ||
-          s.genres.some((g) => g.toLowerCase().includes(q.toLowerCase())),
-      )
-    : allStories
+  // Trăng non / Trăng tròn không chứa fanfic (fanfic có trang riêng)
+  const isFanfic = (s: (typeof allStories)[number]) =>
+    [...(s.genres || []), ...(s.tags || [])].some((x) => {
+      const t = x.toLowerCase()
+      return t.includes('fanfic') || t.includes('đồng nhân')
+    })
+
+  const stories = allStories.filter((s) => {
+    if (mode && isFanfic(s)) return false
+    if (mode === 'completed') return s.status === 'Hoàn thành'
+    if (mode === 'ongoing') return s.status !== 'Hoàn thành' // Đang ra + Tạm ngưng
+    return true
+  })
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FDF8F1] dark:bg-transparent">
@@ -41,41 +62,30 @@ export default async function TruyenPage({
             <Home className="size-3.5" /> Trang chủ
           </Link>
           <ChevronRight className="size-3.5" />
-          <span className="text-stone-800 font-semibold">Tủ truyện</span>
+          <span className="text-stone-800 dark:text-stone-200 font-semibold">
+            {view ? view.crumb : 'Tủ truyện'}
+          </span>
         </nav>
 
         <header className="mb-8">
           <h1 className="font-serif text-3xl font-bold text-stone-800 dark:text-stone-100 md:text-4xl">
-            {q ? `Kết quả tìm kiếm cho: "${q}"` : 'Tủ truyện của chủ nhà'}
+            {view ? view.title : 'Tủ truyện của chủ nhà'}
           </h1>
           <p className="mt-1 text-sm text-stone-500">
-            {q
-              ? `Tìm thấy ${filteredStories.length} bộ truyện phù hợp.`
-              : 'Nơi lưu trữ tất cả các bộ truyện.'}
+            {view ? view.desc : 'Nơi lưu trữ tất cả các bộ truyện.'}
           </p>
         </header>
 
-        {filteredStories.length > 0 ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-4">
-            {filteredStories.map((s) => (
-              <div key={s.slug} className="relative group">
-                {/* Render Thẻ truyện */}
-                <StoryCard story={s} />
-                
-                {/* 🌟 Đóng dấu mác "Đang ẩn" màu đỏ dành riêng cho góc nhìn của Admin */}
-                {isAdmin && (s as any).is_public === false && (
-                  <div className="absolute top-2 right-2 z-10 bg-red-600/90 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-1.5 rounded-lg shadow-md flex items-center gap-1.5 pointer-events-none">
-                    <EyeOff className="size-3.5" /> Tạm ẩn
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-16 bg-white dark:bg-card rounded-2xl border border-stone-200/60 dark:border-stone-800/40">
-            <p className="text-stone-500 italic">Không tìm thấy bộ truyện nào phù hợp.</p>
-          </div>
-        )}
+        {/* key để đổi Trăng non <-> Trăng tròn thì reset bộ lọc */}
+        <StatusStoryBrowser
+          key={mode ?? 'all'}
+          stories={stories}
+          managedGenres={tags.genres}
+          hiddenGenres={tags.hiddenGenres}
+          isAdmin={isAdmin}
+          initialQ={q || ''}
+          emptyText={view ? view.empty : undefined}
+        />
       </main>
       <SiteFooter />
     </div>

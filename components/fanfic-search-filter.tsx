@@ -299,7 +299,7 @@ export function FanficSearchFilter({
     <div className="space-y-6 font-sans text-left pb-16">
       
       {/* KHUNG BỘ LỌC CHÍNH */}
-      <div className="p-6 sm:p-7 rounded-[28px] border border-[#F2E8DC] dark:border-white/10 bg-white dark:bg-[#241D18] shadow-[0_8px_30px_rgba(80,50,20,0.06)] space-y-6">
+      <div className="p-6 sm:p-7 rounded-[28px] border border-[#cbebf0] dark:border-white/10 bg-white dark:bg-[#0c2233] shadow-[0_8px_30px_rgba(2,132,199,0.08)] space-y-6">
         
         {/* Ô Nhập Tìm kiếm */}
         <div className="relative z-0">
@@ -309,13 +309,13 @@ export function FanficSearchFilter({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Tìm theo tên truyện, tác giả hoặc thể loại..."
-            className="w-full h-[52px] rounded-[18px] border border-[#EEDFD0] dark:border-white/10 bg-white dark:bg-[#31261F] pl-12 pr-10 text-[15px] font-medium text-stone-800 dark:text-[#E9D7C3] placeholder:text-stone-400 focus:outline-none focus:border-[#D89A52] focus:ring-1 focus:ring-[#D89A52] transition-all"
+            className="w-full h-[52px] rounded-[18px] border border-[#cbebf0] dark:border-white/10 bg-white dark:bg-[#0f2a3d] pl-12 pr-10 text-[15px] font-medium text-stone-800 dark:text-[#e0f2fe] placeholder:text-stone-400 focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] transition-all"
           />
           {searchTerm && (
             <button
               type="button"
               onClick={() => setSearchTerm('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-stone-700 dark:hover:text-[#E9D7C3] transition-colors"
+              className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-stone-700 dark:hover:text-[#e0f2fe] transition-colors"
             >
               <X className="size-4.5" />
             </button>
@@ -343,10 +343,10 @@ export function FanficSearchFilter({
                   className={cn(
                     "h-[38px] px-4 rounded-full text-[13px] font-bold transition-all duration-200 select-none border",
                     isActiveTab
-                      ? "bg-white dark:bg-[#241D18] border-[#D89A52] text-[#A45C12] dark:text-[#F4C27A] shadow-[0_2px_10px_rgba(216,154,82,0.15)]"
+                      ? "bg-white dark:bg-[#0c2233] border-[#38bdf8] text-[#0284c7] dark:text-[#7dd3fc] shadow-[0_2px_10px_rgba(56,189,248,0.2)]"
                       : hasSelection
-                        ? "bg-[#FFF9F4] dark:bg-[#3D2D23] border-[#D89A52]/40 text-[#A45C12] dark:text-[#F4C27A]"
-                        : "bg-white dark:bg-[#241D18] border-[#EEDFD0] dark:border-white/10 text-stone-600 dark:text-stone-400 hover:border-[#D89A52]/60 hover:text-[#A45C12] dark:hover:text-[#F4C27A]"
+                        ? "bg-[#f0f9ff] dark:bg-[#0b2a40] border-[#38bdf8]/40 text-[#0284c7] dark:text-[#7dd3fc]"
+                        : "bg-white dark:bg-[#0c2233] border-[#cbebf0] dark:border-white/10 text-stone-600 dark:text-stone-400 hover:border-[#38bdf8]/60 hover:text-[#0284c7] dark:hover:text-[#7dd3fc]"
                   )}
                 >
                   {tab.label}
@@ -376,8 +376,8 @@ export function FanficSearchFilter({
                   className={cn(
                     "h-[36px] px-4 rounded-full text-[13px] font-semibold transition-all duration-200 select-none border flex items-center gap-1.5",
                     isActive
-                      ? "bg-[#A45C12] text-white border-[#A45C12] shadow-md dark:bg-gradient-to-r dark:from-[#F4C27A] dark:to-[#D89A52] dark:border-[#D89A52] dark:text-[#241D18]"
-                      : "bg-white dark:bg-[#31261F] border-[#EEDFD0] dark:border-white/10 text-stone-700 dark:text-[#E9D7C3] hover:border-[#D89A52] hover:text-[#A45C12] dark:hover:border-[#D89A52] dark:hover:text-[#F4C27A] hover:-translate-y-0.5 hover:shadow-sm"
+                      ? "bg-[#0284c7] text-white border-[#0284c7] shadow-md dark:bg-gradient-to-r dark:from-[#7dd3fc] dark:to-[#38bdf8] dark:border-[#38bdf8] dark:text-[#0c2233]"
+                      : "bg-white dark:bg-[#0f2a3d] border-[#cbebf0] dark:border-white/10 text-stone-700 dark:text-[#e0f2fe] hover:border-[#38bdf8] hover:text-[#0284c7] dark:hover:border-[#38bdf8] dark:hover:text-[#7dd3fc] hover:-translate-y-0.5 hover:shadow-sm"
                   )}
                 >
                   <span>{displayText}</span>
@@ -410,7 +410,7 @@ export function FanficSearchFilter({
                   activeTab === 'fandom' ? 'Thêm Fandom mới...' :
                   activeTab === 'shipdom' ? 'Thêm Shipdom mới...' : 'Thêm Thể loại mới...'
                 }
-                className="h-9 text-xs rounded-full border-[#EEDFD0] dark:border-white/10 bg-white dark:bg-[#1A1615] text-[#5A3823] dark:text-[#E9D7C3] w-36 sm:w-48 px-3.5 focus-visible:ring-[#D89A52]"
+                className="h-9 text-xs rounded-full border-[#cbebf0] dark:border-white/10 bg-white dark:bg-[#0a1a26] text-[#0c4a6e] dark:text-[#e0f2fe] w-36 sm:w-48 px-3.5 focus-visible:ring-[#38bdf8]"
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTag())}
               />
               <Button
@@ -418,7 +418,7 @@ export function FanficSearchFilter({
                 size="sm"
                 onClick={handleAddTag}
                 disabled={isAddingTag}
-                className="h-9 px-4 rounded-full bg-[#A45C12] hover:bg-[#8A490F] text-white text-xs font-bold shrink-0 shadow-xs"
+                className="h-9 px-4 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shrink-0 shadow-xs"
               >
                 {isAddingTag ? <Loader2 className="size-3.5 animate-spin" /> : <Plus className="size-3.5 mr-1" />}
                 Thêm
@@ -431,7 +431,7 @@ export function FanficSearchFilter({
 
       {/* SỐ KẾT QUẢ TÌM THẤY */}
       <div className="text-[15px] font-medium text-stone-600 dark:text-stone-400 px-1 pt-2">
-        Tìm thấy <span className="font-bold text-[#A45C12] dark:text-[#F4C27A] text-lg">{filtered.length}</span> truyện
+        Tìm thấy <span className="font-bold text-[#0284c7] dark:text-[#7dd3fc] text-lg">{filtered.length}</span> truyện
       </div>
 
       {/* DANH SÁCH LƯỚI TRUYỆN */}
@@ -443,9 +443,9 @@ export function FanficSearchFilter({
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 bg-white dark:bg-[#241D18] rounded-[24px] border border-[#F2E8DC] dark:border-white/10 p-8 max-w-md mx-auto shadow-[0_8px_30px_rgba(80,50,20,0.06)]">
-            <Sparkles className="size-8 text-[#D89A52] mx-auto mb-4 opacity-60" />
-            <p className="text-[#5A3823] dark:text-[#E9D7C3] text-[15px] font-bold">Không tìm thấy truyện Fanfic nào phù hợp.</p>
+          <div className="text-center py-16 bg-white dark:bg-[#0c2233] rounded-[24px] border border-[#cbebf0] dark:border-white/10 p-8 max-w-md mx-auto shadow-[0_8px_30px_rgba(2,132,199,0.08)]">
+            <Sparkles className="size-8 text-[#38bdf8] mx-auto mb-4 opacity-60" />
+            <p className="text-[#0c4a6e] dark:text-[#e0f2fe] text-[15px] font-bold">Không tìm thấy truyện Fanfic nào phù hợp.</p>
             <p className="text-stone-500 dark:text-stone-400 text-sm mt-1.5">Thử đổi lựa chọn hoặc bấm "Tất cả" xem sao nha!</p>
             <button
               type="button"
@@ -458,7 +458,7 @@ export function FanficSearchFilter({
                 setSortBy('views')
                 setActiveTab('fandom')
               }}
-              className="mt-6 px-5 py-2.5 rounded-full bg-[#A45C12] text-white text-[13px] font-bold hover:bg-[#8A490F] shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all"
+              className="mt-6 px-5 py-2.5 rounded-full bg-[#0284c7] text-white text-[13px] font-bold hover:bg-[#0369a1] shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all"
             >
               Đặt lại toàn bộ bộ lọc
             </button>

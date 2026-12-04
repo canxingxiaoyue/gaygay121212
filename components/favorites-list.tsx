@@ -72,7 +72,7 @@ export function FavoritesList({ allStories }: { allStories: Story[] }) { // <-- 
             <p className="text-stone-500 dark:text-stone-400 font-medium text-sm">
               Bạn chưa thêm truyện nào vào yêu thích.
             </p>
-            <Button asChild className="bg-amber-700 hover:bg-amber-800 text-white rounded-full">
+            <Button asChild className="bg-[#0284c7] hover:bg-[#0369a1] text-white rounded-full">
               <Link href="/truyen">Khám phá tủ truyện</Link>
             </Button>
           </div>
@@ -83,7 +83,7 @@ export function FavoritesList({ allStories }: { allStories: Story[] }) { // <-- 
       {reading.length > 0 && (
         <section>
           <h2 className="mb-4 flex items-center gap-2 font-serif text-2xl font-bold text-stone-800 dark:text-stone-100">
-            <History className="size-5 text-amber-700 dark:text-amber-400" />
+            <History className="size-5 text-[#0284c7] dark:text-sky-400" />
             Đang đọc dở
           </h2>
           <div className="flex flex-col gap-2">
@@ -91,7 +91,7 @@ export function FavoritesList({ allStories }: { allStories: Story[] }) { // <-- 
               <Link
                 key={progress.storySlug}
                 href={`/truyen/${progress.storySlug}/${progress.chapter}`}
-                className="flex items-center justify-between gap-3 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-card px-4 py-3 transition-colors hover:border-amber-700 hover:bg-stone-50 dark:hover:bg-stone-900"
+                className="flex items-center justify-between gap-3 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-card px-4 py-3 transition-colors hover:border-[#38bdf8] hover:bg-stone-50 dark:hover:bg-stone-900"
               >
                 <span className="font-semibold text-stone-800 dark:text-stone-200">{story!.title}</span>
                 <span className="shrink-0 text-sm text-stone-500 dark:text-stone-400">

@@ -1,7 +1,7 @@
 'use client'
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useUser } from '@clerk/nextjs'
 import { ArrowRight, Menu, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -21,11 +21,86 @@ import { NotificationBell } from '@/components/notification-bell'
 // 🌟 HỆ THỐNG MENU ĐIỀU HƯỚNG
 const NAV = [
   { href: '/', label: '✦ Hướng dẫn ngắm trăng ✦' },
-  { href: '/truyen?status=completed', label: 'Trăng non' },
-  { href: '/truyen?status=ongoing', label: 'Trăng tròn' },
+  { href: '/truyen?status=ongoing', label: 'Trăng non' }, // chưa hoàn thành
+  { href: '/truyen?status=completed', label: 'Trăng tròn' }, // đã hoàn thành
   { href: '/fanfic', label: 'Otipi t gây vl mấy con gà biết cái j' },
   { href: '/yeu-thich', label: 'Yêu thích' },
 ]
+
+// 🌟 Xác định mục menu đang chọn (phân biệt Trăng non / Trăng tròn theo ?status=)
+function isNavActive(href: string, pathname: string, status: string | null) {
+  if (href === '/') return pathname === '/'
+  const [path, query] = href.split('?')
+  if (!pathname.startsWith(path)) return false
+  const wanted = query ? new URLSearchParams(query).get('status') : null
+  return wanted ? status === wanted : true
+}
+
+function NavItems({
+  variant,
+  pathname,
+  status,
+  onNavigate,
+}: {
+  variant: 'desktop' | 'mobile'
+  pathname: string
+  status: string | null
+  onNavigate?: () => void
+}) {
+  return (
+    <>
+      {NAV.map((item) => {
+        const active = isNavActive(item.href, pathname, status)
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onNavigate}
+            className={
+              variant === 'desktop'
+                ? cn(
+                    'shrink-0 rounded-full px-3 py-1.5 text-xs xl:text-sm font-semibold transition-all whitespace-nowrap',
+                    active
+                      ? 'bg-[#E0F2FE] text-[#0284c7] font-bold border border-[#bae6fd] shadow-xs dark:bg-sky-950/80 dark:text-sky-300 dark:border-sky-800'
+                      : 'text-[#475569] dark:text-stone-300 hover:text-[#0284c7] hover:bg-[#E0F2FE]/70 dark:hover:text-sky-300 dark:hover:bg-sky-950/50',
+                  )
+                : cn(
+                    'rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors flex items-center justify-between',
+                    active
+                      ? 'bg-[#E0F2FE] text-[#0284c7] font-bold dark:bg-sky-950 dark:text-sky-300'
+                      : 'text-[#334155] dark:text-stone-300 hover:text-[#0284c7] hover:bg-sky-50 dark:hover:bg-sky-950/50',
+                  )
+            }
+          >
+            {item.label}
+          </Link>
+        )
+      })}
+    </>
+  )
+}
+
+// useSearchParams cần Suspense để trang tĩnh vẫn build được
+function NavItemsWithStatus(props: {
+  variant: 'desktop' | 'mobile'
+  pathname: string
+  onNavigate?: () => void
+}) {
+  const searchParams = useSearchParams()
+  return <NavItems {...props} status={searchParams.get('status')} />
+}
+
+function NavList(props: {
+  variant: 'desktop' | 'mobile'
+  pathname: string
+  onNavigate?: () => void
+}) {
+  return (
+    <Suspense fallback={<NavItems {...props} status={null} />}>
+      <NavItemsWithStatus {...props} />
+    </Suspense>
+  )
+}
 
 export function SiteHeader() {
   const { user, isSignedIn } = useUser()
@@ -76,28 +151,7 @@ export function SiteHeader() {
 
         {/* ĐIỀU HƯỚNG MÁY TÍNH (lg) - ĐỒNG BỘ MÀU XANH DƯƠNG KHI HOVER & ACTIVE */}
         <nav className="hidden items-center gap-1.5 xl:gap-2.5 lg:flex flex-1 justify-center min-w-0 overflow-x-auto no-scrollbar py-1">
-          {NAV.map((item) => {
-            const active = item.href === '/' 
-              ? pathname === '/' 
-              : pathname.startsWith(item.href.split('?')[0])
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'shrink-0 rounded-full px-3 py-1.5 text-xs xl:text-sm font-semibold transition-all whitespace-nowrap',
-                  active
-                    // Màu xanh dương khi đang chọn (Active)
-                    ? 'bg-[#E0F2FE] text-[#0284c7] font-bold border border-[#bae6fd] shadow-xs dark:bg-sky-950/80 dark:text-sky-300 dark:border-sky-800'
-                    // Màu khi bình thường & Khi lia chuột (Hover) -> Chuyển sang xanh dương
-                    : 'text-[#475569] dark:text-stone-300 hover:text-[#0284c7] hover:bg-[#E0F2FE]/70 dark:hover:text-sky-300 dark:hover:bg-sky-950/50',
-                )}
-              >
-                {item.label}
-              </Link>
-            )
-          })}
+          <NavList variant="desktop" pathname={pathname} />
 
           {/* NÚT ĐĂNG TRUYỆN ADMIN - ĐỒNG BỘ THEO TÔNG XANH DƯƠNG */}
           {isAdmin && (
@@ -179,27 +233,7 @@ export function SiteHeader() {
               {/* Navigation Menu Mobile với tông màu xanh dương */}
               <nav className="flex flex-col gap-1 px-2 mt-2 overflow-y-auto max-h-[calc(100vh-280px)]">
                 <span className="text-[11px] font-bold text-stone-400 dark:text-stone-500 uppercase tracking-wider mb-2 px-1">Danh mục chính:</span>
-                {NAV.map((item) => {
-                  const active = item.href === '/' 
-                    ? pathname === '/' 
-                    : pathname.startsWith(item.href.split('?')[0])
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={cn(
-                        "rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors flex items-center justify-between",
-                        active 
-                          ? "bg-[#E0F2FE] text-[#0284c7] font-bold dark:bg-sky-950 dark:text-sky-300" 
-                          : "text-[#334155] dark:text-stone-300 hover:text-[#0284c7] hover:bg-sky-50 dark:hover:bg-sky-950/50"
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  )
-                })}
+                <NavList variant="mobile" pathname={pathname} onNavigate={() => setMobileOpen(false)} />
 
                 {isAdmin && (
                   <Link

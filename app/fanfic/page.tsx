@@ -36,7 +36,7 @@ export default async function FanficPage({
 
         {/* Tiêu đề trang Góc Fanfic */}
         <div className="flex flex-col items-center justify-center mb-8 text-center">
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#5C3D2E] dark:text-[#EADBC8]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#0c4a6e] dark:text-[#e0f2fe]">
             Góc fanfic~
           </h1>
         </div>

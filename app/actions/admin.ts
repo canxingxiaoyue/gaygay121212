@@ -144,6 +144,50 @@ export async function addManagedTag(type: 'fandom' | 'shipdom' | 'genre', name: 
   }
 }
 
+
+// 🌟 ĐỒNG BỘ THỂ LOẠI: thể loại gõ tay ở truyện sẽ tự được thêm vào bảng thể loại (managed_tags)
+// - Bỏ qua thể loại đã có trong bảng
+// - Bỏ qua thể loại admin đã xóa (nằm trong hidden_tags) để không tự sống lại
+async function syncGenresToManagedTags(genresCsv: string | undefined | null) {
+  try {
+    const names = Array.from(
+      new Set(
+        (genresCsv || '')
+          .split(',')
+          .map((g) => g.trim())
+          .filter(Boolean),
+      ),
+    )
+    if (names.length === 0) return
+
+    await sql`
+      CREATE TABLE IF NOT EXISTS managed_tags (
+        id SERIAL PRIMARY KEY,
+        type TEXT NOT NULL,
+        name TEXT NOT NULL
+      );
+    `
+    await sql`
+      CREATE TABLE IF NOT EXISTS hidden_tags (
+        id SERIAL PRIMARY KEY,
+        type TEXT NOT NULL DEFAULT 'genre',
+        name TEXT NOT NULL
+      );
+    `
+
+    for (const name of names) {
+      const hidden = await sql`SELECT 1 FROM hidden_tags WHERE type = 'genre' AND name = ${name} LIMIT 1`
+      if (hidden.rows.length > 0) continue
+      const exists = await sql`SELECT 1 FROM managed_tags WHERE type = 'genre' AND name = ${name} LIMIT 1`
+      if (exists.rows.length > 0) continue
+      await sql`INSERT INTO managed_tags (type, name) VALUES ('genre', ${name})`
+    }
+  } catch (e) {
+    // Không để lỗi đồng bộ làm hỏng việc lưu truyện
+    console.error('Lỗi syncGenresToManagedTags:', e)
+  }
+}
+
 // 🌟 ACTION: GỘP TRUYỆN VÀ QUÉT LẤY LƯỢT XEM CHÍNH XÁC NHẤT (Math.max)
 export async function getMergedStories(onlyPublic: boolean = false): Promise<Story[]> {
   let userId: string | null = null
@@ -488,6 +532,8 @@ export async function createNewStory(data: {
       ON CONFLICT (slug) DO UPDATE SET password = ${cleanPassword}, updated_at = NOW()
     `
 
+    await syncGenresToManagedTags(safeGenres)
+
     if (data.chapters && data.chapters.length > 0) {
       const chunkSize = 50;
       for (let i = 0; i < data.chapters.length; i += chunkSize) {
@@ -615,6 +661,7 @@ export async function updateStoryMetadata(slug: string, description: string, lin
       ON CONFLICT (slug)
       DO UPDATE SET description = ${description}, link = ${link}, genres = ${genres}
     `
+    await syncGenresToManagedTags(genres)
     return { success: true }
   } catch (error: any) {
     console.error("Lỗi Postgres:", error)
@@ -665,6 +712,7 @@ export async function updateFullStoryInfo(
         description = ${data.description}, link = ${data.link}, genres = ${data.genres},
         password = ${cleanPassword}, status = ${cleanStatus}, updated_at = NOW()
     `
+    await syncGenresToManagedTags(data.genres)
     return { success: true }
   } catch (err: any) {
     console.error("Lỗi cập nhật truyện:", err)
