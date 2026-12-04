@@ -108,14 +108,14 @@ export function AdminStoryControls({ story }: { story: Story }) {
   }
 
   return (
-    <div className="mt-8 p-4 rounded-2xl bg-amber-50/40 dark:bg-stone-900/60 border border-amber-200/60 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3 text-left font-sans">
+    <div className="mt-8 p-4 rounded-2xl bg-sky-50/40 dark:bg-stone-900/60 border border-sky-200/60 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3 text-left font-sans">
       <div className="flex items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-400">Công cụ Admin:</span>
+        <span className="text-xs font-bold uppercase tracking-wider text-sky-900 dark:text-sky-300">Công cụ Admin:</span>
         <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300">
           {isPublic ? '🟢 Đang công khai' : '🔴 Đã ẩn'}
         </span>
         {(story as any).password && (story as any).password.trim() !== '' && (
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-400 border border-amber-300 dark:border-amber-800 flex items-center gap-1">
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 flex items-center gap-1">
             <Lock className="size-3" /> Có mật khẩu
           </span>
         )}
@@ -127,7 +127,7 @@ export function AdminStoryControls({ story }: { story: Story }) {
           variant="outline"
           size="sm"
           onClick={() => setIsModalOpen(true)}
-          className="h-8 px-3 rounded-xl border-amber-300 text-amber-900 dark:text-amber-400 hover:bg-amber-100 text-xs font-bold gap-1.5"
+          className="h-8 px-3 rounded-xl border-sky-300 text-sky-900 dark:text-sky-300 hover:bg-sky-100 text-xs font-bold gap-1.5"
         >
           <Edit className="size-3.5" /> Sửa thông tin
         </Button>
@@ -203,7 +203,7 @@ export function AdminStoryControls({ story }: { story: Story }) {
                     disabled={isUploading} 
                     className="h-9 text-xs rounded-xl border-stone-200 dark:border-stone-800 shrink-0 font-bold"
                   >
-                    {isUploading ? <Loader2 className="size-3.5 animate-spin mr-1 text-amber-800" /> : <Upload className="size-3.5 mr-1" />} 
+                    {isUploading ? <Loader2 className="size-3.5 animate-spin mr-1 text-sky-800" /> : <Upload className="size-3.5 mr-1" />} 
                     {isUploading ? 'Đang tải...' : 'Tải ảnh'}
                   </Button>
                 </div>
@@ -215,8 +215,8 @@ export function AdminStoryControls({ story }: { story: Story }) {
               </div>
 
               {/* 🌟 NÚT CHỌN TRẠNG THÁI TRUYỆN: ĐANG TIẾN HÀNH / HOÀN THÀNH / TẠM NGƯNG */}
-              <div className="space-y-1.5 p-3 rounded-2xl bg-[#FFFDFB] dark:bg-stone-950 border border-[#EEDFD0] dark:border-stone-800">
-                <label className="font-bold text-[#5A3823] dark:text-[#E9D7C3] block">Trạng thái truyện:</label>
+              <div className="space-y-1.5 p-3 rounded-2xl bg-[#f0f9ff] dark:bg-stone-950 border border-[#cbebf0] dark:border-stone-800">
+                <label className="font-bold text-[#0c4a6e] dark:text-[#e0f2fe] block">Trạng thái truyện:</label>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {[
                     { id: 'Đang ra', label: 'Đang tiến hành' },
@@ -230,8 +230,8 @@ export function AdminStoryControls({ story }: { story: Story }) {
                       className={cn(
                         "h-8 px-4 rounded-full text-xs font-bold transition-all border select-none",
                         status === st.id
-                          ? "bg-[#A45C12] text-white border-[#A45C12] shadow-xs"
-                          : "bg-stone-50 dark:bg-stone-900 border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:border-[#D89A52] hover:text-[#A45C12]"
+                          ? "bg-[#0284c7] text-white border-[#0284c7] shadow-xs"
+                          : "bg-stone-50 dark:bg-stone-900 border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:border-[#38bdf8] hover:text-[#0284c7]"
                       )}
                     >
                       {st.label}
@@ -241,8 +241,8 @@ export function AdminStoryControls({ story }: { story: Story }) {
               </div>
 
               {/* Ô NHẬP MẬT KHẨU BẢO VỆ TRUYỆN */}
-              <div className="space-y-1 p-3 rounded-xl bg-amber-50/60 dark:bg-stone-850/60 border border-amber-200/60 dark:border-stone-800">
-                <label className="font-bold text-amber-900 dark:text-amber-400 flex items-center gap-1.5">
+              <div className="space-y-1 p-3 rounded-xl bg-sky-50/60 dark:bg-stone-850/60 border border-sky-200/60 dark:border-stone-800">
+                <label className="font-bold text-sky-900 dark:text-sky-300 flex items-center gap-1.5">
                   <Lock className="size-3.5" /> Mật khẩu bảo vệ truyện (Để trống nếu công khai):
                 </label>
                 <Input
@@ -250,7 +250,7 @@ export function AdminStoryControls({ story }: { story: Story }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Ví dụ: leoklein (để trống nếu không đặt pass)"
-                  className="h-9 rounded-xl text-xs font-semibold bg-white dark:bg-stone-900 border-amber-200 dark:border-stone-800"
+                  className="h-9 rounded-xl text-xs font-semibold bg-white dark:bg-stone-900 border-sky-200 dark:border-stone-800"
                 />
                 <p className="text-[10px] text-stone-400 italic">
                   * Độc giả khi vào truyện này sẽ phải gõ đúng mật khẩu mới xem được nội dung.
@@ -276,7 +276,7 @@ export function AdminStoryControls({ story }: { story: Story }) {
                 <Button type="button" variant="ghost" onClick={() => setIsModalOpen(false)} disabled={isPending} className="h-9 text-xs rounded-xl">
                   Hủy
                 </Button>
-                <Button type="submit" disabled={isPending} className="h-9 px-5 text-xs font-bold rounded-xl bg-amber-800 hover:bg-amber-700 text-white">
+                <Button type="submit" disabled={isPending} className="h-9 px-5 text-xs font-bold rounded-xl bg-sky-800 hover:bg-sky-700 text-white">
                   {isPending ? <Loader2 className="size-3.5 animate-spin mr-1" /> : null} Lưu thông tin
                 </Button>
               </div>

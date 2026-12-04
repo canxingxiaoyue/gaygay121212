@@ -54,24 +54,24 @@ export default async function TruyenPage({
   })
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FDF8F1] dark:bg-transparent">
+    <div className="flex min-h-screen flex-col bg-[#EAF5F8] dark:bg-background">
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <nav className="mb-6 flex items-center gap-1 text-sm text-stone-500">
-          <Link href="/" className="flex items-center gap-1 hover:text-stone-800">
+          <Link href="/" className="flex items-center gap-1 hover:text-[#0284c7]">
             <Home className="size-3.5" /> Trang chủ
           </Link>
           <ChevronRight className="size-3.5" />
-          <span className="text-stone-800 dark:text-stone-200 font-semibold">
+          <span className="text-[#0c4a6e] dark:text-sky-200 font-semibold">
             {view ? view.crumb : 'Tủ truyện'}
           </span>
         </nav>
 
         <header className="mb-8">
-          <h1 className="font-serif text-3xl font-bold text-stone-800 dark:text-stone-100 md:text-4xl">
+          <h1 className="font-serif text-3xl font-bold text-[#0c4a6e] dark:text-[#e0f2fe] md:text-4xl">
             {view ? view.title : 'Tủ truyện của chủ nhà'}
           </h1>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-[#475569] dark:text-stone-400">
             {view ? view.desc : 'Nơi lưu trữ tất cả các bộ truyện.'}
           </p>
         </header>

@@ -28,7 +28,7 @@ export function StoryRating({
   }, [storySlug])
 
   return (
-    <div className="flex items-center gap-1 font-bold text-amber-600 dark:text-[#F4C27A]">
+    <div className="flex items-center gap-1 font-bold text-amber-600 dark:text-[#7dd3fc]">
       <Star className="size-3.5 fill-amber-400 text-amber-400" />
       <span>{average}</span>
       {showCount && (

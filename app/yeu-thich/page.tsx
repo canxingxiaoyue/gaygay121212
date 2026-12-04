@@ -7,11 +7,11 @@ export default async function FavoritesPage() { // <-- Thêm async ở đây
   const allStories = await getMergedStories() // <-- Lấy danh sách truyện đã gộp cực kỳ chuẩn xác
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FDF8F1] dark:bg-transparent">
+    <div className="flex min-h-screen flex-col bg-[#EAF5F8] dark:bg-background">
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <header className="mb-6">
-          <h1 className="font-serif text-3xl font-bold md:text-4xl text-stone-800 dark:text-stone-100">
+          <h1 className="font-serif text-3xl font-bold md:text-4xl text-[#0c4a6e] dark:text-[#e0f2fe]">
             Tủ sách của bạn
           </h1>
           <p className="mt-1 text-stone-500">

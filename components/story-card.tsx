@@ -12,18 +12,18 @@ export function StoryCard({ story }: { story: Story }) {
   return (
     <Link
       href={`/truyen/${story.slug}`}
-      className="group relative flex flex-col overflow-hidden rounded-[22px] border border-stone-200/80 dark:border-white/10 bg-[#FFFDFB] dark:bg-[#221C1A] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:border-[#D89A52]/80 dark:hover:shadow-[0_8px_25px_rgba(216,154,82,0.12)] select-none"
+      className="group relative flex flex-col overflow-hidden rounded-[22px] border border-[#cbebf0] dark:border-white/10 bg-white dark:bg-[#0c2233] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(2,132,199,0.18)] hover:border-[#38bdf8] dark:hover:border-[#38bdf8]/80 dark:hover:shadow-[0_8px_25px_rgba(56,189,248,0.15)] select-none"
     >
       {/* 🌟 HUY HIỆU TẠM ẨN CUTE, ẤM ÁP MANG PHONG CÁCH MOONLIGHT DÀNH CHO ADMIN */}
       {isHidden && (
-        <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 rounded-full bg-[#2A201C]/85 backdrop-blur-md border border-[#D89A52]/50 px-3 py-1 text-[11px] font-bold text-[#F4C27A] shadow-md transition-all">
-          <EyeOff className="size-3.5 text-[#F4C27A]" />
+        <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 rounded-full bg-[#0c2233]/85 backdrop-blur-md border border-[#38bdf8]/50 px-3 py-1 text-[11px] font-bold text-[#bae6fd] shadow-md transition-all">
+          <EyeOff className="size-3.5 text-[#7dd3fc]" />
           <span>Tạm ẩn 🌙</span>
         </div>
       )}
 
       {/* KHUNG ẢNH BÌA TRÀN VIỀN */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-stone-100 dark:bg-[#1A1615]">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-sky-50 dark:bg-[#0a1a26]">
         <Image
           src={story.cover || '/placeholder.svg'}
           alt={`Bìa truyện ${story.title}`}
@@ -48,11 +48,11 @@ export function StoryCard({ story }: { story: Story }) {
 
       {/* NỘI DUNG THÔNG TIN TRUYỆN */}
       <div className="flex flex-1 flex-col p-4 text-left font-sans">
-        <h3 className="font-serif text-base font-bold text-stone-800 dark:text-[#E9D7C3] line-clamp-1 group-hover:text-amber-800 dark:group-hover:text-[#F4C27A] transition-colors">
+        <h3 className="font-serif text-base font-bold text-[#0c4a6e] dark:text-[#e0f2fe] line-clamp-1 group-hover:text-[#0284c7] dark:group-hover:text-[#7dd3fc] transition-colors">
           {story.title}
         </h3>
 
-        <p className="mt-1 text-xs text-stone-500 dark:text-[#B59C86] line-clamp-1 font-medium">
+        <p className="mt-1 text-xs text-[#475569] dark:text-sky-200/70 line-clamp-1 font-medium">
           {story.author || 'Ẩn danh'}
         </p>
 
@@ -60,27 +60,27 @@ export function StoryCard({ story }: { story: Story }) {
           {(story.genres || []).slice(0, 2).map((genre) => (
             <span
               key={genre}
-              className="rounded-lg bg-stone-100 dark:bg-[#322824] border border-stone-200/60 dark:border-[#D89A52]/30 px-2.5 py-0.5 text-[10.5px] font-semibold text-stone-600 dark:text-[#F4C27A]"
+              className="rounded-lg bg-[#E0F2FE] dark:bg-sky-950/60 border border-[#bae6fd] dark:border-sky-800/60 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#0369a1] dark:text-sky-300"
             >
               {genre}
             </span>
           ))}
         </div>
 
-        <div className="mt-auto pt-3 flex items-center justify-between text-[11px] border-t border-stone-100 dark:border-white/10">
-          <div className="flex items-center gap-1 font-bold text-amber-600 dark:text-[#F4C27A]">
+        <div className="mt-auto pt-3 flex items-center justify-between text-[11px] border-t border-[#e0f2fe] dark:border-white/10">
+          <div className="flex items-center gap-1 font-bold text-amber-600 dark:text-amber-300">
             <Star className="size-3.5 fill-amber-400 text-amber-400" />
             <span>{story.rating ? Number(story.rating).toFixed(1) : "5.0"}</span>
           </div>
 
-          <div className="flex items-center gap-3 text-stone-500 dark:text-[#B59C86] font-medium">
+          <div className="flex items-center gap-3 text-[#475569] dark:text-sky-200/70 font-medium">
             <span className="flex items-center gap-1">
-              <Eye className="size-3 text-stone-400 dark:text-[#B59C86]" />
-              <span className="dark:text-[#E9D7C3]">{story.views || 0}</span>
+              <Eye className="size-3 text-sky-400 dark:text-sky-300/70" />
+              <span className="dark:text-[#e0f2fe]">{story.views || 0}</span>
             </span>
             <span className="flex items-center gap-1">
-              <BookOpen className="size-3 text-stone-400 dark:text-[#B59C86]" />
-              <span className="dark:text-[#E9D7C3]">{story.chapters?.length || (story as any).chapter_count || 0}</span>
+              <BookOpen className="size-3 text-sky-400 dark:text-sky-300/70" />
+              <span className="dark:text-[#e0f2fe]">{story.chapters?.length || (story as any).chapter_count || 0}</span>
             </span>
           </div>
         </div>

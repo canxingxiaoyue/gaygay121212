@@ -279,20 +279,20 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
       {/* NỀN ĐỒNG BỘ DỮ LIỆU */}
       {isPending && (
         <div className="fixed inset-0 z-[100] bg-black/20 backdrop-blur-[2px] flex items-center justify-center">
-          <div className="bg-white dark:bg-[#241D18] p-4 rounded-2xl shadow-2xl border border-[#F2E8DC] dark:border-white/10 flex items-center gap-3">
-            <Loader2 className="size-5 animate-spin text-[#A45C12] dark:text-[#F4C27A]" />
-            <span className="text-xs font-semibold text-[#5A3823] dark:text-[#E9D7C3]">Đang đồng bộ dữ liệu...</span>
+          <div className="bg-white dark:bg-[#0c2233] p-4 rounded-2xl shadow-2xl border border-[#cbebf0] dark:border-white/10 flex items-center gap-3">
+            <Loader2 className="size-5 animate-spin text-[#0284c7] dark:text-[#7dd3fc]" />
+            <span className="text-xs font-semibold text-[#0c4a6e] dark:text-[#e0f2fe]">Đang đồng bộ dữ liệu...</span>
           </div>
         </div>
       )}
 
       {/* BAR THÔNG TIN ADMIN & NÚT MỞ POPUP QUẢN LÝ QUYỂN */}
       {isAdmin && (
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2 px-1 text-xs font-bold text-[#7A4A2D] dark:text-[#E9D7C3]">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2 px-1 text-xs font-bold text-[#0c4a6e] dark:text-[#e0f2fe]">
           <div className="flex items-center gap-2">
             <span>{chapters.length} chương</span>
             {selectedNums.length > 0 && (
-              <span className="text-[#A45C12] dark:text-[#F4C27A] font-semibold bg-[#FFF4E7] dark:bg-[#3D2D23] px-2.5 py-0.5 rounded-full border border-[#D89A52]/40 text-[11px]">
+              <span className="text-[#0284c7] dark:text-[#7dd3fc] font-semibold bg-[#f0f9ff] dark:bg-[#0f3a57] px-2.5 py-0.5 rounded-full border border-[#38bdf8]/40 text-[11px]">
                 Đã chọn {selectedNums.length}
               </span>
             )}
@@ -300,12 +300,12 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
 
           <div className="flex items-center gap-3">
             {chapters.length > 0 && (
-              <label className="flex items-center gap-1.5 cursor-pointer select-none text-xs font-bold text-[#7A4A2D] dark:text-[#E9D7C3] hover:text-[#5A3823] transition-colors">
+              <label className="flex items-center gap-1.5 cursor-pointer select-none text-xs font-bold text-[#0c4a6e] dark:text-[#e0f2fe] hover:text-[#0c4a6e] transition-colors">
                 <input
                   type="checkbox"
                   checked={allSelected}
                   onChange={toggleSelectAll}
-                  className="size-4 rounded border-[#EEDFD0] dark:border-white/10 text-[#D89A52] focus:ring-[#D89A52] cursor-pointer accent-[#D89A52]"
+                  className="size-4 rounded border-[#cbebf0] dark:border-white/10 text-[#38bdf8] focus:ring-[#38bdf8] cursor-pointer accent-[#38bdf8]"
                 />
                 <span>Chọn tất cả</span>
               </label>
@@ -314,9 +314,9 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
             <Button 
               onClick={() => { setIsModalOpen(true); handleCancelEdit() }} 
               variant="outline" 
-              className="border-[#EEDFD0] dark:border-white/10 text-[#7A4A2D] dark:text-[#E9D7C3] bg-white dark:bg-[#241D18] hover:bg-[#FFF4E7] dark:hover:bg-[#3D2D23] gap-1.5 h-8 px-3 text-xs font-semibold rounded-xl shadow-2xs transition-all"
+              className="border-[#cbebf0] dark:border-white/10 text-[#0c4a6e] dark:text-[#e0f2fe] bg-white dark:bg-[#0c2233] hover:bg-[#f0f9ff] dark:hover:bg-[#0f3a57] gap-1.5 h-8 px-3 text-xs font-semibold rounded-xl shadow-2xs transition-all"
             >
-              <Plus className="size-3.5 text-[#A45C12] dark:text-[#F4C27A]" /> Quản lý thanh chia quyển
+              <Plus className="size-3.5 text-[#0284c7] dark:text-[#7dd3fc]" /> Quản lý thanh chia quyển
             </Button>
           </div>
         </div>
@@ -324,9 +324,9 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
 
       {/* THANH THAO TÁC STICKY KHI CHỌN CHƯƠNG */}
       {isAdmin && selectedNums.length > 0 && (
-        <div className="sticky top-20 z-40 flex flex-wrap items-center justify-between gap-3 px-5 py-3 rounded-[18px] border border-[#D89A52]/50 bg-white/95 dark:bg-[#241D18]/95 backdrop-blur-md shadow-md animate-in fade-in slide-in-from-top-2 duration-200">
-          <div className="flex items-center gap-3 text-xs sm:text-sm font-bold text-[#5A3823] dark:text-[#E9D7C3]">
-            <span className="flex items-center justify-center h-6 px-2.5 rounded-full bg-[#FFF4E7] dark:bg-[#3D2D23] border border-[#D89A52] text-[#A45C12] dark:text-[#F4C27A] text-xs font-extrabold">
+        <div className="sticky top-20 z-40 flex flex-wrap items-center justify-between gap-3 px-5 py-3 rounded-[18px] border border-[#38bdf8]/50 bg-white/95 dark:bg-[#0c2233]/95 backdrop-blur-md shadow-md animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="flex items-center gap-3 text-xs sm:text-sm font-bold text-[#0c4a6e] dark:text-[#e0f2fe]">
+            <span className="flex items-center justify-center h-6 px-2.5 rounded-full bg-[#f0f9ff] dark:bg-[#0f3a57] border border-[#38bdf8] text-[#0284c7] dark:text-[#7dd3fc] text-xs font-extrabold">
               Đã chọn {selectedNums.length} chương
             </span>
           </div>
@@ -337,7 +337,7 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
               variant="outline"
               size="sm"
               onClick={toggleSelectAll}
-              className="h-8 px-3 rounded-xl border-[#EEDFD0] dark:border-white/10 text-xs font-semibold text-[#7A4A2D] dark:text-[#E9D7C3] hover:bg-[#FFF4E7] dark:hover:bg-[#3D2D23]"
+              className="h-8 px-3 rounded-xl border-[#cbebf0] dark:border-white/10 text-xs font-semibold text-[#0c4a6e] dark:text-[#e0f2fe] hover:bg-[#f0f9ff] dark:hover:bg-[#0f3a57]"
             >
               {allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả'}
             </Button>
@@ -346,7 +346,7 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
               variant="ghost"
               size="sm"
               onClick={() => setSelectedNums([])}
-              className="h-8 px-3 rounded-xl text-xs font-semibold text-[#9B8C80] hover:text-[#5A3823] dark:text-stone-400 dark:hover:text-[#E9D7C3]"
+              className="h-8 px-3 rounded-xl text-xs font-semibold text-[#64748b] hover:text-[#0c4a6e] dark:text-stone-400 dark:hover:text-[#e0f2fe]"
             >
               Bỏ chọn
             </Button>
@@ -371,7 +371,7 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
         return (
           <div 
             key={group.start_chapter} 
-            className="rounded-[20px] border border-[#F2E8DC] dark:border-white/10 bg-white dark:bg-[#241D18] p-4 sm:p-5 shadow-[0_4px_20px_rgba(80,50,20,0.04)] transition-all duration-200"
+            className="rounded-[20px] border border-[#cbebf0] dark:border-white/10 bg-white dark:bg-[#0c2233] p-4 sm:p-5 shadow-[0_4px_20px_rgba(2,132,199,0.06)] transition-all duration-200"
           >
             {/* HEADER QUYỂN */}
             <div 
@@ -379,21 +379,21 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
               className="flex items-center justify-between cursor-pointer select-none group"
             >
               <div className="flex items-center gap-2.5">
-                <div className="flex p-2 rounded-xl bg-[#FFF4E7] dark:bg-[#3D2D23] text-[#A45C12] dark:text-[#F4C27A] shrink-0 items-center justify-center group-hover:scale-105 transition-transform duration-200">
+                <div className="flex p-2 rounded-xl bg-[#f0f9ff] dark:bg-[#0f3a57] text-[#0284c7] dark:text-[#7dd3fc] shrink-0 items-center justify-center group-hover:scale-105 transition-transform duration-200">
                   <BookOpen className="size-4.5" />
                 </div>
                 <div>
-                  <h3 className="font-serif font-bold text-[#5A3823] dark:text-[#E9D7C3] text-base sm:text-lg leading-tight">
+                  <h3 className="font-serif font-bold text-[#0c4a6e] dark:text-[#e0f2fe] text-base sm:text-lg leading-tight">
                     {group.title}
                   </h3>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="text-xs font-medium text-[#9B8C80] dark:text-[#B59C86]">
+                <span className="text-xs font-medium text-[#64748b] dark:text-[#64748b]">
                   {group.chapters.length} chương
                 </span>
-                <div className="flex size-7.5 items-center justify-center rounded-full bg-[#FFF4E7]/60 dark:bg-[#3D2D23]/60 text-[#5A3823] dark:text-[#E9D7C3] hover:bg-[#FFF4E7] dark:hover:bg-[#3D2D23] transition-colors">
+                <div className="flex size-7.5 items-center justify-center rounded-full bg-[#f0f9ff]/60 dark:bg-[#0f3a57]/60 text-[#0c4a6e] dark:text-[#e0f2fe] hover:bg-[#f0f9ff] dark:hover:bg-[#0f3a57] transition-colors">
                   {isOpen ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
                 </div>
               </div>
@@ -402,7 +402,7 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
             {/* 🌟 LƯỚI CARD CHƯƠNG ĐÃ ĐƯỢC CĂN LỀ TRÁI CÂN ĐỐI THẲNG HÀNG 100% [MỚI] */}
             {isOpen && (
               <>
-                <div className="my-3.5 border-t border-[#F6EBDD] dark:border-white/10" />
+                <div className="my-3.5 border-t border-[#cbebf0] dark:border-white/10" />
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 animate-in fade-in duration-200">
                   {group.chapters.map((ch) => {
@@ -416,8 +416,8 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
                           // 🌟 justify-start & text-left giúp tất cả tên chương bắt đầu ở mép trái thẳng hàng đứng
                           "group relative flex h-[42px] items-center justify-start px-3.5 rounded-xl border text-left transition-all duration-200 ease-out select-none cursor-pointer overflow-hidden",
                           isSelected
-                            ? "bg-gradient-to-r from-[#F4C27A] to-[#D89A52] border-[#D89A52] text-white shadow-[0_4px_12px_rgba(216,154,82,0.3)] scale-[1.01]"
-                            : "bg-white dark:bg-[#31261F] border-[#EEDFD0] dark:border-white/10 text-[#7A4A2D] dark:text-[#E9D7C3] hover:border-[#D89A52] dark:hover:border-[#D89A52] hover:bg-[#FFF8F1] dark:hover:bg-[#3D2D23] hover:-translate-y-[1px] hover:shadow-xs"
+                            ? "bg-gradient-to-r from-[#7dd3fc] to-[#38bdf8] border-[#38bdf8] text-white shadow-[0_4px_12px_rgba(56,189,248,0.3)] scale-[1.01]"
+                            : "bg-white dark:bg-[#0c2233] border-[#cbebf0] dark:border-white/10 text-[#0c4a6e] dark:text-[#e0f2fe] hover:border-[#38bdf8] dark:hover:border-[#38bdf8] hover:bg-[#f0f9ff] dark:hover:bg-[#0f3a57] hover:-translate-y-[1px] hover:shadow-xs"
                         )}
                       >
                         {/* CHECKBOX ADMIN */}
@@ -429,7 +429,7 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
                               e.stopPropagation()
                               toggleSelectChapter(ch.number)
                             }}
-                            className="size-3.5 rounded border-stone-300 dark:border-stone-700 text-[#D89A52] focus:ring-[#D89A52] cursor-pointer shrink-0 mr-2 accent-[#D89A52]"
+                            className="size-3.5 rounded border-stone-300 dark:border-stone-700 text-[#38bdf8] focus:ring-[#38bdf8] cursor-pointer shrink-0 mr-2 accent-[#38bdf8]"
                           />
                         )}
 
@@ -441,7 +441,7 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
                             "text-[12px] font-bold uppercase tracking-tight truncate flex-1 text-left transition-colors min-w-0",
                             isSelected
                               ? "text-white"
-                              : "text-[#7A4A2D] dark:text-[#E9D7C3] group-hover:text-[#5A3823] dark:group-hover:text-[#F4C27A]"
+                              : "text-[#0c4a6e] dark:text-[#e0f2fe] group-hover:text-[#0c4a6e] dark:group-hover:text-[#7dd3fc]"
                           )}
                         >
                           {ch.title}
@@ -455,7 +455,7 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
                               e.stopPropagation() 
                               handleDeleteChapterClick(ch.number, ch.title)
                             }}
-                            className="p-0.5 text-[#9B8C80] hover:text-rose-600 dark:hover:text-rose-400 rounded transition-colors opacity-0 group-hover:opacity-100 ml-1 shrink-0"
+                            className="p-0.5 text-[#64748b] hover:text-rose-600 dark:hover:text-rose-400 rounded transition-colors opacity-0 group-hover:opacity-100 ml-1 shrink-0"
                             title={`Xóa vĩnh viễn ${ch.title}`}
                           >
                             <Trash2 className="size-3" />
@@ -474,89 +474,89 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
       {/* POPUP MODAL QUẢN LÝ QUYỂN */}
       {isAdmin && isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-[28px] bg-white dark:bg-[#241D18] p-6 sm:p-7 shadow-2xl border border-[#F2E8DC] dark:border-white/10 transform transition-all max-h-[88vh] overflow-y-auto">
+          <div className="w-full max-w-md rounded-[28px] bg-white dark:bg-[#0c2233] p-6 sm:p-7 shadow-2xl border border-[#cbebf0] dark:border-white/10 transform transition-all max-h-[88vh] overflow-y-auto">
             
-            <div className="flex justify-between items-center mb-4 border-b border-[#F6EBDD] dark:border-white/10 pb-3">
-              <h3 className="text-lg font-serif font-bold text-[#5A3823] dark:text-[#E9D7C3] flex items-center gap-2">
-                {isEditMode ? <Edit2 className="size-5 text-[#A45C12] animate-pulse" /> : <Plus className="size-5 text-[#A45C12]" />}
+            <div className="flex justify-between items-center mb-4 border-b border-[#cbebf0] dark:border-white/10 pb-3">
+              <h3 className="text-lg font-serif font-bold text-[#0c4a6e] dark:text-[#e0f2fe] flex items-center gap-2">
+                {isEditMode ? <Edit2 className="size-5 text-[#0284c7] animate-pulse" /> : <Plus className="size-5 text-[#0284c7]" />}
                 {isEditMode ? 'Chỉnh sửa Quyển' : 'Tạo thanh Quyển mới'}
               </h3>
-              <button onClick={() => setIsModalOpen(false)} className="text-[#9B8C80] hover:text-[#5A3823] dark:hover:text-[#E9D7C3] transition">
+              <button onClick={() => setIsModalOpen(false)} className="text-[#64748b] hover:text-[#0c4a6e] dark:hover:text-[#e0f2fe] transition">
                 <XCircle className="size-6" />
               </button>
             </div>
             
             <div className="space-y-4">
-              <div className="bg-[#FFF9F4] dark:bg-[#31261F] p-4 rounded-2xl border border-[#EEDFD0] dark:border-white/10 space-y-3">
+              <div className="bg-[#f0f9ff] dark:bg-[#0c2233] p-4 rounded-2xl border border-[#cbebf0] dark:border-white/10 space-y-3">
                 <div className="grid grid-cols-2 gap-2">
                   <div className="text-left">
-                    <label className="text-[10px] font-bold text-[#9B8C80] uppercase tracking-wide">Số quyển:</label>
+                    <label className="text-[10px] font-bold text-[#64748b] uppercase tracking-wide">Số quyển:</label>
                     <Input 
                       type="number" 
                       min={1}
                       value={editVol.volumeNumber} 
                       onChange={(e) => setEditVol({...editVol, volumeNumber: parseInt(e.target.value) || 1})} 
-                      className="mt-1 border-[#EEDFD0] dark:border-white/10 font-semibold bg-white dark:bg-[#241D18] text-[#5A3823] dark:text-[#E9D7C3] h-9 rounded-xl"
+                      className="mt-1 border-[#cbebf0] dark:border-white/10 font-semibold bg-white dark:bg-[#0c2233] text-[#0c4a6e] dark:text-[#e0f2fe] h-9 rounded-xl"
                     />
                   </div>
                   <div className="text-left">
-                    <label className="text-[10px] font-bold text-[#9B8C80] uppercase tracking-wide">Chương bắt đầu:</label>
+                    <label className="text-[10px] font-bold text-[#64748b] uppercase tracking-wide">Chương bắt đầu:</label>
                     <Input 
                       type="number" 
                       min={1}
                       value={editVol.startChapter} 
                       onChange={(e) => setEditVol({...editVol, startChapter: parseInt(e.target.value) || 1})} 
                       disabled={isEditMode}
-                      className="mt-1 border-[#EEDFD0] dark:border-white/10 font-semibold bg-white dark:bg-[#241D18] text-[#5A3823] dark:text-[#E9D7C3] h-9 rounded-xl disabled:opacity-50"
+                      className="mt-1 border-[#cbebf0] dark:border-white/10 font-semibold bg-white dark:bg-[#0c2233] text-[#0c4a6e] dark:text-[#e0f2fe] h-9 rounded-xl disabled:opacity-50"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="text-left">
-                    <label className="text-[10px] font-bold text-[#9B8C80] uppercase tracking-wide">Tên quyển:</label>
+                    <label className="text-[10px] font-bold text-[#64748b] uppercase tracking-wide">Tên quyển:</label>
                     <Input 
                       value={editVol.volumeName} 
                       onChange={(e) => setEditVol({...editVol, volumeName: e.target.value})} 
                       placeholder="Nhập tên quyển..."
-                      className="mt-1 border-[#EEDFD0] dark:border-white/10 font-semibold bg-white dark:bg-[#241D18] text-[#5A3823] dark:text-[#E9D7C3] h-9 rounded-xl"
+                      className="mt-1 border-[#cbebf0] dark:border-white/10 font-semibold bg-white dark:bg-[#0c2233] text-[#0c4a6e] dark:text-[#e0f2fe] h-9 rounded-xl"
                     />
                   </div>
                   <div className="text-left">
-                    <label className="text-[10px] font-bold text-[#9B8C80] uppercase tracking-wide">Chương kết thúc (nếu có):</label>
+                    <label className="text-[10px] font-bold text-[#64748b] uppercase tracking-wide">Chương kết thúc (nếu có):</label>
                     <Input 
                       type="number" 
                       value={editVol.endChapter} 
                       onChange={(e) => setEditVol({...editVol, endChapter: e.target.value})} 
                       placeholder="Ví dụ: 192"
-                      className="mt-1 border-[#EEDFD0] dark:border-white/10 font-semibold bg-white dark:bg-[#241D18] text-[#5A3823] dark:text-[#E9D7C3] h-9 rounded-xl"
+                      className="mt-1 border-[#cbebf0] dark:border-white/10 font-semibold bg-white dark:bg-[#0c2233] text-[#0c4a6e] dark:text-[#e0f2fe] h-9 rounded-xl"
                     />
                   </div>
                 </div>
 
                 <div className="text-left">
-                  <label className="text-[10px] font-bold text-[#9B8C80] uppercase tracking-wide">Mô tả quyển (nếu có):</label>
+                  <label className="text-[10px] font-bold text-[#64748b] uppercase tracking-wide">Mô tả quyển (nếu có):</label>
                   <Textarea 
                     value={editVol.description} 
                     onChange={(e) => setEditVol({...editVol, description: e.target.value})} 
                     placeholder="Nhập mô tả ngắn cho quyển này..."
-                    className="mt-1 border-[#EEDFD0] dark:border-white/10 font-semibold bg-white dark:bg-[#241D18] text-[#5A3823] dark:text-[#E9D7C3] min-h-[50px] text-xs rounded-xl"
+                    className="mt-1 border-[#cbebf0] dark:border-white/10 font-semibold bg-white dark:bg-[#0c2233] text-[#0c4a6e] dark:text-[#e0f2fe] min-h-[50px] text-xs rounded-xl"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-1 border-t border-[#F6EBDD] dark:border-white/10">
+              <div className="flex justify-end gap-2 pt-1 border-t border-[#cbebf0] dark:border-white/10">
                 {isEditMode ? (
-                  <Button variant="outline" onClick={handleCancelEdit} disabled={isPending} className="rounded-xl h-9 text-xs font-semibold text-[#9B8C80]">
+                  <Button variant="outline" onClick={handleCancelEdit} disabled={isPending} className="rounded-xl h-9 text-xs font-semibold text-[#64748b]">
                     Hủy chỉnh sửa
                   </Button>
                 ) : (
-                  <Button variant="ghost" onClick={() => setIsModalOpen(false)} disabled={isPending} className="rounded-xl h-9 text-xs font-semibold text-[#9B8C80]">
+                  <Button variant="ghost" onClick={() => setIsModalOpen(false)} disabled={isPending} className="rounded-xl h-9 text-xs font-semibold text-[#64748b]">
                     Hủy
                   </Button>
                 )}
 
-                <Button onClick={handleSaveVolume} disabled={isPending} className="bg-[#A45C12] hover:bg-[#8A490F] text-white rounded-xl h-9 text-xs font-semibold transition-all">
+                <Button onClick={handleSaveVolume} disabled={isPending} className="bg-[#0284c7] hover:bg-[#0369a1] text-white rounded-xl h-9 text-xs font-semibold transition-all">
                   {isPending && <Loader2 className="size-4 animate-spin mr-1.5" />} 
                   {isEditMode ? 'Cập nhật' : 'Lưu quyển'}
                 </Button>
@@ -564,8 +564,8 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
 
               {/* DANH SÁCH CÁC QUYỂN HIỆN TẠI */}
               {volumes.length > 0 && (
-                <div className="pt-4 border-t border-[#F6EBDD] dark:border-white/10">
-                  <span className="text-[10px] font-bold text-[#9B8C80] uppercase tracking-wider mb-2 block text-left">Các quyển hiện tại:</span>
+                <div className="pt-4 border-t border-[#cbebf0] dark:border-white/10">
+                  <span className="text-[10px] font-bold text-[#64748b] uppercase tracking-wider mb-2 block text-left">Các quyển hiện tại:</span>
                   <div className="space-y-2 max-h-44 overflow-y-auto pr-1">
                     {[...volumes]
                       .map(v => ({ ...v, parsed: parseVolumeTitle(v.title) }))
@@ -584,22 +584,22 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
                             className={cn(
                               "flex items-center justify-between p-3 rounded-2xl border cursor-pointer transition-all duration-200 group relative overflow-hidden text-left",
                               isActive 
-                                ? "bg-[#FFF4E7] dark:bg-[#3D2D23] border-[#D89A52]" 
-                                : "bg-[#FFF9F4] dark:bg-[#31261F] border-[#EEDFD0] dark:border-white/10 hover:border-[#D89A52]"
+                                ? "bg-[#f0f9ff] dark:bg-[#0f3a57] border-[#38bdf8]" 
+                                : "bg-[#f0f9ff] dark:bg-[#0c2233] border-[#cbebf0] dark:border-white/10 hover:border-[#38bdf8]"
                             )}
                             title="Bấm vào để chỉnh sửa quyển này"
                           >
                             <div className="flex items-start gap-3">
-                              <span className={cn("text-base mt-0.5", isActive ? "text-[#A45C12]" : "text-[#9B8C80] group-hover:text-[#A45C12]")}>📖</span>
+                              <span className={cn("text-base mt-0.5", isActive ? "text-[#0284c7]" : "text-[#64748b] group-hover:text-[#0284c7]")}>📖</span>
                               <div>
-                                <p className={cn("text-xs font-bold", isActive ? "text-[#5A3823] dark:text-[#E9D7C3]" : "text-[#7A4A2D] dark:text-[#E9D7C3]")}>
+                                <p className={cn("text-xs font-bold", isActive ? "text-[#0c4a6e] dark:text-[#e0f2fe]" : "text-[#0c4a6e] dark:text-[#e0f2fe]")}>
                                   {getVolumeDisplayName(v.title)}
                                 </p>
-                                <p className="text-[11px] font-semibold text-[#9B8C80] dark:text-stone-400 mt-0.5">
+                                <p className="text-[11px] font-semibold text-[#64748b] dark:text-stone-400 mt-0.5">
                                   Chương {v.start_chapter} → {finalEndChapter}
                                 </p>
                                 {v.parsed.description && (
-                                  <p className="text-[10px] text-[#9B8C80] italic line-clamp-1 mt-0.5 max-w-[200px]">
+                                  <p className="text-[10px] text-[#64748b] italic line-clamp-1 mt-0.5 max-w-[200px]">
                                     {v.parsed.description}
                                   </p>
                                 )}
@@ -609,7 +609,7 @@ export function ChapterVolumeList({ storySlug, chapters, volumes, isAdmin }: Cha
                             <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-20">
                               <button 
                                 onClick={(e) => { e.stopPropagation(); handleEditClick(v) }}
-                                className="p-1.5 text-[#A45C12] bg-[#FFF4E7] dark:bg-[#3D2D23] hover:bg-[#FFE8D1] rounded-lg transition"
+                                className="p-1.5 text-[#0284c7] bg-[#f0f9ff] dark:bg-[#0f3a57] hover:bg-[#E0F2FE] rounded-lg transition"
                                 title="Chỉnh sửa"
                               >
                                 <Edit2 className="size-3.5" />

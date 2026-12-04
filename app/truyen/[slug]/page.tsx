@@ -53,7 +53,7 @@ export default async function StoryDetailPage({
         <main className="mx-auto w-full max-w-md flex-1 px-4 pt-20 pb-32 text-center font-sans">
           <h1 className="text-2xl font-bold text-stone-800 dark:text-stone-100">Truyện tạm ẩn</h1>
           <p className="text-sm text-stone-500 mt-2">Truyện này đã được quản trị viên tạm thời ẩn khỏi chế độ công khai.</p>
-          <Link href="/" className="mt-6 inline-block rounded-full bg-amber-800 hover:bg-amber-900 text-white px-5 py-2 text-sm font-semibold transition">
+          <Link href="/" className="mt-6 inline-block rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white px-5 py-2 text-sm font-semibold transition">
             Quay về trang chủ
           </Link>
         </main>
@@ -79,7 +79,7 @@ export default async function StoryDetailPage({
   const displayViews = (story.views || 0) + 1
 
   return (
-    <div className="flex min-h-screen flex-col font-sans">
+    <div className="flex min-h-screen flex-col font-sans bg-[#EAF5F8] dark:bg-background">
       <SiteHeader />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-32">
         <nav className="mb-5 flex items-center gap-1 text-sm text-muted-foreground">
@@ -100,7 +100,7 @@ export default async function StoryDetailPage({
           isAdmin={!!isAdmin}
         >
           <div className="grid gap-6 md:grid-cols-[260px_1fr] items-start">
-            <div className="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-[22px] border border-stone-200/80 dark:border-stone-800/80 bg-stone-100 dark:bg-stone-950 shadow-md self-start shrink-0">
+            <div className="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-[22px] border border-[#cbebf0] dark:border-white/10 bg-sky-50 dark:bg-[#0a1a26] shadow-md self-start shrink-0">
               <img
                 src={story.cover || '/placeholder.svg'}
                 alt={`Bìa truyện ${story.title}`}
@@ -110,7 +110,7 @@ export default async function StoryDetailPage({
 
             <div className="flex flex-col gap-4">
               <div>
-                <h1 className="font-serif text-3xl font-bold leading-tight md:text-4xl text-stone-800 dark:text-stone-100">
+                <h1 className="font-serif text-3xl font-bold leading-tight md:text-4xl text-[#0c4a6e] dark:text-[#e0f2fe]">
                   {story.title}
                 </h1>
                 <p className="mt-1 text-stone-600 dark:text-stone-400">
@@ -128,7 +128,7 @@ export default async function StoryDetailPage({
                     <Link
                       key={g}
                       href={targetHref}
-                      className="rounded-full border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 px-3 py-1 text-xs font-medium text-stone-600 dark:text-stone-400 hover:border-[#8B5E3C] hover:text-[#8B5E3C] transition-colors"
+                      className="rounded-full border border-[#bae6fd] dark:border-sky-800 bg-[#E0F2FE] dark:bg-sky-950/60 px-3 py-1 text-xs font-medium text-[#0369a1] dark:text-sky-300 hover:border-[#0284c7] hover:text-[#0284c7] transition-colors"
                     >
                       {g}
                     </Link>
@@ -156,7 +156,7 @@ export default async function StoryDetailPage({
                 
                 {story.link && (
                   <div className="text-sm font-medium text-stone-600 dark:text-stone-400">
-                    Link bản gốc: <a href={story.link} target="_blank" rel="noopener noreferrer" className="text-amber-700 dark:text-amber-500 hover:underline font-bold">Tại đây</a>
+                    Link bản gốc: <a href={story.link} target="_blank" rel="noopener noreferrer" className="text-[#0284c7] dark:text-sky-400 hover:underline font-bold">Tại đây</a>
                   </div>
                 )}
               </div>
@@ -171,7 +171,7 @@ export default async function StoryDetailPage({
 
           <section className="mt-10">
             <div className="mb-4 flex items-center justify-between gap-4">
-              <h2 className="font-serif text-2xl font-bold text-stone-800 dark:text-stone-100">
+              <h2 className="font-serif text-2xl font-bold text-[#0c4a6e] dark:text-[#e0f2fe]">
                 Danh sách chương
               </h2>
               <AddChapterButton storySlug={story.slug} currentCount={story.chapters.length} />
