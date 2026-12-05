@@ -5,6 +5,7 @@ import { auth } from '@clerk/nextjs/server'
 import fs from 'fs/promises'
 import path from 'path'
 import { put } from '@vercel/blob' 
+import { unstable_cache, updateTag } from 'next/cache'
 import { Story } from '@/lib/stories'
 const STORIES: Story[] = []
 
@@ -211,17 +212,7 @@ function ensureStoriesSchema(): Promise<void> {
 }
 
 // 🌟 ACTION: GỘP TRUYỆN VÀ QUÉT LẤY LƯỢT XEM CHÍNH XÁC NHẤT (Math.max)
-export async function getMergedStories(onlyPublic: boolean = false): Promise<Story[]> {
-  let userId: string | null = null
-  try {
-    const authObj = await auth()
-    userId = authObj.userId
-  } catch (_) {
-    userId = null
-  }
-
-  const isAdmin = checkIsAdmin(userId)
-
+async function loadMergedStoriesUncached(): Promise<Story[]> {
   try {
     // Chỉ chạy migration 1 lần / tiến trình (trước đây chạy 6 câu ALTER mỗi lần mở trang)
     await ensureStoriesSchema()
@@ -336,19 +327,42 @@ export async function getMergedStories(onlyPublic: boolean = false): Promise<Sto
       return timeB - timeA
     })
     
-    if (onlyPublic && !isAdmin) {
-      return fullyMergedStories.filter((s) => s.is_public !== false)
-    }
-
     return fullyMergedStories
   } catch (e) {
     console.error("Lỗi đọc danh sách truyện từ Postgres:", e)
+    throw e // ném lỗi để KHÔNG bị cache kết quả rỗng
+  }
+}
+
+// Cache danh sách truyện giữa các request (60s, hoặc xóa ngay khi admin thay đổi dữ liệu)
+const loadMergedStoriesCached = unstable_cache(loadMergedStoriesUncached, ['merged-stories-v1'], {
+  revalidate: 60,
+  tags: ['stories'],
+})
+
+export async function getMergedStories(onlyPublic: boolean = false): Promise<Story[]> {
+  let userId: string | null = null
+  try {
+    const authObj = await auth()
+    userId = authObj.userId
+  } catch (_) {
+    userId = null
+  }
+  const isAdmin = checkIsAdmin(userId)
+
+  try {
+    const all = await loadMergedStoriesCached()
+    if (onlyPublic && !isAdmin) {
+      return all.filter((s) => s.is_public !== false)
+    }
+    return all
+  } catch (e) {
     return Array.isArray(STORIES) ? STORIES : []
   }
 }
 
 // ACTION: BẬT / TẮT TRẠNG THÁI CÔNG KHAI TRUYỆN
-export async function togglePublishStory(storySlug: string, currentIsPublic: boolean) {
+async function togglePublishStory_impl(storySlug: string, currentIsPublic: boolean) {
   const { userId } = await auth()
   if (!checkIsAdmin(userId)) return { success: false, error: 'Bạn không có quyền quản trị!' }
 
@@ -379,7 +393,7 @@ export async function togglePublishStory(storySlug: string, currentIsPublic: boo
 }
 
 // ACTION: XÓA SẠCH TRUYỆN
-export async function deleteStory(storySlug: string) {
+async function deleteStory_impl(storySlug: string) {
   const { userId } = await auth()
   if (!checkIsAdmin(userId)) return { success: false, error: 'Bạn không có quyền quản trị!' }
 
@@ -404,7 +418,7 @@ export async function deleteStory(storySlug: string) {
 }
 
 // ACTION: THÊM 1 CHƯƠNG MỚI
-export async function addNewChapter(storySlug: string, currentChapterCount: number) {
+async function addNewChapter_impl(storySlug: string, currentChapterCount: number) {
   const { userId } = await auth()
   if (!checkIsAdmin(userId)) return { success: false, error: 'Bạn không có quyền quản trị!' }
 
@@ -488,7 +502,7 @@ export async function addNewChapter(storySlug: string, currentChapterCount: numb
 }
 
 // ACTION: TẠO TRUYỆN MỚI TRÊN WEB
-export async function createNewStory(data: {
+async function createNewStory_impl(data: {
   slug: string; 
   title: string; 
   author: string; 
@@ -639,7 +653,7 @@ export async function uploadCommentImage(formData: FormData) {
 }
 
 // ACTION LƯU HOẶC SỬA NỘI DUNG CHƯƠNG
-export async function updateChapterContent(storySlug: string, chapterNum: number, content: string, title: string) {
+async function updateChapterContent_impl(storySlug: string, chapterNum: number, content: string, title: string) {
   const { userId } = await auth()
   if (!checkIsAdmin(userId)) return { success: false, error: 'Bạn không có quyền quản trị!' }
 
@@ -667,7 +681,7 @@ export async function updateChapterContent(storySlug: string, chapterNum: number
 }
 
 // ACTION LƯU HOẶC SỬA GIỚI THIỆU TRUYỆN
-export async function updateStoryMetadata(slug: string, description: string, link: string, genres: string) {
+async function updateStoryMetadata_impl(slug: string, description: string, link: string, genres: string) {
   const { userId } = await auth()
   if (!checkIsAdmin(userId)) return { success: false, error: 'Bạn không có quyền quản trị!' }
 
@@ -687,7 +701,7 @@ export async function updateStoryMetadata(slug: string, description: string, lin
 }
 
 // ACTION: CHỈNH SỬA TOÀN DIỆN THÔNG TIN TRUYỆN
-export async function updateFullStoryInfo(
+async function updateFullStoryInfo_impl(
   slug: string,
   data: { title: string; author: string; cover: string; description: string; link: string; genres: string; password?: string; status?: string }
 ) {
@@ -738,7 +752,7 @@ export async function updateFullStoryInfo(
 }
 
 // ACTION: LẤY DANH SÁCH QUYỂN CỦA TRUYỆN
-export async function getStoryVolumes(storySlug: string) {
+async function getStoryVolumesUncached(storySlug: string) {
   try {
     const res = await sql`
       SELECT start_chapter, title FROM story_volumes 
@@ -753,7 +767,7 @@ export async function getStoryVolumes(storySlug: string) {
 }
 
 // ACTION: THÊM / SỬA THANH CHIA QUYỂN
-export async function addOrUpdateVolume(storySlug: string, startChapter: number, title: string) {
+async function addOrUpdateVolume_impl(storySlug: string, startChapter: number, title: string) {
   const { userId } = await auth()
   if (!checkIsAdmin(userId)) return { success: false, error: 'Bạn không có quyền quản trị!' }
 
@@ -771,7 +785,7 @@ export async function addOrUpdateVolume(storySlug: string, startChapter: number,
 }
 
 // ACTION: XÓA THANH CHIA QUYỂN
-export async function deleteVolume(storySlug: string, startChapter: number) {
+async function deleteVolume_impl(storySlug: string, startChapter: number) {
   const { userId } = await auth()
   if (!checkIsAdmin(userId)) return { success: false, error: 'Bạn không có quyền quản trị!' }
 
@@ -787,7 +801,7 @@ export async function deleteVolume(storySlug: string, startChapter: number) {
 }
 
 // ACTION: XÓA CHƯƠNG
-export async function deleteChapter(storySlug: string, chapterNum: number) {
+async function deleteChapter_impl(storySlug: string, chapterNum: number) {
   const { userId } = await auth()
   if (!checkIsAdmin(userId)) {
     return { success: false, error: 'Bạn không có quyền quản trị!' }
@@ -857,7 +871,7 @@ export async function deleteChapter(storySlug: string, chapterNum: number) {
 }
 
 // ACTION: UPLOAD DANH SÁCH CHƯƠNG HÀNG LOẠT
-export async function uploadChaptersFromText(storySlug: string, chapters: { number: number; title: string; content: string }[]) {
+async function uploadChaptersFromText_impl(storySlug: string, chapters: { number: number; title: string; content: string }[]) {
   const { userId } = await auth()
   if (!checkIsAdmin(userId)) return { success: false, error: 'Bạn không có quyền quản trị!' }
 
@@ -899,7 +913,7 @@ export async function uploadChaptersFromText(storySlug: string, chapters: { numb
 }
 
 // ACTION: NHẬP ĐỒNG LOẠT DANH SÁCH CHƯƠNG
-export async function bulkImportChapters(
+async function bulkImportChapters_impl(
   storySlug: string,
   startCount: number,
   chapters: { title: string; content: string }[]
@@ -952,7 +966,7 @@ export async function bulkImportChapters(
 }
 
 // ACTION: XÓA CÙNG LÚC NHIỀU CHƯƠNG ĐÃ CHỌN
-export async function bulkDeleteChapters(storySlug: string, chapterNums: number[]) {
+async function bulkDeleteChapters_impl(storySlug: string, chapterNums: number[]) {
   const { userId } = await auth()
   if (!checkIsAdmin(userId)) {
     return { success: false, error: 'Bạn không có quyền quản trị!' }
@@ -1023,7 +1037,7 @@ export async function bulkDeleteChapters(storySlug: string, chapterNums: number[
   }
 }
 // 🌟 10. ACTION: LẤY NHANH 1 TRUYỆN DUY NHẤT ĐỂ TRANG CHI TIẾT TẢI TRONG 0.1 GIÂY (CHỐNG LAG)
-export async function getStoryBySlug(slug: string): Promise<Story | null> {
+async function getStoryBySlugUncached(slug: string): Promise<Story | null> {
   try {
     const [dbStoryRes, metaRes, viewsRes] = await Promise.all([
       sql`SELECT * FROM stories WHERE slug = ${slug} LIMIT 1`,
@@ -1080,3 +1094,97 @@ export async function getStoryBySlug(slug: string): Promise<Story | null> {
     return null
   }
 }
+
+// Các hàm ghi dữ liệu: sau khi chạy xong thì xóa cache danh sách truyện
+export async function togglePublishStory(...args: Parameters<typeof togglePublishStory_impl>) {
+  const result = await togglePublishStory_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function deleteStory(...args: Parameters<typeof deleteStory_impl>) {
+  const result = await deleteStory_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function addNewChapter(...args: Parameters<typeof addNewChapter_impl>) {
+  const result = await addNewChapter_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function createNewStory(...args: Parameters<typeof createNewStory_impl>) {
+  const result = await createNewStory_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function updateChapterContent(...args: Parameters<typeof updateChapterContent_impl>) {
+  const result = await updateChapterContent_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function updateStoryMetadata(...args: Parameters<typeof updateStoryMetadata_impl>) {
+  const result = await updateStoryMetadata_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function updateFullStoryInfo(...args: Parameters<typeof updateFullStoryInfo_impl>) {
+  const result = await updateFullStoryInfo_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function deleteChapter(...args: Parameters<typeof deleteChapter_impl>) {
+  const result = await deleteChapter_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function uploadChaptersFromText(...args: Parameters<typeof uploadChaptersFromText_impl>) {
+  const result = await uploadChaptersFromText_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function bulkImportChapters(...args: Parameters<typeof bulkImportChapters_impl>) {
+  const result = await bulkImportChapters_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function bulkDeleteChapters(...args: Parameters<typeof bulkDeleteChapters_impl>) {
+  const result = await bulkDeleteChapters_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function getStoryBySlug(slug: string): Promise<Story | null> {
+  return unstable_cache(() => getStoryBySlugUncached(slug), ['story-by-slug-v1', slug], {
+    revalidate: 60,
+    tags: ['stories'],
+  })()
+}
+
+export async function getStoryVolumes(storySlug: string) {
+  return unstable_cache(() => getStoryVolumesUncached(storySlug), ['story-volumes-v1', storySlug], {
+    revalidate: 60,
+    tags: ['stories'],
+  })()
+}
+
+export async function addOrUpdateVolume(...args: Parameters<typeof addOrUpdateVolume_impl>) {
+  const result = await addOrUpdateVolume_impl(...args)
+  updateTag('stories')
+  return result
+}
+
+export async function deleteVolume(...args: Parameters<typeof deleteVolume_impl>) {
+  const result = await deleteVolume_impl(...args)
+  updateTag('stories')
+  return result
+}
+

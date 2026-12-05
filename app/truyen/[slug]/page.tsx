@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { sql } from '@vercel/postgres'
+import { after } from 'next/server'
+import { getChapterTitles } from '@/lib/chapter-data'
 import { Eye, BookOpen, ChevronRight, Home } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { ReadActions } from '@/components/read-actions'
@@ -33,7 +34,7 @@ export default async function StoryDetailPage({
     auth().catch(() => ({ userId: null })),
     getStoryBySlug(slug), // 🌟 Dùng hàm chuyên biệt chỉ quét 1 truyện
     getStoryVolumes(slug),
-    sql`SELECT chapter_number, title FROM chapter_contents WHERE story_slug = ${slug}`.catch(() => ({ rows: [] }))
+    getChapterTitles(slug).then((rows) => ({ rows })).catch(() => ({ rows: [] as any[] }))
   ])
 
   const userId = authObj?.userId
@@ -43,7 +44,7 @@ export default async function StoryDetailPage({
   if (!story) notFound()
 
   // 🌟 KHÔNG ĐỢI DATABASE CỘNG LƯỢT XEM NỮA MÀ CHO CHẠY NGẦM BACKGROUND ĐỂ TRANG LOAD NGAY LẬP TỨC
-  incrementViews(slug).catch(() => {})
+  after(() => incrementViews(slug))
 
   const isPublic = (story as any).is_public !== false
   if (!isPublic && !isAdmin) {

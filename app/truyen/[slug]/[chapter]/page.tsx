@@ -3,7 +3,7 @@ import path from 'path'
 import Link from 'next/link' // Bổ sung import Link
 import { notFound } from 'next/navigation'
 import { after } from 'next/server'
-import { sql } from '@vercel/postgres'
+import { getChapterTitles, getChapterContent } from '@/lib/chapter-data'
 import { auth } from '@clerk/nextjs/server'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
@@ -42,15 +42,15 @@ export default async function ChapterPage({
   // 2+3+7. Chạy SONG SONG: danh sách truyện, tiêu đề các chương, nội dung chương hiện tại
   const [allStories, dbChaptersResult, dbResultRaw] = await Promise.all([
     getMergedStories(false),
-    sql`SELECT chapter_number, title FROM chapter_contents WHERE story_slug = ${slug}`.catch((error) => {
-      console.error("Lỗi đọc dữ liệu chương từ Postgres:", error)
-      return null
-    }),
-    sql`
-      SELECT content, title FROM chapter_contents 
-      WHERE story_slug = ${slug} AND chapter_number = ${chapterNum}
-      LIMIT 1
-    `.catch(() => null),
+    getChapterTitles(slug)
+      .then((rows) => ({ rows }))
+      .catch((error) => {
+        console.error("Lỗi đọc dữ liệu chương từ Postgres:", error)
+        return null
+      }),
+    getChapterContent(slug, chapterNum)
+      .then((rows) => ({ rows }))
+      .catch(() => null),
   ])
 
   const story = allStories.find((s) => s.slug === slug)
