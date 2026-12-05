@@ -60,16 +60,16 @@ function NavItems({
             className={
               variant === 'desktop'
                 ? cn(
-                    'shrink-0 rounded-full px-3 py-1.5 text-xs xl:text-sm font-semibold transition-all whitespace-nowrap',
+                    'inline-flex h-9 shrink-0 items-center justify-center rounded-full border px-3 text-xs xl:px-3.5 xl:text-sm font-semibold leading-none transition-all whitespace-nowrap',
                     active
-                      ? 'bg-[#E0F2FE] text-[#0284c7] font-bold border border-[#bae6fd] shadow-xs dark:bg-sky-950/80 dark:text-sky-300 dark:border-sky-800'
-                      : 'text-[#475569] dark:text-stone-300 hover:text-[#0284c7] hover:bg-[#E0F2FE]/70 dark:hover:text-sky-300 dark:hover:bg-sky-950/50',
+                      ? 'bg-[#E0F2FE] text-[#0284c7] font-bold border-[#bae6fd] shadow-xs dark:bg-sky-950/80 dark:text-sky-300 dark:border-sky-800'
+                      : 'border-transparent text-[#475569] dark:text-stone-300 hover:text-[#0284c7] hover:bg-[#E0F2FE]/70 dark:hover:text-sky-300 dark:hover:bg-sky-950/50',
                   )
                 : cn(
                     'rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors flex items-center justify-between',
                     active
-                      ? 'bg-[#E0F2FE] text-[#0284c7] font-bold dark:bg-sky-950 dark:text-sky-300'
-                      : 'text-[#334155] dark:text-stone-300 hover:text-[#0284c7] hover:bg-sky-50 dark:hover:bg-sky-950/50',
+                      ? 'bg-[#E0F2FE] text-[#0284c7] font-bold ring-1 ring-[#bae6fd] dark:ring-sky-800 dark:bg-sky-950 dark:text-sky-300'
+                      : 'text-[#334155] dark:text-stone-300 hover:text-[#0284c7] hover:bg-white dark:hover:bg-sky-950/50',
                   )
             }
           >
@@ -122,12 +122,12 @@ export function SiteHeader() {
   return (
     <header className="w-full border-b border-[#cbebf0] dark:border-border bg-white/90 dark:bg-background/95 backdrop-blur-md sticky top-0 z-40 font-cute-quicksand transition-colors">
       <style dangerouslySetInnerHTML={{ __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&family=Comfortaa:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap');
         .font-cute-quicksand {
-          font-family: 'Quicksand', sans-serif !important;
+          font-family: 'Quicksand', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
         }
         .font-cute-thu-phap {
-          font-family: 'Great Vibes', 'Dancing Script', cursive !important;
+          font-family: 'Great Vibes', 'Dancing Script', var(--font-han), 'Zhi Mang Xing', cursive !important;
         }
         .no-scrollbar::-webkit-scrollbar {
           display: none;
@@ -144,14 +144,14 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-3 sm:px-6">
         
         {/* LOGO */}
-        <Link href="/" className="flex items-center shrink-0 hover:text-[#0284c7] transition-colors select-none pr-2">
-          <span className="font-cute-thu-phap text-[19px] sm:text-xl lg:text-2xl font-normal tracking-wide whitespace-nowrap pt-1 text-[#1e293b] dark:text-foreground hover:text-[#0284c7] transition-colors">
-            ⋆｡˚☾Fengyu.✦ ݁˖
+        <Link href="/" className="flex h-9 items-center shrink-0 hover:text-[#0284c7] transition-colors select-none pr-2">
+          <span className="font-cute-thu-phap text-[19px] sm:text-xl lg:text-2xl font-normal leading-none tracking-wide whitespace-nowrap pt-1 text-[#1e293b] dark:text-foreground hover:text-[#0284c7] transition-colors">
+            ⋆｡˚☾月.✦ ݁˖
           </span>
         </Link>
 
         {/* ĐIỀU HƯỚNG MÁY TÍNH (lg) - ĐỒNG BỘ MÀU XANH DƯƠNG KHI HOVER & ACTIVE */}
-        <nav className="hidden items-center gap-1.5 xl:gap-2.5 lg:flex flex-1 justify-center min-w-0 overflow-x-auto no-scrollbar py-1">
+        <nav className="hidden h-full items-center gap-1.5 xl:gap-2.5 lg:flex flex-1 justify-start min-w-0 overflow-x-auto no-scrollbar [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto">
           <NavList variant="desktop" pathname={pathname} />
 
           {/* NÚT ĐĂNG TRUYỆN ADMIN - ĐỒNG BỘ THEO TÔNG XANH DƯƠNG */}
@@ -159,10 +159,10 @@ export function SiteHeader() {
             <Link
               href="/admin/new-story"
               className={cn(
-                'shrink-0 rounded-full px-3 py-1.5 text-xs xl:text-sm font-bold transition-all whitespace-nowrap ml-1',
+                'inline-flex h-9 shrink-0 items-center justify-center rounded-full border px-3 text-xs xl:px-3.5 xl:text-sm font-bold leading-none transition-all whitespace-nowrap ml-1',
                 pathname === '/admin/new-story'
-                  ? 'bg-[#0284c7] text-white shadow-xs'
-                  : 'bg-sky-50 dark:bg-sky-950/40 text-[#0284c7] dark:text-sky-300 border border-[#bae6fd] dark:border-sky-800 hover:bg-[#0284c7] hover:text-white',
+                  ? 'bg-[#0284c7] text-white border-[#0284c7] shadow-xs'
+                  : 'bg-sky-50 dark:bg-sky-950/40 text-[#0284c7] dark:text-sky-300 border-[#bae6fd] dark:border-sky-800 hover:bg-[#0284c7] hover:text-white',
               )}
             >
               Đăng truyện
@@ -173,7 +173,7 @@ export function SiteHeader() {
         {/* CÁC NÚT ĐIỀU KHIỂN & TÌM KIẾM BÊN PHẢI */}
         <div className="flex items-center gap-2 shrink-0">
           
-          <div className="hidden lg:flex items-center gap-2 shrink-0">
+          <div className="hidden lg:flex h-9 items-center gap-1.5 shrink-0">
             <form onSubmit={submitSearch}>
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -181,7 +181,7 @@ export function SiteHeader() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Tìm truyện..."
-                  className="w-32 xl:w-40 rounded-full pl-8 h-8 text-xs bg-white/70 dark:bg-card border-[#cbebf0] dark:border-border transition-all focus:w-44 focus-visible:ring-[#0284c7]"
+                  className="w-32 xl:w-40 rounded-full pl-8 h-9 text-xs bg-white/70 dark:bg-card border-[#cbebf0] dark:border-border transition-all focus:w-44 focus-visible:ring-[#0284c7]"
                 />
               </div>
             </form>
@@ -204,10 +204,10 @@ export function SiteHeader() {
               </Button>
             </SheetTrigger>
             
-            <SheetContent side="right" className="w-80 flex flex-col gap-5 pt-6 font-sans">
-              <SheetHeader className="text-left border-b border-[#cbebf0] dark:border-border pb-3">
-                <SheetTitle className="font-cute-thu-phap text-2xl tracking-wide pt-1 text-[#0284c7]">
-                  Phong Vũ
+            <SheetContent side="right" className="w-80 flex flex-col gap-5 pt-6 font-sans bg-[#f0f9ff] dark:bg-background border-l border-[#bae6fd] dark:border-border [&>button]:text-[#0284c7] dark:[&>button]:text-sky-300 [&>button]:opacity-90">
+              <SheetHeader className="text-left border-b border-[#bae6fd] dark:border-border pb-3">
+                <SheetTitle className="font-cute-thu-phap text-3xl leading-none tracking-wide pt-1 text-[#0284c7] dark:text-sky-300">
+                  月
                 </SheetTitle>
               </SheetHeader>
 
@@ -218,13 +218,13 @@ export function SiteHeader() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Tìm kiếm tác phẩm..."
-                    className="w-full rounded-full pl-9 h-9 text-xs border-[#cbebf0] focus-visible:ring-[#0284c7]"
+                    className="w-full rounded-full pl-9 h-9 text-xs bg-white dark:bg-card border-[#bae6fd] placeholder:text-sky-700/50 dark:placeholder:text-muted-foreground focus-visible:border-[#0284c7] focus-visible:ring-[#0284c7]/30"
                   />
                 </div>
               </form>
 
-              <div className="flex items-center justify-between px-3 py-2 border-y border-[#cbebf0] dark:border-border bg-sky-50/50 dark:bg-sky-950/20 rounded-2xl mx-2">
-                <span className="text-[11px] font-bold text-stone-400 dark:text-stone-500 uppercase tracking-wider">Hộp tiện ích:</span>
+              <div className="flex items-center justify-between px-3 py-2 border border-[#bae6fd] dark:border-border bg-white/80 dark:bg-sky-950/20 rounded-2xl mx-2">
+                <span className="text-[11px] font-bold text-[#0284c7]/70 dark:text-sky-300/70 uppercase tracking-wider">Hộp tiện ích:</span>
                 <div className="flex items-center gap-2.5">
                   <CursorModeToggle />
                   <ThemeToggle />
@@ -235,7 +235,7 @@ export function SiteHeader() {
 
               {/* Navigation Menu Mobile với tông màu xanh dương */}
               <nav className="flex flex-col gap-1 px-2 mt-2 overflow-y-auto max-h-[calc(100vh-280px)]">
-                <span className="text-[11px] font-bold text-stone-400 dark:text-stone-500 uppercase tracking-wider mb-2 px-1">Danh mục chính:</span>
+                <span className="text-[11px] font-bold text-[#0284c7]/70 dark:text-sky-300/70 uppercase tracking-wider mb-2 px-1">Danh mục chính:</span>
                 <NavList variant="mobile" pathname={pathname} onNavigate={() => setMobileOpen(false)} />
 
                 {isAdmin && (
@@ -246,7 +246,7 @@ export function SiteHeader() {
                       "rounded-xl px-3.5 py-2.5 text-xs font-bold transition-colors flex items-center justify-between mt-2 border border-[#bae6fd]",
                       pathname === '/admin/new-story'
                         ? "bg-[#0284c7] text-white"
-                        : "bg-sky-50 dark:bg-sky-950/40 text-[#0284c7] dark:text-sky-300 hover:bg-[#0284c7] hover:text-white"
+                        : "bg-white dark:bg-sky-950/40 text-[#0284c7] dark:text-sky-300 hover:bg-[#0284c7] hover:text-white"
                     )}
                   >
                     Đăng truyện mới

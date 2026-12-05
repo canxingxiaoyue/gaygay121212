@@ -175,7 +175,7 @@ export function ParagraphComments({
           <style dangerouslySetInnerHTML={{ __html: `
             @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap');
             .font-cute-comfortaa {
-              font-family: 'Comfortaa', sans-serif !important;
+              font-family: 'Comfortaa', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
             }
           `}} />
 

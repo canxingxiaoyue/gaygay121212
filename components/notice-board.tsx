@@ -1,5 +1,5 @@
 import { Itim } from 'next/font/google'
-import { FileText, Heart, Pencil, PawPrint } from 'lucide-react'
+import { PawPrint } from 'lucide-react'
 
 /**
  * Bảng lưu ý "Hướng dẫn ngắm trăng" – Blue Kawaii Notebook (v2: sticker + nhãn Note).
@@ -119,25 +119,21 @@ export function NoticeBoard() {
         {/* Mỗi quy tắc là một thẻ note riêng */}
         <ol className="kn-rules">
           <li className="kn-rule">
-            <Heart className="kn-rule-icon" aria-hidden="true" />
             <p>
               <strong className="kn-key">Không được crackcanon</strong> CP của truyện/fanfic.
             </p>
           </li>
           <li className="kn-rule">
-            <FileText className="kn-rule-icon" aria-hidden="true" />
             <p>
               <strong className="kn-key">Không reup, chuyển ver</strong> truyện và fanfic mình làm.
             </p>
           </li>
           <li className="kn-rule">
-            <Pencil className="kn-rule-icon" aria-hidden="true" />
             <p>
               Sau khi mình edit xong bộ nào thì sẽ pack EPUB của bộ đó. Nếu ai có nhu cầu có thể ib cho mình, các bạn tự pack mình cũng ô kê nhưng mình sẽ không chịu trách nhiệm cho nội dung trong file các bạn tự pack.
             </p>
           </li>
           <li className="kn-rule">
-            <PawPrint className="kn-rule-icon" aria-hidden="true" />
             <p>
               Truyện nhà mình chỉ đăng tải ở wattpad <strong className="kn-key">@cunconcongvantue</strong> và wordpress <strong className="kn-key">gaygayhomesexsual.wordpress.com</strong>.
             </p>
@@ -155,7 +151,7 @@ export function NoticeBoard() {
               href="https://www.facebook.com/profile.php?id=61595820740437"
               target="_blank"
               rel="noopener noreferrer"
-              className="kn-pill kn-pill--fb"
+              className="kn-pill kn-pill--fb cursor-pointer"
             >
               <span className="kn-pill-icon">
                 <FacebookIcon />
@@ -166,7 +162,7 @@ export function NoticeBoard() {
               href="https://www.threads.com/@feng.yu1092"
               target="_blank"
               rel="noopener noreferrer"
-              className="kn-pill kn-pill--th"
+              className="kn-pill kn-pill--th cursor-pointer"
             >
               <span className="kn-pill-icon">
                 <ThreadsIcon />

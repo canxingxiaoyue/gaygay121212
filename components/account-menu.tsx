@@ -12,7 +12,7 @@ export function AccountMenu() {
   // 1. Khi Clerk đang kiểm tra (đang load), hiện icon xoay nhẹ cho đẹp
   if (!isLoaded) {
     return (
-      <Button variant="ghost" size="sm" disabled className="rounded-full">
+      <Button variant="ghost" size="icon" disabled className="size-9 rounded-full">
         <Loader2 className="size-4 animate-spin" />
       </Button>
     )
@@ -21,15 +21,15 @@ export function AccountMenu() {
   // 2. Nếu ĐÃ ĐĂNG NHẬP: Hiện nút Avatar (UserButton)
 if (isSignedIn) {
   return (
-    <div className="flex items-center gap-2">
-      <UserButton /> {/* <-- Chỉ để lại như này thôi, rất gọn! */}
+    <div className="flex size-9 items-center justify-center">
+      <UserButton appearance={{ elements: { avatarBox: { width: 32, height: 32 } } }} />
     </div>
   )
 }
   // 3. Nếu CHƯA ĐĂNG NHẬP: Hiện nút Đăng nhập
   return (
     <SignInButton mode="modal">
-      <Button variant="outline" size="sm" className="gap-2 rounded-full border-stone-200 hover:bg-stone-100">
+      <Button variant="outline" size="sm" className="h-9 gap-2 rounded-full border-stone-200 hover:bg-stone-100">
         <UserIcon className="size-4 text-stone-600" />
         <span className="hidden sm:inline text-stone-700 font-medium">Đăng nhập</span>
       </Button>

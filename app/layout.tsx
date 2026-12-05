@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Lora, Nunito } from 'next/font/google'
+import { Lora, Nunito, Zhi_Mang_Xing } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { FavoritesProvider } from '@/components/favorites-provider'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -19,6 +19,15 @@ const nunito = Nunito({
   display: 'swap',
 })
 
+// Font thư pháp cho chữ Hán (các font Latin không có glyph Hán nên trình duyệt sẽ tự rơi xuống font này)
+const hanCalligraphy = Zhi_Mang_Xing({
+  subsets: ['chinese-simplified', 'latin'],
+  weight: '400',
+  variable: '--font-han',
+  display: 'swap',
+  preload: false,
+})
+
 export const metadata: Metadata = {
   title: '风雨',
   description: 'Chúc mọi người một ngày vui vẻ.',
@@ -34,7 +43,7 @@ export default function RootLayout({
     <ClerkProvider>
       <html
         lang="vi"
-        className={`${lora.variable} ${nunito.variable} bg-background`}
+        className={`${lora.variable} ${nunito.variable} ${hanCalligraphy.variable} bg-background`}
         suppressHydrationWarning
       >
         <head>

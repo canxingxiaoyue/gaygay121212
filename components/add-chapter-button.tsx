@@ -306,10 +306,10 @@ export function AddChapterButton({
       <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Quicksand:wght@500;600;700&display=swap');
         .font-cute-quicksand {
-          font-family: 'Quicksand', sans-serif !important;
+          font-family: 'Quicksand', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
         }
         .font-cute-comfortaa {
-          font-family: 'Comfortaa', sans-serif !important;
+          font-family: 'Comfortaa', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
         }
       `}} />
 

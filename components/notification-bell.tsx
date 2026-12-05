@@ -116,7 +116,7 @@ export function NotificationBell() {
       {/* Nút Chuông */}
       <button 
         onClick={handleOpen}
-        className="relative p-2 text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 transition-colors rounded-full hover:bg-stone-100 dark:hover:bg-stone-850"
+        className="relative inline-flex size-9 items-center justify-center text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 transition-colors rounded-full hover:bg-stone-100 dark:hover:bg-stone-850"
       >
         <Bell className="size-5" />
         {unreadCount > 0 && (
