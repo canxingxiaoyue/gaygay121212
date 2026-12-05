@@ -184,7 +184,6 @@ async function syncGenresToManagedTags(genresCsv: string | undefined | null) {
       await sql`INSERT INTO managed_tags (type, name) VALUES ('genre', ${name})`
     }
   } catch (e) {
-    // Không để lỗi đồng bộ làm hỏng việc lưu truyện
     console.error('Lỗi syncGenresToManagedTags:', e)
   }
 }
@@ -204,7 +203,7 @@ function ensureStoriesSchema(): Promise<void> {
           sql`ALTER TABLE story_metadata ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`,
         ])
       } catch (_) {
-        storiesSchemaPromise = null // lỗi thì lần sau thử lại
+        storiesSchemaPromise = null
       }
     })()
   }
@@ -214,10 +213,8 @@ function ensureStoriesSchema(): Promise<void> {
 // 🌟 ACTION: GỘP TRUYỆN VÀ QUÉT LẤY LƯỢT XEM CHÍNH XÁC NHẤT (Math.max)
 async function loadMergedStoriesUncached(): Promise<Story[]> {
   try {
-    // Chỉ chạy migration 1 lần / tiến trình (trước đây chạy 6 câu ALTER mỗi lần mở trang)
     await ensureStoriesSchema()
 
-    // Chạy song song 3 truy vấn độc lập thay vì tuần tự
     const [viewsRes, dbResult, metaResult] = await Promise.all([
       sql`SELECT story_slug, views FROM story_views`.catch(() => ({ rows: [] as any[] })),
       sql`
@@ -236,7 +233,6 @@ async function loadMergedStoriesUncached(): Promise<Story[]> {
     const dbStories: Story[] = dbResult.rows.map((row) => {
       const baseViews = Number(row.views || 0)
       const realTimeViews = viewsMap.get(row.slug) || 0
-      // 🌟 LẤY GIÁ TRỊ LỚN NHẤT ĐỂ TRÁNH TRÙNG HOẶC MẤT LƯỢT XEM
       const accurateViews = Math.max(baseViews, realTimeViews)
 
       return {
@@ -247,7 +243,7 @@ async function loadMergedStoriesUncached(): Promise<Story[]> {
         genres: row.genres ? row.genres.split(',').map((g: string) => g.trim()).filter(Boolean) : [],
         status: row.status || 'Đang ra',
         rating: Number(row.rating || 5.0),
-        views: accurateViews, // 🌟 GÁN LƯỢT XEM CHÍNH XÁC
+        views: accurateViews,
         description: row.description || '',
         link: row.link || '',
         tags: row.tags ? row.tags.split(',').map((t: string) => t.trim()).filter(Boolean) : [],
@@ -279,7 +275,6 @@ async function loadMergedStoriesUncached(): Promise<Story[]> {
       const baseViews = Number(s.views || 0)
       const metaViews = Number(meta?.views || 0)
       
-      // 🌟 LẤY GIÁ TRỊ LƯỢT XEM TỔNG LỚN NHẤT TỪ TẤT CẢ CÁC BẢNG
       const finalViews = Math.max(baseViews, realTimeViews, metaViews)
 
       if (meta) {
@@ -298,7 +293,7 @@ async function loadMergedStoriesUncached(): Promise<Story[]> {
           is_public: isPublic,
           updated_at: updatedAt,
           status: currentStatus,
-          views: finalViews, // 🌟 LƯỢT XEM HIỂN THỊ CHUẨN XÁC 100%
+          views: finalViews,
           title: meta.title || s.title,
           author: meta.author || s.author,
           cover: meta.cover || s.cover,
@@ -330,11 +325,11 @@ async function loadMergedStoriesUncached(): Promise<Story[]> {
     return fullyMergedStories
   } catch (e) {
     console.error("Lỗi đọc danh sách truyện từ Postgres:", e)
-    throw e // ném lỗi để KHÔNG bị cache kết quả rỗng
+    throw e
   }
 }
 
-// Cache danh sách truyện giữa các request (60s, hoặc xóa ngay khi admin thay đổi dữ liệu)
+// Cache danh sách truyện giữa các request
 const loadMergedStoriesCached = unstable_cache(loadMergedStoriesUncached, ['merged-stories-v1'], {
   revalidate: 60,
   tags: ['stories'],
@@ -353,7 +348,8 @@ export async function getMergedStories(onlyPublic: boolean = false): Promise<Sto
   try {
     const all = await loadMergedStoriesCached()
     if (onlyPublic && !isAdmin) {
-      return all.filter((s) => s.is_public !== false)
+      // 🌟 ĐÃ SỬA: Dùng (s as any).is_public để vượt qua kiểm tra TypeScript của Next.js
+      return all.filter((s) => (s as any).is_public !== false)
     }
     return all
   } catch (e) {
@@ -1036,7 +1032,8 @@ async function bulkDeleteChapters_impl(storySlug: string, chapterNums: number[])
     return { success: false, error: error.message }
   }
 }
-// 🌟 10. ACTION: LẤY NHANH 1 TRUYỆN DUY NHẤT ĐỂ TRANG CHI TIẾT TẢI TRONG 0.1 GIÂY (CHỐNG LAG)
+
+// 🌟 10. ACTION: LẤY NHANH 1 TRUYỆN DUY NHẤT ĐỂ TRANG CHI TIẾT TẢI TRONG 0.1 GIÂY
 async function getStoryBySlugUncached(slug: string): Promise<Story | null> {
   try {
     const [dbStoryRes, metaRes, viewsRes] = await Promise.all([
@@ -1067,7 +1064,6 @@ async function getStoryBySlugUncached(slug: string): Promise<Story | null> {
       if (meta.chapter_count) finalChapterCount = meta.chapter_count
     }
 
-    // 🌟 BƯỚC FIX LỖI: Thêm chữ "as any" ở cuối cục return này để Vercel không bắt bẻ nữa!
     return {
       slug: row.slug,
       title: meta?.title || row.title,
@@ -1087,7 +1083,7 @@ async function getStoryBySlugUncached(slug: string): Promise<Story | null> {
         number: i + 1,
         title: `Chương ${i + 1}`
       }))
-    } as any // <=== ĐÃ THÊM 'as any' Ở ĐÂY LÀ HẾT LỖI 100%
+    } as any
     
   } catch (e) {
     console.error("Lỗi getStoryBySlug:", e)
@@ -1095,7 +1091,6 @@ async function getStoryBySlugUncached(slug: string): Promise<Story | null> {
   }
 }
 
-// Các hàm ghi dữ liệu: sau khi chạy xong thì xóa cache danh sách truyện
 export async function togglePublishStory(...args: Parameters<typeof togglePublishStory_impl>) {
   const result = await togglePublishStory_impl(...args)
   updateTag('stories')
@@ -1187,4 +1182,3 @@ export async function deleteVolume(...args: Parameters<typeof deleteVolume_impl>
   updateTag('stories')
   return result
 }
-
