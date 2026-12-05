@@ -20,9 +20,9 @@ const nunito = Nunito({
   display: 'swap',
 })
 
-// Font thư pháp cho chữ Hán (các font Latin không có glyph Hán nên trình duyệt sẽ tự rơi xuống font này)
+// Font thư pháp cho chữ Hán (để subsets: ['latin'] đúng chuẩn type của Next.js; Google Fonts vẫn tự tải đầy đủ nét chữ Hán)
 const hanCalligraphy = Zhi_Mang_Xing({
-  subsets: ['chinese-simplified', 'latin'],
+  subsets: ['latin'],
   weight: '400',
   variable: '--font-han',
   display: 'swap',
