@@ -274,6 +274,7 @@
   --kn-text: #344c67;
   --kn-grid: rgba(101, 173, 232, 0.1);
   --kn-shadow: 0 12px 28px rgba(40, 107, 158, 0.12), 0 2px 6px rgba(40, 107, 158, 0.08);
+  --kn-glow: rgba(40, 107, 158, 0.16);
 
   position: relative;
   font-family: var(--font-nunito), 'Nunito Fallback', ui-rounded, sans-serif;
@@ -292,6 +293,7 @@
   --kn-text: #d6e6f5;
   --kn-grid: rgba(125, 189, 240, 0.07);
   --kn-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --kn-glow: rgba(0, 0, 0, 0.35);
 }
 
 /* Tờ giấy: caro mờ + viền pastel + đường may nét đứt */
@@ -305,7 +307,7 @@
   border: 1.5px solid var(--kn-border);
   border-radius: 28px;
   box-shadow: var(--kn-shadow);
-  padding: 44px 26px 24px;
+  padding: 38px 24px 20px;
 }
 .kn-board .kn-sheet::before {
   content: '';
@@ -344,77 +346,131 @@
   transform: rotate(7deg);
 }
 
-/* Tiêu đề: nhãn giấy dán */
+/* ---------- Header: trăng | nhãn "Note" | mèo ---------- */
 .kn-board .kn-head {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 18px;
 }
-.kn-board .kn-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 8px 18px 8px 14px;
-  font-size: 1.2rem;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: 0.01em;
-  color: var(--kn-deep);
-  background: var(--kn-pastel);
-  border: 1.5px dashed var(--kn-accent);
-  border-radius: 16px 16px 16px 6px;
-  box-shadow: 0 3px 0 var(--kn-border);
-  transform: rotate(-1.6deg);
+.kn-board .kn-moon {
+  width: 52px;
+  height: 52px;
+  justify-self: start;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 3px 4px var(--kn-glow));
+  animation: kn-float-l 6s ease-in-out infinite;
 }
-.kn-board .kn-title-icon {
-  width: 22px;
-  height: 22px;
-  flex: none;
-}
-.kn-board .kn-title-star {
-  width: 15px;
-  height: 15px;
-  flex: none;
-  fill: var(--kn-accent);
-  color: var(--kn-accent);
-}
-
-/* Mèo sticker (nhẹ nhàng nổi lên xuống) */
 .kn-board .kn-cat {
-  width: 62px;
-  height: 62px;
-  flex: none;
+  width: 58px;
+  height: 58px;
+  justify-self: end;
   transform: rotate(6deg);
-  filter: drop-shadow(0 3px 4px rgba(40, 107, 158, 0.22));
+  filter: drop-shadow(0 3px 4px var(--kn-glow));
   animation: kn-float 5s ease-in-out infinite;
 }
-.kn-board .kn-cat-die path {
-  fill: #fff;
-  stroke: #fff;
-  stroke-width: 5;
-  stroke-linejoin: round;
+
+/* Nhãn giấy dán có băng keo ở trên */
+.kn-board .kn-title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 8px 26px 7px;
+  background: var(--kn-pastel);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 4px var(--kn-paper),
+    0 0 0 5.5px var(--kn-border),
+    0 8px 14px 4px var(--kn-glow);
+  transform: rotate(-2deg);
+}
+.kn-board .kn-title::before {
+  /* viền may nét đứt bên trong nhãn */
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed var(--kn-accent);
+  border-radius: 12px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.kn-board .kn-title::after {
+  /* băng keo washi dán trên đầu nhãn */
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 62px;
+  height: 20px;
+  margin-left: -31px;
+  transform: rotate(3deg);
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0 7px, rgba(205, 232, 252, 0.95) 7px 14px);
+  border-left: 2px dotted rgba(101, 173, 232, 0.5);
+  border-right: 2px dotted rgba(101, 173, 232, 0.5);
+  box-shadow: 0 1px 3px rgba(40, 107, 158, 0.18);
+}
+.dark .kn-board .kn-title::after {
+  background: repeating-linear-gradient(135deg, rgba(90, 140, 190, 0.85) 0 7px, rgba(60, 110, 160, 0.9) 7px 14px);
+}
+.kn-board .kn-title-main {
+  font-family: var(--font-kn-hand), 'Patrick Hand', 'Comic Sans MS', ui-rounded, cursive;
+  font-size: clamp(2.2rem, 7vw, 3rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--kn-deep);
+  text-shadow: 2px 2px 0 var(--kn-paper);
+}
+.kn-board .kn-title-sub {
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--kn-text);
+}
+.kn-board .kn-title-star {
+  position: absolute;
+  top: -15px;
+  right: -18px;
+  width: 24px;
+  height: 24px;
+  color: var(--kn-accent);
+  transform: rotate(14deg);
+  filter: drop-shadow(0 0 0 var(--kn-paper));
 }
 
-/* Tờ note lời chào */
+/* Tờ note lời chào (có kẹp giấy) */
 .kn-board .kn-greet {
   position: relative;
-  margin: 6px 0 20px;
-  padding: 16px 18px 16px 22px;
+  margin: 4px 0 16px;
+  padding: 18px 38px 14px 20px;
   background: var(--kn-light);
   border: 1.5px solid var(--kn-border);
   border-radius: 8px 20px 20px 20px;
   font-style: italic;
   font-size: 0.95rem;
-  line-height: 1.8;
+  line-height: 1.75;
   transform: rotate(-0.4deg);
   box-shadow: 0 3px 8px rgba(40, 107, 158, 0.08);
 }
 .kn-board .kn-greet p {
   margin: 0;
+}
+.kn-board .kn-clip {
+  position: absolute;
+  top: -22px;
+  right: 22px;
+  width: 16px;
+  height: 44px;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 2px 2px var(--kn-glow));
+  pointer-events: none;
 }
 .kn-board .kn-greet-badge {
   position: absolute;
@@ -436,7 +492,7 @@
 }
 
 .kn-board .kn-lead {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-weight: 800;
   font-size: 1rem;
   line-height: 1.6;
@@ -446,7 +502,7 @@
 /* Thẻ quy tắc */
 .kn-board .kn-rules {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -459,7 +515,7 @@
   grid-template-columns: 34px 1fr;
   gap: 14px;
   align-items: start;
-  padding: 14px 40px 14px 14px;
+  padding: 12px 40px 12px 12px;
   background: var(--kn-paper);
   border: 1.5px solid var(--kn-border);
   border-radius: 18px;
@@ -491,7 +547,7 @@
   margin: 0;
   padding-top: 3px;
   font-size: 0.95rem;
-  line-height: 1.75;
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 .kn-board .kn-rule-icon {
@@ -516,13 +572,19 @@
   box-decoration-break: clone;
 }
 
-/* Mạng xã hội */
+/* ---------- Mạng xã hội: hai nút sticker ---------- */
 .kn-board .kn-social {
-  margin-top: 24px;
+  margin-top: 18px;
+}
+.kn-board .kn-social-top {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 .kn-board .kn-label {
-  display: inline-block;
-  margin: 0 0 12px;
+  flex: none;
+  margin: 0 0 4px;
   padding: 5px 14px;
   font-weight: 800;
   font-size: 0.95rem;
@@ -532,85 +594,304 @@
   border-radius: 12px;
   transform: rotate(-1deg);
 }
+/* hàng dấu chân mèo nhỏ lấp chỗ trống giữa nhãn và mèo */
+.kn-board .kn-paws {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  margin-bottom: 10px;
+  background-color: var(--kn-accent);
+  opacity: 0.45;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='20' viewBox='0 0 36 20'%3E%3Cg transform='rotate(90 10 10)'%3E%3Cellipse cx='10' cy='13' rx='4.6' ry='3.8'/%3E%3Cellipse cx='4' cy='8' rx='1.9' ry='2.5'/%3E%3Cellipse cx='8' cy='4.5' rx='1.9' ry='2.6'/%3E%3Cellipse cx='12.5' cy='4.5' rx='1.9' ry='2.6'/%3E%3Cellipse cx='16.5' cy='8' rx='1.9' ry='2.5'/%3E%3C/g%3E%3C/svg%3E") space left center / 36px 20px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='20' viewBox='0 0 36 20'%3E%3Cg transform='rotate(90 10 10)'%3E%3Cellipse cx='10' cy='13' rx='4.6' ry='3.8'/%3E%3Cellipse cx='4' cy='8' rx='1.9' ry='2.5'/%3E%3Cellipse cx='8' cy='4.5' rx='1.9' ry='2.6'/%3E%3Cellipse cx='12.5' cy='4.5' rx='1.9' ry='2.6'/%3E%3Cellipse cx='16.5' cy='8' rx='1.9' ry='2.5'/%3E%3C/g%3E%3C/svg%3E") space left center / 36px 20px;
+}
+.kn-board .kn-bluecat {
+  flex: none;
+  width: 58px;
+  height: 51px;
+  margin: -6px 4px -6px 0;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 3px 4px var(--kn-glow));
+  animation: kn-sway 4.5s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
 .kn-board .kn-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 0 4px;
 }
 .kn-board .kn-pill {
-  display: inline-flex;
+  position: relative;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 18px 7px 12px;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 11px 14px;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--kn-deep);
-  background: var(--kn-pastel);
-  border: 1.5px dashed var(--kn-accent);
-  border-radius: 999px;
+  background: var(--kn-light);
+  border-radius: 18px;
   text-decoration: none;
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  /* viền trắng die-cut của nhãn dán + đường cắt xanh */
+  box-shadow:
+    0 0 0 4px var(--kn-paper),
+    0 0 0 5.5px var(--kn-border),
+    0 8px 14px 4px var(--kn-glow);
+  transform: rotate(-1.5deg);
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.2s ease, box-shadow 0.25s ease;
+}
+.kn-board .kn-pill--th {
+  transform: rotate(1.5deg);
+}
+.kn-board .kn-pill::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed var(--kn-accent);
+  border-radius: 14px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.kn-board .kn-pill::after {
+  /* vệt sáng lướt qua khi hover */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+.kn-board .kn-pill-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #fff;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 5px var(--kn-glow);
+}
+.kn-board .kn-pill--fb .kn-pill-icon {
+  background: #1877f2;
+}
+.kn-board .kn-pill--th .kn-pill-icon {
+  background: #344c67;
+}
+.dark .kn-board .kn-pill--th .kn-pill-icon {
+  background: #d6e6f5;
+  color: #0f2233;
+}
+.kn-board .kn-pill-text {
+  position: relative;
 }
 .kn-board .kn-pill:hover,
 .kn-board .kn-pill:focus-visible {
-  transform: translateY(-3px);
-  background: var(--kn-accent);
-  color: #fff;
-  box-shadow: 0 6px 12px rgba(40, 107, 158, 0.2);
+  transform: rotate(0deg) translateY(-5px) scale(1.04);
+  background: var(--kn-pastel);
+  box-shadow:
+    0 0 0 4px var(--kn-paper),
+    0 0 0 5.5px var(--kn-accent),
+    0 14px 20px 4px var(--kn-glow);
   outline: none;
 }
-.dark .kn-board .kn-pill:hover,
-.dark .kn-board .kn-pill:focus-visible {
-  color: #0f2233;
+.kn-board .kn-pill:focus-visible {
+  box-shadow:
+    0 0 0 4px var(--kn-paper),
+    0 0 0 7px var(--kn-deep),
+    0 14px 20px 4px var(--kn-glow);
+}
+.kn-board .kn-pill:hover::after,
+.kn-board .kn-pill:focus-visible::after {
+  left: 130%;
+  transition: left 0.6s ease;
+}
+.kn-board .kn-pill:hover .kn-pill-icon,
+.kn-board .kn-pill:focus-visible .kn-pill-icon {
+  animation: kn-wiggle 0.6s ease-in-out;
+}
+.kn-board .kn-pill:active {
+  transform: rotate(0deg) translateY(-1px) scale(0.97);
 }
 
-/* Footer */
+/* ---------- Footer: đường lượn sóng + tim, tờ note cảm ơn ---------- */
 .kn-board .kn-foot {
-  margin-top: 26px;
-  padding-top: 16px;
-  border-top: 2px dashed var(--kn-border);
+  margin-top: 20px;
   text-align: center;
+}
+.kn-board .kn-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.kn-board .kn-wave {
+  flex: 1;
+  height: 10px;
+  background-color: var(--kn-border);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 0 12 5 T24 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 24px 10px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 0 12 5 T24 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 24px 10px;
+}
+.kn-board .kn-wave:last-child {
+  transform: scaleX(-1);
+}
+.kn-board .kn-divider-heart {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--kn-accent);
+  animation: kn-beat 2.4s ease-in-out infinite;
+}
+
+.kn-board .kn-thanks {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin: 6px 32px 2px;
+  padding: 14px 24px;
+  background: var(--kn-light);
+  border: 1.5px solid var(--kn-border);
+  border-radius: 8px 8px 0 8px;
   font-style: italic;
   font-size: 0.93rem;
   line-height: 1.7;
+  transform: rotate(-0.8deg);
+  box-shadow: 0 3px 8px rgba(40, 107, 158, 0.1);
 }
-.kn-board .kn-foot p {
+.kn-board .kn-thanks p {
   margin: 0;
 }
-.kn-board .kn-foot-deco {
-  display: inline-flex;
-  gap: 8px;
-  margin-bottom: 6px;
-  color: var(--kn-accent);
+.kn-board .kn-thanks::after {
+  /* góc giấy gập */
+  content: '';
+  position: absolute;
+  right: -1.5px;
+  bottom: -1.5px;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, var(--kn-pastel) 50%, var(--kn-paper) 50%);
+  border-top: 1.5px solid var(--kn-border);
+  border-left: 1.5px solid var(--kn-border);
+  border-radius: 8px 0 0 0;
 }
-.kn-board .kn-foot-deco svg {
-  width: 14px;
-  height: 14px;
+.kn-board .kn-thanks-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 54px;
+  height: 18px;
+  margin-left: -27px;
+  transform: rotate(2.5deg);
+  background: repeating-linear-gradient(135deg, rgba(205, 232, 252, 0.95) 0 7px, rgba(255, 255, 255, 0.8) 7px 14px);
+  border-left: 2px dotted rgba(101, 173, 232, 0.45);
+  border-right: 2px dotted rgba(101, 173, 232, 0.45);
+  box-shadow: 0 1px 3px rgba(40, 107, 158, 0.15);
+}
+.dark .kn-board .kn-thanks-tape {
+  background: repeating-linear-gradient(135deg, rgba(60, 110, 160, 0.85) 0 7px, rgba(90, 140, 190, 0.7) 7px 14px);
+}
+.kn-board .kn-doodle {
+  position: absolute;
+  color: var(--kn-accent);
+  pointer-events: none;
+}
+.kn-board .kn-doodle--heart {
+  left: -28px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  transform: rotate(-14deg);
+}
+.kn-board .kn-doodle--star {
+  right: -26px;
+  top: -6px;
+  width: 20px;
+  height: 20px;
+  transform: rotate(14deg);
+}
+.kn-board .kn-doodle--paw {
+  right: -22px;
+  bottom: -2px;
+  width: 17px;
+  height: 17px;
+  opacity: 0.7;
+  transform: rotate(18deg);
 }
 
+/* ---------- Chuyển động ---------- */
 @keyframes kn-float {
   0%, 100% { transform: rotate(6deg) translateY(0); }
   50% { transform: rotate(3deg) translateY(-5px); }
+}
+@keyframes kn-float-l {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(-4deg) translateY(-4px); }
+}
+@keyframes kn-sway {
+  0%, 100% { transform: rotate(4deg); }
+  50% { transform: rotate(-3deg); }
+}
+@keyframes kn-beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+@keyframes kn-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-14deg) scale(1.08); }
+  60% { transform: rotate(10deg) scale(1.08); }
 }
 @keyframes kn-rise {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
 
+/* ---------- Mobile ---------- */
 @media (max-width: 640px) {
-  .kn-board .kn-sheet { padding: 40px 16px 20px; border-radius: 24px; }
+  .kn-board .kn-sheet { padding: 36px 16px 18px; border-radius: 24px; }
   .kn-board .kn-sheet::before { inset: 6px; border-radius: 19px; }
   .kn-board .kn-tape { width: 62px; }
   .kn-board .kn-tape--left { left: 18px; }
   .kn-board .kn-tape--right { right: 18px; }
-  .kn-board .kn-title { font-size: 1.05rem; padding: 7px 14px 7px 11px; }
-  .kn-board .kn-cat { width: 50px; height: 50px; }
-  .kn-board .kn-rule { grid-template-columns: 30px 1fr; gap: 11px; padding: 12px 34px 12px 12px; }
+  .kn-board .kn-head { gap: 6px; margin-bottom: 16px; }
+  .kn-board .kn-moon { width: 40px; height: 40px; }
+  .kn-board .kn-cat { width: 46px; height: 46px; }
+  .kn-board .kn-title { padding: 7px 18px 6px; }
+  .kn-board .kn-title-sub { font-size: 0.66rem; }
+  .kn-board .kn-title-star { width: 20px; height: 20px; right: -14px; top: -13px; }
+  .kn-board .kn-greet { padding: 16px 34px 12px 16px; }
+  .kn-board .kn-clip { right: 14px; }
+  .kn-board .kn-rule { grid-template-columns: 30px 1fr; gap: 11px; padding: 11px 34px 11px 11px; }
   .kn-board .kn-rule::before { width: 30px; height: 30px; font-size: 0.85rem; }
   .kn-board .kn-rule p, .kn-board .kn-greet { font-size: 0.92rem; }
+  .kn-board .kn-label { font-size: 0.86rem; padding: 4px 10px; }
+  .kn-board .kn-bluecat { width: 48px; height: 42px; }
+  .kn-board .kn-pills { gap: 16px; padding: 0 2px; }
+  .kn-board .kn-pill { gap: 7px; padding: 9px 8px; font-size: 0.9rem; }
+  .kn-board .kn-pill-icon { width: 32px; height: 32px; }
+  .kn-board .kn-pill-icon svg { width: 18px; height: 18px; }
+  .kn-board .kn-thanks { margin: 6px 22px 2px; padding: 13px 18px; font-size: 0.9rem; }
+  .kn-board .kn-doodle--heart { left: -22px; width: 17px; height: 17px; }
+  .kn-board .kn-doodle--star { right: -20px; width: 16px; height: 16px; }
+  .kn-board .kn-doodle--paw { right: -18px; width: 14px; height: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kn-board, .kn-board .kn-cat { animation: none; }
-  .kn-board .kn-rule, .kn-board .kn-pill { transition: none; }
+  .kn-board,
+  .kn-board .kn-cat,
+  .kn-board .kn-moon,
+  .kn-board .kn-bluecat,
+  .kn-board .kn-divider-heart { animation: none; }
+  .kn-board .kn-rule,
+  .kn-board .kn-pill,
+  .kn-board .kn-pill::after { transition: none; }
+  .kn-board .kn-pill:hover .kn-pill-icon,
+  .kn-board .kn-pill:focus-visible .kn-pill-icon { animation: none; }
 }
