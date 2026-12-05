@@ -21,22 +21,22 @@ export default async function FanficPage({
   )
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#EAF5F8] dark:bg-background font-sans relative overflow-hidden">
+    <div className="flex min-h-screen flex-col bg-[#EAF5F8] dark:bg-transparent font-sans relative overflow-hidden">
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 z-10 text-left">
         {/* Breadcrumb */}
         <nav className="mb-6 flex items-center gap-1 text-sm text-stone-500">
-          <Link href="/" className="flex items-center gap-1 hover:text-[#0284c7] dark:hover:text-sky-300">
+          <Link href="/" className="flex items-center gap-1 hover:text-[#0284c7] dark:hover:text-[#75C9EF]">
             <Home className="size-3.5" /> Trang chủ
           </Link>
           <ChevronRight className="size-3.5" />
-          <span className="text-[#0c4a6e] font-semibold dark:text-sky-200">Fanfic</span>
+          <span className="text-[#0c4a6e] font-semibold dark:text-[#A4DDF3]">Fanfic</span>
         </nav>
 
         {/* Tiêu đề trang Góc Fanfic */}
         <div className="flex flex-col items-center justify-center mb-8 text-center">
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#0c4a6e] dark:text-[#e0f2fe]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#0c4a6e] dark:text-[#E8EFFB]">
             Góc fanfic~
           </h1>
         </div>

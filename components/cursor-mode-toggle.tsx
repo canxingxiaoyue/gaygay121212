@@ -15,13 +15,13 @@ export function CursorModeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setAnaxaCursorMode(animated ? 'static' : 'animated')}
-      className="hidden size-9 rounded-full transition-colors hover:bg-stone-100 dark:hover:bg-stone-800 [@media(hover:hover)_and_(pointer:fine)]:inline-flex"
+      className="hidden size-9 rounded-full transition-colors hover:bg-stone-100 dark:hover:bg-[#222F50] [@media(hover:hover)_and_(pointer:fine)]:inline-flex"
       title={label}
       aria-label={label}
       aria-pressed={animated}
     >
       <MousePointer2
-        className={`h-[1.1rem] w-[1.1rem] ${animated ? 'text-teal-500' : 'text-stone-500 dark:text-stone-400'}`}
+        className={`h-[1.1rem] w-[1.1rem] ${animated ? 'text-teal-500' : 'text-stone-500 dark:text-[#8FA0C0]'}`}
       />
       <span className="sr-only">{label}</span>
     </Button>

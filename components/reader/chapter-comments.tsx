@@ -94,7 +94,7 @@ export function ChapterComments({
   }
 
   return (
-    <div className="mt-12 border-t border-dashed border-stone-200 dark:border-stone-800 pt-8 font-sans animate-fade-in">
+    <div className="mt-12 border-t border-dashed border-stone-200 dark:border-[#344467] pt-8 font-sans animate-fade-in">
       <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap');
         .font-cute-comfortaa {
@@ -108,7 +108,7 @@ export function ChapterComments({
       </div>
 
       {!isSignedIn ? (
-        <div className="text-center py-4 bg-stone-50/50 dark:bg-stone-950/20 rounded-2xl border border-dashed mb-6">
+        <div className="text-center py-4 bg-stone-50/50 dark:bg-[#10182F]/20 rounded-2xl border border-dashed mb-6">
           <p className="text-xs text-stone-500">Vui lòng đăng nhập để bình luận chương.</p>
         </div>
       ) : (
@@ -138,7 +138,7 @@ export function ChapterComments({
                 POPUP_THEME_MAPPING[readerTheme]?.imgBtn
               )}
             >
-              {isUploadingCommentImg ? <Loader2 className="size-4 animate-spin text-[#8B5E3C]" /> : <ImageIcon className="size-4 text-[#8B5E3C] dark:text-[#EADBC8]" />}
+              {isUploadingCommentImg ? <Loader2 className="size-4 animate-spin text-[#8B5E3C]" /> : <ImageIcon className="size-4 text-[#8B5E3C] dark:text-[#DCE4F6]" />}
             </Button>
 
             <Input
@@ -182,9 +182,9 @@ export function ChapterComments({
               const isExpanded = expandedCommentIds.includes(comm.id)
 
               return (
-                <div key={comm.id} className="flex gap-2.5 items-start text-xs border-b border-stone-150/50 dark:border-stone-850 pb-4">
+                <div key={comm.id} className="flex gap-2.5 items-start text-xs border-b border-stone-150/50 dark:border-[#2A3757] pb-4">
                   {displayAvatar ? (
-                    <img src={displayAvatar} alt={rawName} className="size-8 rounded-full object-cover shrink-0 border border-stone-200 dark:border-stone-700 shadow-sm" />
+                    <img src={displayAvatar} alt={rawName} className="size-8 rounded-full object-cover shrink-0 border border-stone-200 dark:border-[#41537A] shadow-sm" />
                   ) : (
                     <div className={cn("flex h-8 w-8 items-center justify-center rounded-full font-bold shrink-0 text-xs border border-stone-200/20", POPUP_THEME_MAPPING[readerTheme]?.fallback)}>
                       {rawName.charAt(0).toUpperCase()}
@@ -194,16 +194,16 @@ export function ChapterComments({
                   <div className="flex-1 space-y-1 text-left">
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-bold text-stone-900 dark:text-stone-100">{rawName}</span>
+                        <span className="font-bold text-stone-900 dark:text-[#E8EFFB]">{rawName}</span>
                         
                         {isCommenterAdmin && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-stone-900 border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-90 origin-left select-none">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-[#151F3B] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-90 origin-left select-none">
                             ⋆. ˚࿔ Chủ nhà 𝜗𝜚˚⋆
                           </span>
                         )}
 
                         {comm.paragraph_index !== -1 && (
-                          <span className="text-[9px] bg-stone-100 dark:bg-stone-800 px-1.5 py-0.5 rounded text-stone-500 font-medium select-none">Đoạn {comm.paragraph_index + 1}</span>
+                          <span className="text-[9px] bg-stone-100 dark:bg-[#222F50] px-1.5 py-0.5 rounded text-stone-500 font-medium select-none">Đoạn {comm.paragraph_index + 1}</span>
                         )}
                       </div>
                       <span className={cn("text-[9px]", POPUP_THEME_MAPPING[readerTheme]?.mutedText)}>{new Date(comm.created_at).toLocaleDateString('vi-VN')}</span>
@@ -213,15 +213,15 @@ export function ChapterComments({
                       <Input
                         value={editingCommentText}
                         onChange={(e) => setEditingCommentText(e.target.value)}
-                        className="h-8.5 text-xs rounded-full border-stone-250 w-full mt-1 bg-transparent px-3 text-stone-800 dark:text-stone-200"
+                        className="h-8.5 text-xs rounded-full border-stone-250 w-full mt-1 bg-transparent px-3 text-stone-800 dark:text-[#D0DAF0]"
                         onKeyDown={(e) => e.key === 'Enter' && handleSaveCommentEdit(comm.id)}
                       />
                     ) : (
-                      <p className="text-stone-600 dark:text-stone-300 leading-normal text-[11.5px] whitespace-pre-line">{textPart}</p>
+                      <p className="text-stone-600 dark:text-[#AAB8D2] leading-normal text-[11.5px] whitespace-pre-line">{textPart}</p>
                     )}
 
                     {imgPart && (
-                      <div className="relative mt-2 max-w-[150px] rounded-lg overflow-hidden border border-stone-200 dark:border-stone-800 shadow-sm cursor-zoom-in">
+                      <div className="relative mt-2 max-w-[150px] rounded-lg overflow-hidden border border-stone-200 dark:border-[#344467] shadow-sm cursor-zoom-in">
                         <img src={imgPart} alt="Ảnh đính kèm" className="object-cover w-full max-h-32" onClick={() => window.open(imgPart, '_blank')} />
                       </div>
                     )}
@@ -294,10 +294,10 @@ export function ChapterComments({
                                   <div className="flex-1 space-y-0.5">
                                     <div className="flex justify-between items-center">
                                       <div className="flex items-center gap-1.5 flex-wrap">
-                                        <span className="font-bold text-stone-800 dark:text-stone-300">{rRawName}</span>
+                                        <span className="font-bold text-stone-800 dark:text-[#AAB8D2]">{rRawName}</span>
                                         
                                         {isReplyCommenterAdmin && (
-                                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-stone-900 border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-[0.85] origin-left select-none">
+                                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-[#151F3B] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-[0.85] origin-left select-none">
                                             ⋆. ˚࿔ Chủ nhà 𝜗𝜚˚⋆
                                           </span>
                                         )}
@@ -308,11 +308,11 @@ export function ChapterComments({
                                       <Input
                                         value={editingCommentText}
                                         onChange={(e) => setEditingCommentText(e.target.value)}
-                                        className="h-8 text-xs rounded-full border-stone-250 w-full bg-transparent px-3 text-stone-800 dark:text-stone-200"
+                                        className="h-8 text-xs rounded-full border-stone-250 w-full bg-transparent px-3 text-stone-800 dark:text-[#D0DAF0]"
                                         onKeyDown={(e) => e.key === 'Enter' && handleSaveCommentEdit(reply.id)}
                                       />
                                     ) : (
-                                      <p className="text-stone-600 dark:text-stone-400 leading-normal text-[11px]">{rTextPart}</p>
+                                      <p className="text-stone-600 dark:text-[#8FA0C0] leading-normal text-[11px]">{rTextPart}</p>
                                     )}
 
                                     {/* 🌟 NÚT ACTION CỦA PHẢN HỒI CON ĐÃ ĐƯỢC ĐỒNG BỘ THEME */}

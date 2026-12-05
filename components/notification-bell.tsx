@@ -116,11 +116,11 @@ export function NotificationBell() {
       {/* Nút Chuông */}
       <button 
         onClick={handleOpen}
-        className="relative inline-flex size-9 items-center justify-center text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 transition-colors rounded-full hover:bg-stone-100 dark:hover:bg-stone-850"
+        className="relative inline-flex size-9 items-center justify-center text-stone-600 hover:text-stone-900 dark:text-[#8FA0C0] dark:hover:text-[#E8EFFB] transition-colors rounded-full hover:bg-stone-100 dark:hover:bg-[#1B2745]"
       >
         <Bell className="size-5" />
         {unreadCount > 0 && (
-          <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white border-2 border-white dark:border-stone-950 animate-pulse">
+          <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white border-2 border-white dark:border-[#1B2745] animate-pulse">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -131,13 +131,13 @@ export function NotificationBell() {
       {/* Bảng Dropdown Thông báo */}
       {isOpen && (
         // 🌟 ĐÃ SỬA: Sử dụng fixed kết hợp left-4 right-4 trên mobile để tự động co giãn theo màn hình chống tràn viền, đổi sang absolute trên desktop [MỚI]
-        <div className="fixed top-20 left-4 right-4 sm:absolute sm:top-full sm:mt-2 sm:left-auto sm:right-0 sm:w-96 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-850 rounded-2xl shadow-xl z-[110] overflow-hidden animate-in slide-in-from-top-2 fade-in duration-200">
-          <div className="flex justify-between items-center p-4 border-b border-stone-100 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/50">
-            <h3 className="font-serif font-bold text-sm text-stone-800 dark:text-stone-200">Thông báo mới</h3>
+        <div className="fixed top-20 left-4 right-4 sm:absolute sm:top-full sm:mt-2 sm:left-auto sm:right-0 sm:w-96 bg-white dark:bg-[#151F3B] border border-stone-200 dark:border-[#2A3757] rounded-2xl shadow-xl z-[110] overflow-hidden animate-in slide-in-from-top-2 fade-in duration-200">
+          <div className="flex justify-between items-center p-4 border-b border-stone-100 dark:border-[#344467] bg-stone-50 dark:bg-[#10182F]/50">
+            <h3 className="font-serif font-bold text-sm text-stone-800 dark:text-[#D0DAF0]">Thông báo mới</h3>
             <CheckCheck className="size-4 text-stone-400" />
           </div>
 
-          <div className="max-h-[380px] overflow-y-auto divide-y divide-stone-150 dark:divide-stone-800">
+          <div className="max-h-[380px] overflow-y-auto divide-y divide-stone-150 dark:divide-[#344467]">
             {sortedMonthKeys.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 text-stone-400 opacity-70">
                 <p className="text-xs italic font-medium">Chưa có thông báo nào dành cho bạn.</p>
@@ -148,11 +148,11 @@ export function NotificationBell() {
                 const [year, month] = monthKey.split('-')
                 
                 return (
-                  <div key={monthKey} className="space-y-1 bg-stone-50/20 dark:bg-stone-900/10">
+                  <div key={monthKey} className="space-y-1 bg-stone-50/20 dark:bg-[#151F3B]/10">
                     {/* TIÊU ĐỀ GOM NHÓM THEO THÁNG VÀ NÚT XÓA ĐỒNG LOẠT THÁNG */}
-                    <div className="flex justify-between items-center px-4 py-2 bg-stone-100/60 dark:bg-stone-950/40 border-y border-stone-100 dark:border-stone-850 text-stone-500 dark:text-stone-400 text-[11px] font-bold tracking-wider uppercase select-none">
+                    <div className="flex justify-between items-center px-4 py-2 bg-stone-100/60 dark:bg-[#10182F]/40 border-y border-stone-100 dark:border-[#2A3757] text-stone-500 dark:text-[#8FA0C0] text-[11px] font-bold tracking-wider uppercase select-none">
                       <span className="flex items-center gap-1.5 font-serif text-[11.5px]">
-                        <Calendar className="size-3.5 text-amber-800 dark:text-amber-400" />
+                        <Calendar className="size-3.5 text-amber-800 dark:text-[#C5A0C7]" />
                         Tháng {month} / {year} ({list.length})
                       </span>
                       <button 
@@ -165,7 +165,7 @@ export function NotificationBell() {
                     </div>
 
                     {/* Danh sách thông báo lẻ trong tháng */}
-                    <div className="divide-y divide-stone-100/50 dark:divide-stone-850/40">
+                    <div className="divide-y divide-stone-100/50 dark:divide-[#2A3757]/40">
                       {list.map((notif) => {
                         const isUnread = !notif.is_read
                         const safeName = notif?.sender_name || 'Độc giả ẩn danh'
@@ -174,8 +174,8 @@ export function NotificationBell() {
                           <div 
                             key={notif.id}
                             className={cn(
-                              "group flex gap-3 p-3 transition-colors hover:bg-stone-50 dark:hover:bg-stone-800/40 relative text-left",
-                              isUnread ? "bg-amber-50/20 dark:bg-stone-850/50" : ""
+                              "group flex gap-3 p-3 transition-colors hover:bg-stone-50 dark:hover:bg-[#222F50]/40 relative text-left",
+                              isUnread ? "bg-amber-50/20 dark:bg-[#1B2745]/50" : ""
                             )}
                           >
                             <Link 
@@ -186,14 +186,14 @@ export function NotificationBell() {
                               {notif.sender_avatar ? (
                                 <img src={notif.sender_avatar} alt="Avatar" className="size-9 rounded-full object-cover shrink-0 border" />
                               ) : (
-                                <div className="size-9 rounded-full bg-stone-100 dark:bg-stone-800 flex items-center justify-center font-bold text-stone-500 shrink-0 text-xs">
+                                <div className="size-9 rounded-full bg-stone-100 dark:bg-[#222F50] flex items-center justify-center font-bold text-stone-500 shrink-0 text-xs">
                                   {safeName.charAt(0).toUpperCase()}
                                 </div>
                               )}
 
                               <div className="flex-1 space-y-1 pr-6">
-                                <p className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
-                                  <span className="font-bold text-stone-900 dark:text-stone-100">{safeName}</span>
+                                <p className="text-xs text-stone-700 dark:text-[#AAB8D2] leading-relaxed">
+                                  <span className="font-bold text-stone-900 dark:text-[#E8EFFB]">{safeName}</span>
                                   
                                   {/* 🌟 ĐÃ SỬA: Bổ sung in thêm TÊN TRUYỆN lấy động từ Database thông qua LEFT JOIN */}
                                   {notif.type === 'REPLY' && (
@@ -202,7 +202,7 @@ export function NotificationBell() {
                                       {notif.story_title ? (
                                         <>
                                           {'truyện '}
-                                          <span className="font-bold text-stone-900 dark:text-stone-100 italic">“{notif.story_title}”</span>
+                                          <span className="font-bold text-stone-900 dark:text-[#E8EFFB] italic">“{notif.story_title}”</span>
                                           {', '}
                                         </>
                                       ) : null}
@@ -214,7 +214,7 @@ export function NotificationBell() {
                                       {notif.story_title ? (
                                         <>
                                           {'truyện '}
-                                          <span className="font-bold text-stone-900 dark:text-stone-100 italic">“{notif.story_title}”</span>
+                                          <span className="font-bold text-stone-900 dark:text-[#E8EFFB] italic">“{notif.story_title}”</span>
                                           {', '}
                                         </>
                                       ) : null}
@@ -222,10 +222,10 @@ export function NotificationBell() {
                                   )}
                                   {notif.type === 'new_chapter' && ' vừa cập nhật thêm chương mới: '}
                                   {notif.type === 'new_story' && ' - Tác phẩm mới vừa ra mắt độc giả: '}
-                                  <span className="font-semibold text-amber-800 dark:text-amber-500">Chương {notif.chapter_number}</span>.
+                                  <span className="font-semibold text-amber-800 dark:text-[#B5A4D6]">Chương {notif.chapter_number}</span>.
                                 </p>
                                 {notif.preview_text && (
-                                  <p className="text-[11px] text-stone-500 dark:text-stone-400 italic line-clamp-1 border-l-2 border-stone-200 dark:border-stone-700 pl-2">
+                                  <p className="text-[11px] text-stone-500 dark:text-[#8FA0C0] italic line-clamp-1 border-l-2 border-stone-200 dark:border-[#41537A] pl-2">
                                     "{notif.preview_text}"
                                   </p>
                                 )}
@@ -238,7 +238,7 @@ export function NotificationBell() {
                             {/* NÚT XÓA RIÊNG LẺ THÔNG BÁO */}
                             <button
                               onClick={(e) => handleDeleteSingle(e, notif.id)}
-                              className="absolute top-3 right-3 text-stone-400 hover:text-red-500 transition-all duration-200 p-1 hover:bg-stone-200/50 dark:hover:bg-stone-800 rounded-full opacity-0 group-hover:opacity-100"
+                              className="absolute top-3 right-3 text-stone-400 hover:text-red-500 transition-all duration-200 p-1 hover:bg-stone-200/50 dark:hover:bg-[#222F50] rounded-full opacity-0 group-hover:opacity-100"
                               title="Xóa thông báo này"
                             >
                               <X className="size-3.5" />

@@ -203,14 +203,14 @@ export function StoryFileUploader({ storyId }: { storyId: string }) {
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto p-6 bg-white dark:bg-stone-900 rounded-2xl shadow-sm border border-stone-200 dark:border-stone-800 space-y-6">
+    <div className="w-full max-w-2xl mx-auto p-6 bg-white dark:bg-[#151F3B] rounded-2xl shadow-sm border border-stone-200 dark:border-[#344467] space-y-6">
       <div className="text-center">
-        <h2 className="text-xl font-bold font-serif text-[#5C3D2E] dark:text-[#EADBC8]">Nhập truyện từ File</h2>
+        <h2 className="text-xl font-bold font-serif text-[#5C3D2E] dark:text-[#DCE4F6]">Nhập truyện từ File</h2>
         <p className="text-sm text-stone-500 mt-1">Hỗ trợ file <span className="font-bold text-[#8B5E3C]">.txt</span> và <span className="font-bold text-[#8B5E3C]">.html</span></p>
       </div>
 
       {/* Khu vực chọn file */}
-      <div className="relative border-2 border-dashed border-[#E5D8C8] dark:border-stone-700 rounded-xl p-8 hover:bg-[#FBF9F6] dark:hover:bg-stone-800/50 transition flex flex-col items-center justify-center text-center cursor-pointer group bg-[#FFFDFB] dark:bg-stone-950">
+      <div className="relative border-2 border-dashed border-[#E5D8C8] dark:border-[#41537A] rounded-xl p-8 hover:bg-[#FBF9F6] dark:hover:bg-[#222F50]/50 transition flex flex-col items-center justify-center text-center cursor-pointer group bg-[#FFFDFB] dark:bg-[#10182F]">
         <input 
           type="file" 
           accept=".txt, .html, .htm" 
@@ -218,10 +218,10 @@ export function StoryFileUploader({ storyId }: { storyId: string }) {
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
         />
         <div className="flex gap-2 mb-3">
-            <FileText className="size-10 text-[#8B5E3C] dark:text-stone-400 group-hover:-rotate-6 transition duration-300" />
-            <FileCode2 className="size-10 text-[#8B5E3C] dark:text-stone-400 group-hover:rotate-6 transition duration-300" />
+            <FileText className="size-10 text-[#8B5E3C] dark:text-[#8FA0C0] group-hover:-rotate-6 transition duration-300" />
+            <FileCode2 className="size-10 text-[#8B5E3C] dark:text-[#8FA0C0] group-hover:rotate-6 transition duration-300" />
         </div>
-        <span className="font-semibold text-stone-700 dark:text-stone-300">
+        <span className="font-semibold text-stone-700 dark:text-[#AAB8D2]">
           {file ? file.name : "Nhấn hoặc kéo thả file .txt / .html vào đây"}
         </span>
         <span className="text-xs text-stone-500 mt-2">Hệ thống sẽ tự động tìm các tiêu đề lớn để chia chương</span>
@@ -233,7 +233,7 @@ export function StoryFileUploader({ storyId }: { storyId: string }) {
       {isParsing && <p className="text-[#8B5E3C] text-sm animate-pulse flex items-center gap-2 justify-center"><Loader2 className="size-4 animate-spin"/> Đang phân tích cấu trúc file...</p>}
       
       {!isParsing && parsedChapters.length > 0 && (
-        <div className="space-y-4 animate-fade-in border-t border-stone-100 dark:border-stone-800 pt-4">
+        <div className="space-y-4 animate-fade-in border-t border-stone-100 dark:border-[#344467] pt-4">
           <div className="flex justify-between items-center bg-green-50 dark:bg-green-900/20 p-3 rounded-lg border border-green-200 dark:border-green-900/50 text-green-700 dark:text-green-400">
             <span className="font-semibold flex items-center gap-2">
               <CheckCircle className="size-5"/> Nhận diện thành công {parsedChapters.length} chương
@@ -241,14 +241,14 @@ export function StoryFileUploader({ storyId }: { storyId: string }) {
           </div>
           
           {/* Cửa sổ xem trước các chương tìm được */}
-          <div className="max-h-72 overflow-y-auto space-y-3 pr-2 border border-stone-200 dark:border-stone-800 rounded-lg p-3 bg-stone-50 dark:bg-stone-950">
+          <div className="max-h-72 overflow-y-auto space-y-3 pr-2 border border-stone-200 dark:border-[#344467] rounded-lg p-3 bg-stone-50 dark:bg-[#10182F]">
             {parsedChapters.map((ch) => (
-              <div key={ch.number} className="p-3 bg-white dark:bg-stone-900 rounded-xl shadow-sm border border-stone-100 dark:border-stone-800 flex flex-col gap-1">
+              <div key={ch.number} className="p-3 bg-white dark:bg-[#151F3B] rounded-xl shadow-sm border border-stone-100 dark:border-[#344467] flex flex-col gap-1">
                 <div className="flex gap-2 items-start">
-                    <span className="bg-[#EADBC8] dark:bg-stone-800 text-[#5C3D2E] dark:text-stone-300 text-xs font-bold px-2 py-1 rounded-md shrink-0 mt-0.5">
+                    <span className="bg-[#EADBC8] dark:bg-[#222F50] text-[#5C3D2E] dark:text-[#AAB8D2] text-xs font-bold px-2 py-1 rounded-md shrink-0 mt-0.5">
                         Ch. {ch.number}
                     </span>
-                    <p className="font-bold text-[#5C3D2E] dark:text-[#EADBC8] text-sm leading-snug">{ch.title}</p>
+                    <p className="font-bold text-[#5C3D2E] dark:text-[#DCE4F6] text-sm leading-snug">{ch.title}</p>
                 </div>
                 {/* Lọc bỏ bớt thẻ HTML để hiển thị preview cho gọn */}
                 <p className="text-xs text-stone-500 line-clamp-2 mt-1 pl-10 italic">

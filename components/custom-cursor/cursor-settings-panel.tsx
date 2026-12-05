@@ -32,9 +32,9 @@ function useMediaQuery(query: string) {
   return matches
 }
 
-const SWITCH_CLASS = 'data-[state=checked]:bg-sky-500 dark:data-[state=checked]:bg-sky-400'
+const SWITCH_CLASS = 'data-[state=checked]:bg-sky-500 dark:data-[state=checked]:bg-[#75C9EF]'
 const SLIDER_CLASS =
-  '[&_[data-slot=slider-range]]:bg-sky-400 [&_[data-slot=slider-thumb]]:border-sky-400 [&_[data-slot=slider-track]]:bg-sky-100 dark:[&_[data-slot=slider-track]]:bg-sky-950'
+  '[&_[data-slot=slider-range]]:bg-sky-400 [&_[data-slot=slider-thumb]]:border-sky-400 [&_[data-slot=slider-track]]:bg-sky-100 dark:[&_[data-slot=slider-track]]:bg-[#1E2C50]'
 
 export function CursorSettingsButton() {
   const fine = useMediaQuery('(hover: hover) and (pointer: fine)')
@@ -52,22 +52,22 @@ export function CursorSettingsButton() {
         <Button
           variant="ghost"
           size="icon"
-          className="size-9 rounded-full transition-colors hover:bg-sky-50 dark:hover:bg-sky-950/60"
+          className="size-9 rounded-full transition-colors hover:bg-sky-50 dark:hover:bg-[#1E2C50]/60"
           title="Cài đặt con trỏ"
           aria-label="Cài đặt con trỏ động"
         >
-          <PawPrint className="size-[1.2rem] text-sky-500 dark:text-sky-300" />
+          <PawPrint className="size-[1.2rem] text-sky-500 dark:text-[#75C9EF]" />
         </Button>
       </PopoverTrigger>
 
       <PopoverContent
         align="end"
         sideOffset={8}
-        className="w-[320px] rounded-[22px] border-[#cbebf0] bg-white p-5 font-sans text-[#0c4a6e] shadow-lg dark:border-white/10 dark:bg-[#0c2233] dark:text-sky-100"
+        className="w-[320px] rounded-[22px] border-[#cbebf0] bg-white p-5 font-sans text-[#0c4a6e] shadow-lg dark:border-[#8F9EDC]/10 dark:bg-[#151F3B] dark:text-[#D6EEF8]"
       >
-        <div className="flex items-center justify-between border-b border-[#e0f2fe] pb-3 dark:border-white/10">
+        <div className="flex items-center justify-between border-b border-[#e0f2fe] pb-3 dark:border-[#8F9EDC]/10">
           <span className="flex items-center gap-1.5 text-sm font-bold">
-            <PawPrint className="size-4 text-sky-500 dark:text-sky-300" />
+            <PawPrint className="size-4 text-sky-500 dark:text-[#75C9EF]" />
             Con trỏ động
           </span>
           <Button
@@ -75,7 +75,7 @@ export function CursorSettingsButton() {
             variant="ghost"
             size="sm"
             onClick={resetCursorSettings}
-            className="h-7 gap-1 rounded-full px-2.5 text-[11px] font-semibold text-[#0369a1] hover:bg-sky-50 dark:text-sky-300 dark:hover:bg-sky-950/60"
+            className="h-7 gap-1 rounded-full px-2.5 text-[11px] font-semibold text-[#0369a1] hover:bg-sky-50 dark:text-[#75C9EF] dark:hover:bg-[#1E2C50]/60"
           >
             <RotateCcw className="size-3" />
             Mặc định
@@ -94,7 +94,7 @@ export function CursorSettingsButton() {
           </label>
 
           <fieldset className={cn('flex flex-col gap-2 transition-opacity', off && 'pointer-events-none opacity-45')}>
-            <legend className="mb-2 text-[11px] font-bold uppercase tracking-wider text-sky-700/70 dark:text-sky-200/60">
+            <legend className="mb-2 text-[11px] font-bold uppercase tracking-wider text-sky-700/70 dark:text-[#A4DDF3]/60">
               Kiểu con trỏ
             </legend>
             <div className="grid grid-cols-2 gap-2">
@@ -110,8 +110,8 @@ export function CursorSettingsButton() {
                     className={cn(
                       'flex items-center gap-2 rounded-2xl border px-2.5 py-2 text-left text-[12px] font-semibold transition-all',
                       active
-                        ? 'border-sky-400 bg-sky-50 text-[#0369a1] shadow-xs dark:border-sky-400/70 dark:bg-sky-950/70 dark:text-sky-200'
-                        : 'border-[#cbebf0] bg-white text-[#475569] hover:border-sky-300 hover:bg-sky-50/60 dark:border-white/10 dark:bg-transparent dark:text-sky-100/80 dark:hover:bg-sky-950/40',
+                        ? 'border-sky-400 bg-sky-50 text-[#0369a1] shadow-xs dark:border-[#75C9EF]/70 dark:bg-[#1E2C50]/70 dark:text-[#A4DDF3]'
+                        : 'border-[#cbebf0] bg-white text-[#475569] hover:border-sky-300 hover:bg-sky-50/60 dark:border-[#8F9EDC]/10 dark:bg-transparent dark:text-[#D6EEF8]/80 dark:hover:bg-[#1E2C50]/40',
                     )}
                   >
                     <span className="block size-7 shrink-0">
@@ -127,7 +127,7 @@ export function CursorSettingsButton() {
           <div className={cn('flex flex-col gap-2.5 transition-opacity', off && 'pointer-events-none opacity-45')}>
             <div className="flex items-center justify-between text-[13px] font-semibold">
               <span>Kích thước</span>
-              <span className="text-xs tabular-nums text-sky-600 dark:text-sky-300">{s.size}px</span>
+              <span className="text-xs tabular-nums text-sky-600 dark:text-[#75C9EF]">{s.size}px</span>
             </div>
             <Slider
               min={CURSOR_SIZE_MIN}
@@ -149,7 +149,7 @@ export function CursorSettingsButton() {
           >
             <span>
               Hiệu ứng hạt
-              <span className="block text-[11px] font-medium text-slate-500 dark:text-sky-200/60">
+              <span className="block text-[11px] font-medium text-slate-500 dark:text-[#A4DDF3]/60">
                 Vệt sáng, gợn sóng, trái tim
               </span>
             </span>
@@ -165,7 +165,7 @@ export function CursorSettingsButton() {
           <div className={cn('flex flex-col gap-2.5 transition-opacity', fxDisabled && 'pointer-events-none opacity-45')}>
             <div className="flex items-center justify-between text-[13px] font-semibold">
               <span>Độ đậm nhạt hiệu ứng</span>
-              <span className="text-xs tabular-nums text-sky-600 dark:text-sky-300">{s.intensity}%</span>
+              <span className="text-xs tabular-nums text-sky-600 dark:text-[#75C9EF]">{s.intensity}%</span>
             </div>
             <Slider
               min={CURSOR_INTENSITY_MIN}
@@ -180,7 +180,7 @@ export function CursorSettingsButton() {
           </div>
 
           {reduced && (
-            <p className="rounded-xl bg-sky-50 px-3 py-2 text-[11px] font-medium leading-relaxed text-[#0369a1] dark:bg-sky-950/50 dark:text-sky-200">
+            <p className="rounded-xl bg-sky-50 px-3 py-2 text-[11px] font-medium leading-relaxed text-[#0369a1] dark:bg-[#1E2C50]/50 dark:text-[#A4DDF3]">
               Hệ điều hành của bạn đang bật “giảm chuyển động” nên các hiệu ứng hạt và chuyển động được tắt.
             </p>
           )}

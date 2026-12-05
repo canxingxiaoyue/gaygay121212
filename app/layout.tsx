@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { FavoritesProvider } from '@/components/favorites-provider'
 import { ThemeProvider } from '@/components/theme-provider'
 import { AnaxaCursor } from '@/components/anaxa-cursor'
+import { GalaxyBackground } from '@/components/galaxy-background'
 import { ClerkProvider } from '@clerk/nextjs'
 import './globals.css'
 
@@ -54,8 +55,9 @@ export default function RootLayout({
           />
         </head>
         <body className="font-sans antialiased">
-          {/* Đã chuyển defaultTheme thành dark */}
-          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+          <GalaxyBackground />
+          {/* Mặc định vào trang là Sáng; người dùng đổi qua nút Sáng/Tối và lựa chọn được ghi nhớ */}
+          <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
             <FavoritesProvider>{children}</FavoritesProvider>
           </ThemeProvider>
           <AnaxaCursor />

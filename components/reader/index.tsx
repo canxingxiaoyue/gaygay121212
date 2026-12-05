@@ -61,8 +61,8 @@ export function ChapterReader({
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [fontSize, setFontSize] = useState<number>(18)
   const [fontFamily, setFontFamily] = useState<string>('serif')
-  const [lineHeight, setLineHeight] = useState<string>('loose')
-  const [containerWidth, setContainerWidth] = useState<string>('2xl')
+  const [lineHeight, setLineHeight] = useState<string>('normal')
+  const [containerWidth, setContainerWidth] = useState<string>('xl')
   const [readerTheme, setReaderTheme] = useState<string>(DEFAULT_LIGHT_READER_THEME)
   const [mounted, setMounted] = useState(false)
 
@@ -845,7 +845,7 @@ export function ChapterReader({
                     "gap-1.5",
                     isLam
                       ? "bg-[#F2F7FC] text-[#304B65] border-[#C5D8E9] hover:bg-[#669ACB] hover:text-white hover:border-[#669ACB] transition-colors"
-                      : "text-amber-800 dark:text-amber-400 border-amber-800/30"
+                      : "text-amber-800 dark:text-[#C5A0C7] border-amber-800/30"
                   )}
                 >
                   <Edit className="size-4" /> Sửa chương này

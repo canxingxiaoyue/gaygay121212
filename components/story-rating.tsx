@@ -28,11 +28,11 @@ export function StoryRating({
   }, [storySlug])
 
   return (
-    <div className="flex items-center gap-1 font-bold text-amber-600 dark:text-[#7dd3fc]">
+    <div className="flex items-center gap-1 font-bold text-amber-600 dark:text-[#75C9EF]">
       <Star className="size-3.5 fill-amber-400 text-amber-400" />
       <span>{average}</span>
       {showCount && (
-        <span className="text-stone-500 dark:text-stone-400 font-normal ml-0.5">
+        <span className="text-stone-500 dark:text-[#8FA0C0] font-normal ml-0.5">
           ({count} lượt đánh giá)
         </span>
       )}

@@ -75,10 +75,10 @@ export default async function ChapterPage({
   const isPublic = (story as any).is_public !== false
   if (!isPublic && !isAdmin) {
     return (
-      <div className="flex min-h-screen flex-col bg-[#FBF7F0] dark:bg-stone-950">
+      <div className="flex min-h-screen flex-col bg-[#FBF7F0] dark:bg-transparent">
         <SiteHeader />
         <main className="mx-auto w-full max-w-md flex-1 px-4 pt-32 pb-32 text-center font-sans">
-          <h1 className="text-2xl font-bold text-stone-800 dark:text-stone-100">Chương truyện tạm ẩn</h1>
+          <h1 className="text-2xl font-bold text-stone-800 dark:text-[#E8EFFB]">Chương truyện tạm ẩn</h1>
           <p className="text-sm text-stone-500 mt-2">Truyện này đang được bảo trì hoặc đã bị quản trị viên tạm ẩn khỏi hệ thống.</p>
           <Link href="/" className="mt-6 inline-block rounded-full bg-amber-800 hover:bg-amber-900 text-white px-5 py-2 text-sm font-semibold transition">
             Quay về trang chủ

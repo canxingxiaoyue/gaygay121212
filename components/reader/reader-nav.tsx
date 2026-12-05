@@ -99,13 +99,13 @@ export function ReaderNav({
           >
             {/* Ô TÌM KIẾM CHƯƠNG ĐẦU MỤC LỤC */}
             <div className="relative flex items-center w-full">
-              <Search className="absolute left-3 size-4 text-stone-400 dark:text-stone-500" />
+              <Search className="absolute left-3 size-4 text-stone-400 dark:text-[#8292B1]" />
               <Input
                 type="text"
                 placeholder="Nhập tên hoặc số chương..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-8.5 pl-9 pr-3 text-xs rounded-full border border-stone-200 dark:border-stone-850 bg-stone-50/50 dark:bg-stone-950/20 text-stone-800 dark:text-stone-100 focus-visible:ring-amber-500 focus-visible:ring-1"
+                className="h-8.5 pl-9 pr-3 text-xs rounded-full border border-stone-200 dark:border-[#2A3757] bg-stone-50/50 dark:bg-[#10182F]/20 text-stone-800 dark:text-[#E8EFFB] focus-visible:ring-amber-500 focus-visible:ring-1"
                 autoFocus
               />
             </div>
@@ -123,7 +123,7 @@ export function ReaderNav({
                     'w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm transition-colors duration-150 truncate block',
                     c.number === currentChapterNumber
                       ? (THEME_MAPPING[readerTheme]?.activeItem || 'bg-amber-100/70 text-amber-900 font-bold')
-                      : 'hover:bg-stone-100/80 dark:hover:bg-stone-850/60 text-stone-700 dark:text-stone-300'
+                      : 'hover:bg-stone-100/80 dark:hover:bg-[#1B2745]/60 text-stone-700 dark:text-[#AAB8D2]'
                   )}
                 >
                   {c.title || `Chương ${c.number}`}
@@ -131,7 +131,7 @@ export function ReaderNav({
               ))}
 
               {filteredChapters.length === 0 && (
-                <p className="text-center text-xs text-stone-400 dark:text-stone-500 py-4 italic">
+                <p className="text-center text-xs text-stone-400 dark:text-[#8292B1] py-4 italic">
                   Không tìm thấy chương nào
                 </p>
               )}

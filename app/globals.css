@@ -4,6 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --widget-shadow: 0 0 9px rgba(255, 255, 255, 0.9);
   /* Coffee / vàng nâu warm theme */
   --background: oklch(0.96 0.014 75);
   --foreground: oklch(0.28 0.03 50);
@@ -41,39 +42,51 @@
 }
 
 .dark {
-  /* Đêm tinh vân: navy + tím, nhấn teal ngả xanh lá */
-  --background: oklch(0.16 0.045 265);
-  --foreground: oklch(0.95 0.015 200);
-  --card: oklch(0.20 0.055 268);
-  --card-foreground: oklch(0.95 0.015 200);
-  --popover: oklch(0.19 0.055 268);
-  --popover-foreground: oklch(0.95 0.015 200);
-  --primary: oklch(0.78 0.13 185);
-  --primary-foreground: oklch(0.17 0.045 265);
-  --secondary: oklch(0.27 0.09 295);
-  --secondary-foreground: oklch(0.93 0.02 290);
-  --muted: oklch(0.24 0.045 265);
-  --muted-foreground: oklch(0.72 0.04 240);
-  --accent: oklch(0.32 0.09 200);
-  --accent-foreground: oklch(0.96 0.02 190);
-  --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.97 0.01 200);
-  --border: oklch(0.80 0.08 200 / 14%);
-  --input: oklch(0.80 0.08 200 / 18%);
-  --ring: oklch(0.78 0.13 185 / 60%);
-  --chart-1: oklch(0.78 0.13 185);
-  --chart-2: oklch(0.62 0.18 290);
-  --chart-3: oklch(0.70 0.14 240);
-  --chart-4: oklch(0.78 0.15 150);
-  --chart-5: oklch(0.68 0.19 340);
-  --sidebar: oklch(0.14 0.045 265);
-  --sidebar-foreground: oklch(0.95 0.015 200);
-  --sidebar-primary: oklch(0.78 0.13 185);
-  --sidebar-primary-foreground: oklch(0.17 0.045 265);
-  --sidebar-accent: oklch(0.27 0.09 295);
-  --sidebar-accent-foreground: oklch(0.95 0.015 200);
-  --sidebar-border: oklch(0.80 0.08 200 / 14%);
-  --sidebar-ring: oklch(0.78 0.13 185 / 60%);
+  /* ANAXA – STARRY TWILIGHT: navy sâu + tím tinh vân + cyan băng */
+  --background: #080D20;
+  --foreground: #E6ECFA;
+  --card: rgb(20 30 66 / 0.72);
+  --card-foreground: #E8EFFB;
+  --popover: #0C1430;
+  --popover-foreground: #E8EFFB;
+  --primary: #75C9EF;
+  --primary-foreground: #080D20;
+  --secondary: #2B3160;
+  --secondary-foreground: #E3D5F5;
+  --muted: #19264B;
+  --muted-foreground: #AAB8D2;
+  --accent: #263B69;
+  --accent-foreground: #E8EFFB;
+  --destructive: oklch(0.65 0.2 22);
+  --destructive-foreground: #FDEFF3;
+  --border: #2C3C69;
+  --input: #2C3C69;
+  --ring: rgb(117 201 239 / 0.55);
+  --chart-1: #75C9EF;
+  --chart-2: #A982BC;
+  --chart-3: #8F9EDC;
+  --chart-4: #66517F;
+  --chart-5: #A4DDF3;
+  --sidebar: rgb(8 13 32 / 0.82);
+  --sidebar-foreground: #E8EFFB;
+  --sidebar-primary: #83CDEB;
+  --sidebar-primary-foreground: #10182F;
+  --sidebar-accent: #263B69;
+  --sidebar-accent-foreground: #E8EFFB;
+  --sidebar-border: #2A3757;
+  --sidebar-ring: rgb(117 201 239 / 0.55);
+
+  /* token riêng của concept (dùng được ở mọi nơi qua var(--tw-...)) */
+  --tw-bg-2: #151F3B;
+  --tw-raised: #222F50;
+  --tw-primary-hover: #A4DDF3;
+  --tw-lavender: #B5A4D6;
+  --tw-accent: #8F9EDC;
+  --tw-pink: #C5A0C7;
+  --tw-text-2: #AAB8D2;
+  --tw-text-3: #8292B1;
+  --widget-shadow: 0 1px 8px rgba(8, 12, 30, 0.85);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -126,13 +139,131 @@
     @apply bg-background text-foreground;
   }
   .dark body {
-    background:
-      radial-gradient(ellipse at 15% 0%, oklch(0.32 0.12 300 / 45%), transparent 55%),
-      radial-gradient(ellipse at 85% 25%, oklch(0.40 0.10 190 / 25%), transparent 50%),
-      var(--background);
-    background-attachment: fixed;
+    background: transparent;
   }
 }
+
+/* ==========================================================================
+   NỀN GALAXY – ANAXA CELESTIAL GALAXY (chỉ Dark Theme)
+   Cấu trúc: <GalaxyBackground /> (components/galaxy-background.tsx) chỉ có vài thẻ div cố định:
+     1. html.dark            : Deep Space #080D20 + tinh vân tĩnh (dự phòng)
+     2. .gx-nebula           : mây tinh vân gradient, trôi rất chậm
+     3. .gx-clouds           : mây nhiễu fractal (SVG) tím / cyan / hồng – chỉ màn hình lớn
+     4. .gx-stars-far        : sao xa + bụi sao (SVG, tĩnh)
+     5. .gx-stars-a / -b     : sao gần có quầng sáng, lấp lánh lệch nhịp
+     6. .gx-shoot            : sao băng thỉnh thoảng mới xuất hiện
+   Tất cả position:fixed, z-index:-1, pointer-events:none -> không che nội dung.
+   ========================================================================== */
+html.dark {
+  background-color: #080D20;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 8% 0%, rgb(86 66 180 / 0.40), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 100% 10%, rgb(70 170 225 / 0.20), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 35% 105%, rgb(180 120 185 / 0.20), transparent 75%),
+    linear-gradient(180deg, #080D20 0%, #0A1130 60%, #0D1436 100%);
+  background-attachment: fixed;
+}
+.galaxy-bg { display: none; }
+.dark .galaxy-bg {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.galaxy-bg > div { position: absolute; pointer-events: none; }
+
+.gx-nebula {
+  inset: -14%;
+  background:
+    radial-gradient(ellipse 58% 48% at 12% 6%, rgb(96 74 196 / 0.55) 0%, rgb(66 54 140 / 0.34) 32%, rgb(44 48 112 / 0.14) 60%, transparent 84%),
+    radial-gradient(ellipse 48% 44% at 94% 14%, rgb(62 176 230 / 0.30) 0%, rgb(52 116 205 / 0.17) 38%, rgb(40 70 150 / 0.06) 65%, transparent 82%),
+    radial-gradient(ellipse 72% 40% at 46% 52%, rgb(118 86 178 / 0.20) 0%, rgb(57 48 95 / 0.13) 45%, transparent 85%),
+    radial-gradient(ellipse 66% 38% at 28% 104%, rgb(196 124 188 / 0.30) 0%, rgb(122 86 152 / 0.16) 46%, transparent 86%),
+    radial-gradient(ellipse 44% 34% at 92% 96%, rgb(60 142 205 / 0.22) 0%, rgb(40 90 160 / 0.08) 55%, transparent 82%);
+  animation: gx-drift-a 150s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.gx-clouds {
+  inset: -8%;
+  background: url('/galaxy/nebula.svg') center / cover no-repeat;
+  opacity: 0.5;
+  animation: gx-drift-b 210s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.gx-stars-far {
+  inset: 0;
+  background-image: url('/galaxy/stars-far.svg'), url('/galaxy/dust.svg');
+  background-size: 1500px 1500px, 1900px 1300px;
+  background-position: 0 0, 420px 260px;
+  opacity: 0.9;
+}
+.gx-stars-a,
+.gx-stars-b { inset: 0; will-change: opacity; }
+.gx-stars-a {
+  background: url('/galaxy/stars-near-a.svg') 0 0 / 1700px 1400px;
+  animation: gx-twinkle 6s ease-in-out infinite alternate;
+}
+.gx-stars-b {
+  background: url('/galaxy/stars-near-b.svg') 200px 120px / 1300px 1700px;
+  animation: gx-twinkle 9.5s ease-in-out -3.5s infinite alternate;
+}
+/* Sao băng: ~2 giây mỗi 30–50 giây, còn lại ẩn hoàn toàn */
+.gx-shoot {
+  width: 150px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(217 233 255 / 0), rgb(217 233 255 / 0.9));
+  box-shadow: 0 0 6px rgb(117 201 239 / 0.55);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.gx-shoot-1 { top: 11%; left: 78%; animation: gx-shoot 34s linear 6s infinite; }
+.gx-shoot-2 { top: 26%; left: 46%; animation: gx-shoot 52s linear 21s infinite; }
+
+@keyframes gx-drift-a {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  to   { transform: translate3d(2%, 1.5%, 0) scale(1.07); }
+}
+@keyframes gx-drift-b {
+  from { transform: translate3d(1.5%, 1%, 0) scale(1.04); }
+  to   { transform: translate3d(-2%, -1.5%, 0) scale(1); }
+}
+@keyframes gx-twinkle {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+@keyframes gx-shoot {
+  0%, 93% { opacity: 0; transform: translate3d(0, 0, 0) rotate(28deg); }
+  94%     { opacity: 1; }
+  100%    { opacity: 0; transform: translate3d(-380px, 210px, 0) rotate(28deg); }
+}
+
+/* Máy yếu / màn hình nhỏ: bỏ lớp mây nhiễu nặng và sao băng, giữ nền gradient + sao */
+@media (max-width: 767px) {
+  .gx-clouds, .gx-shoot { display: none; }
+  .gx-nebula { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gx-nebula, .gx-clouds, .gx-stars-a, .gx-stars-b { animation: none; }
+  .gx-shoot { display: none; }
+}
+
+/* Chuyển Sáng/Tối mượt, không giật */
+body, header, [data-slot='card'], [data-slot='input'] {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Card kính mờ trên nền Galaxy, shadow tím xanh thay vì đen */
+.dark [data-slot='card'] {
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgb(40 36 110 / 0.28);
+  border-color: rgb(143 158 220 / 0.2);
+}
+/* Bản đọc / chọn văn bản cho Dark Theme */
+.dark ::selection { background: rgb(131 205 235 / 0.28); color: #E8EFFB; }
+.dark { scrollbar-color: #2C3C69 #080D20; }
 
 /* ==========================================================================
    CON TRỎ ANAXA (HONKAI: STAR RAIL) – PIXEL ART
@@ -283,17 +414,17 @@
   animation: kn-rise 0.6s ease-out both;
 }
 .dark .kn-board {
-  --kn-bg: #0f2233;
-  --kn-paper: #14293d;
-  --kn-light: #1a3550;
-  --kn-pastel: #214a70;
-  --kn-border: #2f5d86;
-  --kn-accent: #7dbdf0;
-  --kn-deep: #a9d4f7;
-  --kn-text: #d6e6f5;
-  --kn-grid: rgba(125, 189, 240, 0.07);
-  --kn-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
-  --kn-glow: rgba(0, 0, 0, 0.35);
+  --kn-bg: rgb(14 22 52 / 0.80);
+  --kn-paper: rgb(22 34 72 / 0.86);
+  --kn-light: #222F50;
+  --kn-pastel: #2C3B66;
+  --kn-border: #3A4B78;
+  --kn-accent: #83CDEB;
+  --kn-deep: #A4DDF3;
+  --kn-text: #D5DFF3;
+  --kn-grid: rgba(143, 158, 220, 0.08);
+  --kn-shadow: 0 12px 28px rgba(8, 12, 30, 0.45), 0 2px 6px rgba(8, 12, 30, 0.3);
+  --kn-glow: rgba(143, 158, 220, 0.18);
 }
 
 /* Tờ giấy: caro mờ + viền pastel + đường may nét đứt */
@@ -335,7 +466,7 @@
   box-shadow: 0 1px 3px rgba(40, 107, 158, 0.15);
 }
 .dark .kn-board .kn-tape {
-  background: repeating-linear-gradient(135deg, rgba(60, 110, 160, 0.85) 0 8px, rgba(90, 140, 190, 0.7) 8px 16px);
+  background: repeating-linear-gradient(135deg, rgba(74, 90, 160, 0.85) 0 8px, rgba(110, 125, 190, 0.65) 8px 16px);
 }
 .kn-board .kn-tape--left {
   left: 30px;
@@ -414,7 +545,7 @@
   box-shadow: 0 1px 3px rgba(40, 107, 158, 0.18);
 }
 .dark .kn-board .kn-title::after {
-  background: repeating-linear-gradient(135deg, rgba(90, 140, 190, 0.85) 0 7px, rgba(60, 110, 160, 0.9) 7px 14px);
+  background: repeating-linear-gradient(135deg, rgba(110, 125, 190, 0.8) 0 7px, rgba(74, 90, 160, 0.9) 7px 14px);
 }
 .kn-board .kn-title-main {
   font-family: var(--font-kn-hand), 'Patrick Hand', 'Comic Sans MS', ui-rounded, cursive;
@@ -536,7 +667,7 @@
   box-shadow: 0 0 0 3px var(--kn-light);
 }
 .dark .kn-board .kn-rule::before {
-  color: #0f2233;
+  color: #10182F;
 }
 .kn-board .kn-rule:hover {
   transform: translateY(-3px);
@@ -643,8 +774,8 @@
   background: #344c67;
 }
 .dark .kn-board .kn-pill--th .kn-pill-icon {
-  background: #d6e6f5;
-  color: #0f2233;
+  background: #E8EFFB;
+  color: #10182F;
 }
 .kn-board .kn-pill:hover,
 .kn-board .kn-pill:focus-visible {
@@ -736,7 +867,7 @@
   box-shadow: 0 1px 3px rgba(40, 107, 158, 0.15);
 }
 .dark .kn-board .kn-thanks-tape {
-  background: repeating-linear-gradient(135deg, rgba(60, 110, 160, 0.85) 0 7px, rgba(90, 140, 190, 0.7) 7px 14px);
+  background: repeating-linear-gradient(135deg, rgba(74, 90, 160, 0.85) 0 7px, rgba(110, 125, 190, 0.65) 7px 14px);
 }
 .kn-board .kn-doodle {
   position: absolute;
@@ -826,4 +957,43 @@
   .kn-board .kn-divider-heart { animation: none; }
   .kn-board .kn-rule,
   .kn-board .kn-pill { transition: none; }
+}
+
+/* ===== Ribbon carousel (Mới cập nhật) ===== */
+.rb-scroller {
+  scrollbar-width: none;            /* Firefox */
+  -ms-overflow-style: none;         /* Edge cũ */
+  -webkit-overflow-scrolling: touch;
+}
+.rb-scroller::-webkit-scrollbar { display: none; }
+
+@keyframes rb-twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.rb-bow-art {
+  filter: drop-shadow(0 5px 6px rgba(56, 169, 220, 0.32));
+  transition: transform 0.35s cubic-bezier(0.34, 1.35, 0.5, 1), filter 0.35s ease;
+  will-change: transform;
+}
+.rb-bow-btn:hover .rb-bow-art {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 7px rgba(125, 211, 252, 0.75)) drop-shadow(0 6px 8px rgba(56, 169, 220, 0.34));
+}
+.rb-bow-btn:active .rb-bow-art {
+  transform: scale(0.92);
+  transition-duration: 0.12s;
+}
+:is(.dark) .rb-bow-art { filter: drop-shadow(0 5px 7px rgba(8, 14, 36, 0.55)); }
+:is(.dark) .rb-bow-btn:hover .rb-bow-art {
+  filter: drop-shadow(0 0 8px rgba(117, 201, 239, 0.45)) drop-shadow(0 6px 8px rgba(8, 14, 36, 0.5));
+}
+.rb-twinkle { animation: rb-twinkle 2.6s ease-in-out infinite; }
+.rb-twinkle--late { animation-delay: 1.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-twinkle { animation: none; }
+  .rb-bow-art,
+  .rb-bow-btn:hover .rb-bow-art,
+  .rb-bow-btn:active .rb-bow-art { transition: none; transform: none; }
 }

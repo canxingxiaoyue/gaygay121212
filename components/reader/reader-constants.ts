@@ -35,29 +35,32 @@ export const THEME_MAPPING: Record<string, {
     muted: "text-[#6D8298]",
     badge: "bg-[#669ACB] text-white border-[#F2F7FC]",
     navBtn: "border-[#C5D8E9] bg-[#F2F7FC] text-[#304B65] hover:bg-[#E5EFF8] hover:border-[#4F83B7] hover:text-[#4F83B7] transition-colors",
-    activeItem: "bg-[#C8DDF1] text-[#304B65] font-bold",
-    accentBorder: "border-[#669ACB] shadow-[0_0_12px_rgba(102,154,203,0.28)]",
-    activeSelection: "bg-[#669ACB] border-[#669ACB] text-white hover:bg-[#4F83B7] hover:border-[#4F83B7] hover:text-white"
+    activeItem: "bg-[#C8DDF1] text-[#304B65] font-bold dark:bg-[#C8DDF1]",
+    accentBorder: "border-[#669ACB] shadow-[0_0_12px_rgba(102,154,203,0.28)] dark:border-[#669ACB]",
+    activeSelection: "bg-[#669ACB] border-[#669ACB] text-white hover:bg-[#4F83B7] hover:border-[#4F83B7] hover:text-white dark:bg-[#669ACB] dark:border-[#669ACB] dark:hover:bg-[#4F83B7] dark:hover:border-[#4F83B7]"
   },
   light: {
     name: "🤍 Mèo Trắng",
-    container: "bg-[#FFFDFB] dark:bg-stone-900 border-stone-200/60 dark:border-stone-850",
-    text: "text-[#4A3E3D] dark:text-stone-100",
-    badge: "bg-[#8B5E3C] text-white border-white dark:border-stone-900",
+    container: "bg-[#FFFDFB] dark:bg-[#151F3B] border-stone-200/60 dark:border-[#2A3757]",
+    text: "text-[#4A3E3D] dark:text-[#E8EFFB]",
+    badge: "bg-[#8B5E3C] text-white border-white dark:border-[#232F52]",
     navBtn: "border-stone-200 bg-transparent text-stone-700 hover:bg-[#F4EEE6] hover:border-stone-300 transition-colors",
-    activeItem: "bg-[#F4EEE6] text-[#5C3D2E] dark:bg-stone-850 dark:text-amber-400 font-bold",
-    accentBorder: "border-[#E5D8C8] dark:border-stone-700 shadow-[0_0_12px_rgba(229,216,200,0.3)]",
-    activeSelection: "bg-[#F4EEE6] border-[#E5D8C8] text-[#5C3D2E] dark:bg-stone-800 dark:border-stone-750 dark:text-stone-100"
+    activeItem: "bg-[#EBD9C3] text-[#5C3D2E] font-bold dark:bg-[#EBD9C3]",
+    accentBorder: "border-[#A9794F] shadow-[0_0_12px_rgba(169,121,79,0.30)] dark:border-[#A9794F]",
+    activeSelection: "bg-[#A9794F] border-[#A9794F] text-white hover:bg-[#8B5E3C] hover:border-[#8B5E3C] hover:text-white dark:bg-[#A9794F] dark:border-[#A9794F] dark:hover:bg-[#8B5E3C] dark:hover:border-[#8B5E3C]"
   },
   dark: {
-    name: "🖤 Mèo Mun",
-    container: "bg-[#131110] border-stone-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]",
-    text: "text-[#e7e5e4]",
-    badge: "bg-[#EADBC8] text-stone-950 border-stone-950",
-    navBtn: "border-stone-800 bg-transparent text-stone-300 hover:bg-stone-800 hover:border-stone-700 transition-colors",
-    activeItem: "bg-stone-800 text-stone-100 font-bold",
-    accentBorder: "border-stone-750 shadow-[0_0_12px_rgba(255,255,255,0.03)]",
-    activeSelection: "bg-stone-800 border-stone-700 text-stone-100"
+    name: "🌙 Mèo Đêm Sao",
+    container: "bg-[#141D38] border-[#2F3F66] shadow-[inset_0_1px_0_rgba(143,158,220,0.08)]",
+    sidebar: "bg-[#121A33] border-[#2F3F66]",
+    title: "text-[#A4DDF3]",
+    muted: "text-[#8D9CBA]",
+    text: "text-[#DCE4F6]",
+    badge: "bg-[#75C9EF] text-[#10182F] border-[#141D38]",
+    navBtn: "border-[#2F3F66] bg-transparent text-[#AAB8D2] hover:bg-[#222F50] hover:border-[#75C9EF]/60 hover:text-[#A4DDF3] transition-colors",
+    activeItem: "bg-[#26406E] text-[#A4DDF3] font-bold dark:bg-[#26406E]",
+    accentBorder: "border-[#75C9EF] shadow-[0_0_12px_rgba(117,201,239,0.25)] dark:border-[#75C9EF]",
+    activeSelection: "bg-[#75C9EF] border-[#75C9EF] text-[#080D20] hover:bg-[#94D8F4] hover:border-[#94D8F4] hover:text-[#080D20] dark:bg-[#75C9EF] dark:border-[#75C9EF] dark:hover:bg-[#94D8F4] dark:hover:border-[#94D8F4]"
   },
   sepia: {
     name: "📜 Mèo Sữa",
@@ -65,9 +68,9 @@ export const THEME_MAPPING: Record<string, {
     text: "text-[#5C3D2E]",
     badge: "bg-[#8B5E3C] text-[#F4ECD8] border-[#F4ECD8]",
     navBtn: "border-[#EADBC8] bg-transparent text-[#5C3D2E] hover:bg-[#EADBC8]/70 hover:border-[#DEC4B0] transition-colors",
-    activeItem: "bg-[#EADBC8] text-[#5C3D2E] font-bold",
-    accentBorder: "border-[#DEC4B0] shadow-[0_0_12px_rgba(234,219,200,0.4)]",
-    activeSelection: "bg-[#EADBC8] border-[#DEC4B0] text-[#5C3D2E]"
+    activeItem: "bg-[#E3CBA3] text-[#5C3D2E] font-bold dark:bg-[#E3CBA3]",
+    accentBorder: "border-[#9E7140] shadow-[0_0_12px_rgba(158,113,64,0.30)] dark:border-[#9E7140]",
+    activeSelection: "bg-[#9E7140] border-[#9E7140] text-white hover:bg-[#85602F] hover:border-[#85602F] hover:text-white dark:bg-[#9E7140] dark:border-[#9E7140] dark:hover:bg-[#85602F] dark:hover:border-[#85602F]"
   },
   emerald: {
     name: "🍃 Mèo Matcha",
@@ -75,9 +78,9 @@ export const THEME_MAPPING: Record<string, {
     text: "text-[#3B4D31]",
     badge: "bg-[#3B4D31] text-[#EAEFE3] border-[#EAEFE3]",
     navBtn: "border-[#D2DAC3] bg-transparent text-[#3B4D31] hover:bg-[#DDE6D5]/70 hover:border-[#C8D3BE] transition-colors",
-    activeItem: "bg-[#DDE6D5] text-[#3B4D31] font-bold",
-    accentBorder: "border-[#C8D3BE] shadow-[0_0_12px_rgba(59,77,49,0.15)]",
-    activeSelection: "bg-[#DDE6D5] border-[#C8D3BE] text-[#3B4D31]"
+    activeItem: "bg-[#C5D4B5] text-[#3B4D31] font-bold dark:bg-[#C5D4B5]",
+    accentBorder: "border-[#5F8449] shadow-[0_0_12px_rgba(95,132,73,0.30)] dark:border-[#5F8449]",
+    activeSelection: "bg-[#5F8449] border-[#5F8449] text-white hover:bg-[#4C6D3A] hover:border-[#4C6D3A] hover:text-white dark:bg-[#5F8449] dark:border-[#5F8449] dark:hover:bg-[#4C6D3A] dark:hover:border-[#4C6D3A]"
   },
   coffee: {
     name: "🤎 Mèo Mocha",
@@ -85,9 +88,9 @@ export const THEME_MAPPING: Record<string, {
     text: "text-[#4A3228]",
     badge: "bg-[#4A3228] text-[#F0E6DF] border-[#F0E6DF]",
     navBtn: "border-[#DECAC0] bg-transparent text-[#4A3228] hover:bg-[#E0D2C8]/70 hover:border-[#D0BFAF] transition-colors",
-    activeItem: "bg-[#E0D2C8] text-[#4A3228] font-bold",
-    accentBorder: "border-[#D0BFAF] shadow-[0_0_12px_rgba(74,50,40,0.18)]",
-    activeSelection: "bg-[#E0D2C8] border-[#D0BFAF] text-[#4A3228]"
+    activeItem: "bg-[#D5BBAA] text-[#4A3228] font-bold dark:bg-[#D5BBAA]",
+    accentBorder: "border-[#8A6150] shadow-[0_0_12px_rgba(138,97,80,0.30)] dark:border-[#8A6150]",
+    activeSelection: "bg-[#8A6150] border-[#8A6150] text-white hover:bg-[#6F4C3E] hover:border-[#6F4C3E] hover:text-white dark:bg-[#8A6150] dark:border-[#8A6150] dark:hover:bg-[#6F4C3E] dark:hover:border-[#6F4C3E]"
   },
   rose: {
     name: "🌸 Mèo Đào",
@@ -95,16 +98,16 @@ export const THEME_MAPPING: Record<string, {
     text: "text-[#632B30]",
     badge: "bg-[#632B30] text-[#FDF0F2] border-[#FDF0F2]",
     navBtn: "border-[#F5D6D8] bg-transparent text-[#632B30] hover:bg-[#F9E2E5]/70 hover:border-[#EDCCD2] transition-colors",
-    activeItem: "bg-[#F9E2E5] text-[#632B30] font-bold",
-    accentBorder: "border-[#EDCCD2] shadow-[0_0_12px_rgba(99,43,48,0.18)]",
-    activeSelection: "bg-[#F9E2E5] border-[#EDCCD2] text-[#632B30]"
+    activeItem: "bg-[#F4C9D0] text-[#632B30] font-bold dark:bg-[#F4C9D0]",
+    accentBorder: "border-[#C95F7B] shadow-[0_0_12px_rgba(201,95,123,0.30)] dark:border-[#C95F7B]",
+    activeSelection: "bg-[#C95F7B] border-[#C95F7B] text-white hover:bg-[#B04863] hover:border-[#B04863] hover:text-white dark:bg-[#C95F7B] dark:border-[#C95F7B] dark:hover:bg-[#B04863] dark:hover:border-[#B04863]"
   }
 }
 
 export const KLEIN_BTN_THEME: Record<string, string> = {
   lam: "bg-[#E5EFF8] border-[#C5D8E9] hover:bg-[#D2E3F3] hover:border-[#669ACB] text-[#304B65]",
   light: "bg-[#F4EEE6] border-[#E5D8C8] hover:bg-[#EADBCE] text-[#5C3D2E]",
-  dark: "bg-stone-850/80 border-stone-800 hover:bg-stone-800 text-[#efebe9]",
+  dark: "bg-[#1B2745]/80 border-[#344467] hover:bg-[#222F50] text-[#DCE4F6]",
   sepia: "bg-[#EADBC8]/70 border-[#DEC4B0] hover:bg-[#DEC4B0] text-[#5C3D2E]",
   emerald: "bg-[#DDE6D5] border-[#C8D3BE] hover:bg-[#C8D3BE] text-[#3B4D31]",
   coffee: "bg-[#E0D2C8] border-[#D0BFAF] hover:bg-[#D0BFAF] text-[#4A3228]",
@@ -131,40 +134,40 @@ export const POPUP_THEME_MAPPING: Record<string, any> = {
     footprintText: "text-[#6D8298]/60 drop-shadow-[0_0_8px_rgba(48,75,101,0.2)]"
   },
   light: {
-    container: "bg-[#FFFDFB] text-stone-900 border-stone-200/60 dark:border-stone-850",
+    container: "bg-[#FFFDFB] text-stone-900 border-stone-200/60 dark:border-[#2A3757]",
     quote: "bg-[#F4EEE6]/50 border-[#E5D8C8]/40 text-stone-500",
     input: "border-stone-200 bg-[#FFFDFB] focus-visible:ring-amber-500",
-    text: "text-stone-700 dark:text-stone-300",
+    text: "text-stone-700 dark:text-[#AAB8D2]",
     button: "hover:bg-[#F4EEE6] text-[#5C3D2E]",
     reactionBg: "bg-[#F4EEE6]/40 border-[#E5D8C8]/40",
     activeEmoji: "bg-[#8B5E3C] border-[#8B5E3C] text-white shadow-[0_0_15px_rgba(139,94,60,0.3)] scale-[1.03]",
     sendBtn: "bg-[#8B5E3C] hover:bg-[#5C3D2E] text-white shadow-[0_4px_10px_rgba(139,94,60,0.15)]",
-    close: "text-stone-400 hover:text-stone-700 dark:hover:text-stone-200",
-    fallback: "bg-[#F4EEE6] text-[#8B5E3C] dark:bg-stone-800 dark:text-[#EADBC8]",
+    close: "text-stone-400 hover:text-stone-700 dark:hover:text-[#D0DAF0]",
+    fallback: "bg-[#F4EEE6] text-[#8B5E3C] dark:bg-[#222F50] dark:text-[#EADBC8]",
     activeBadge: "bg-[#FFFDFB] text-[#8B5E3C] border-amber-200/20",
     inactiveBadge: "bg-[#F4EEE6] text-stone-500 border-stone-200/40",
     threadBorder: "border-stone-200/60",
     imgBtn: "hover:bg-[#F4EEE6] hover:border-stone-300",
     actionBtn: "text-stone-500 hover:text-stone-900 hover:bg-black/5 active:bg-black/10",
-    footprintText: "text-stone-400 dark:text-stone-500 drop-shadow-[0_0_8px_rgba(168,162,158,0.3)]"
+    footprintText: "text-stone-400 dark:text-[#8292B1] drop-shadow-[0_0_8px_rgba(168,162,158,0.3)]"
   },
   dark: {
-    container: "bg-[#131110] border-stone-800 text-[#e7e5e4] shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
-    quote: "bg-stone-950/40 border-stone-800 text-stone-400",
-    input: "border-stone-800 bg-[#131110] focus-visible:ring-stone-700",
-    text: "text-stone-300",
-    button: "hover:bg-stone-800 text-stone-200",
-    reactionBg: "bg-stone-950/40 border-stone-800",
-    activeEmoji: "bg-[#EADBC8] border-[#EADBC8] text-stone-950 shadow-[0_0_15px_rgba(234,219,200,0.3)]",
-    sendBtn: "bg-stone-800 hover:bg-stone-700 text-stone-100 shadow-[0_4px_10px_rgba(0,0,0,0.3)]",
-    close: "text-[#e7e5e4]/50 hover:text-[#e7e5e4]",
-    fallback: "bg-stone-800 text-[#EADBC8]",
-    activeBadge: "bg-[#131110] text-[#EADBC8] border-stone-850",
-    inactiveBadge: "bg-stone-800 text-stone-400 border-stone-800",
-    threadBorder: "border-stone-800/60",
-    imgBtn: "hover:bg-stone-800 hover:border-stone-750",
-    actionBtn: "text-stone-400 hover:text-stone-100 hover:bg-white/10 active:bg-white/15",
-    footprintText: "text-stone-500 drop-shadow-[0_0_8px_rgba(120,113,108,0.4)]"
+    container: "bg-[#141D38] border-[#2F3F66] text-[#DCE4F6] shadow-[0_20px_50px_rgba(8,12,30,0.55)]",
+    quote: "bg-[#10182F]/50 border-[#2F3F66] text-[#8FA0C0]",
+    input: "border-[#2F3F66] bg-[#10182F] focus-visible:ring-[#75C9EF]/50",
+    text: "text-[#AAB8D2]",
+    button: "hover:bg-[#222F50] text-[#D0DAF0]",
+    reactionBg: "bg-[#10182F]/50 border-[#2F3F66]",
+    activeEmoji: "bg-[#75C9EF] border-[#75C9EF] text-[#10182F] shadow-[0_0_15px_rgba(117,201,239,0.25)]",
+    sendBtn: "bg-[#75C9EF] hover:bg-[#A4DDF3] text-[#10182F] shadow-[0_4px_10px_rgba(8,12,30,0.35)]",
+    close: "text-[#DCE4F6]/50 hover:text-[#DCE4F6]",
+    fallback: "bg-[#222F50] text-[#A4DDF3]",
+    activeBadge: "bg-[#141D38] text-[#A4DDF3] border-[#2A3757]",
+    inactiveBadge: "bg-[#222F50] text-[#8FA0C0] border-[#2F3F66]",
+    threadBorder: "border-[#2F3F66]/60",
+    imgBtn: "hover:bg-[#222F50] hover:border-[#3A4B78]",
+    actionBtn: "text-[#8FA0C0] hover:text-[#E8EFFB] hover:bg-[#8F9EDC]/10 active:bg-[#8F9EDC]/15",
+    footprintText: "text-[#8292B1] drop-shadow-[0_0_8px_rgba(143,158,220,0.25)]"
   },
   sepia: {
     container: "bg-[#F4ECD8] text-[#5C3D2E] border-[#EADBC8] shadow-[0_20px_50px_rgba(92,61,46,0.15)]",

@@ -108,18 +108,18 @@ export function EditableDescription({
 
   return (
     <div className="space-y-4 group relative">
-      <p className="whitespace-pre-line text-pretty leading-relaxed text-stone-700 dark:text-stone-300">
+      <p className="whitespace-pre-line text-pretty leading-relaxed text-stone-700 dark:text-[#AAB8D2]">
         {description}
       </p>
 
       {link && (
         <p className="text-sm">
-          <span className="text-stone-500 dark:text-stone-400">Link bản gốc: </span>
+          <span className="text-stone-500 dark:text-[#8FA0C0]">Link bản gốc: </span>
           <a
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-amber-800 dark:text-amber-400 font-bold hover:underline"
+            className="text-amber-800 dark:text-[#C5A0C7] font-bold hover:underline"
           >
             Link
           </a>
@@ -134,7 +134,7 @@ export function EditableDescription({
           }}
           variant="outline"
           size="sm"
-          className="mt-2 text-amber-800 dark:text-amber-400 gap-1.5 border-amber-800/30 dark:border-amber-400/30 opacity-0 group-hover:opacity-100 transition-opacity"
+          className="mt-2 text-amber-800 dark:text-[#C5A0C7] gap-1.5 border-amber-800/30 dark:border-[#C5A0C7]/30 opacity-0 group-hover:opacity-100 transition-opacity"
         >
           <Edit className="size-4" /> Sửa giới thiệu & Link
         </Button>

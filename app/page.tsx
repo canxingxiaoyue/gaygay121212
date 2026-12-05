@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Sparkles, Flame, ChevronRight } from 'lucide-react'
+import { Flame } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
-import { StoryCard } from '@/components/story-card'
+import { RibbonCarousel } from '@/components/ribbon-carousel'
 import { NoticeBoard } from '@/components/notice-board'
 import { getMergedStories } from '@/app/actions/admin'
 
@@ -12,7 +12,7 @@ export default async function HomePage() {
   const popular = [...allStories].sort((a, b) => b.views - a.views).slice(0, 5)
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#EAF5F8] dark:bg-background text-foreground transition-colors duration-300">
+    <div className="flex min-h-screen flex-col bg-[#EAF5F8] dark:bg-transparent text-foreground transition-colors duration-300">
       <SiteHeader />
 
       <main className="flex-1 pb-20">
@@ -21,7 +21,7 @@ export default async function HomePage() {
           {/* ========================================================
               1. KHỐI BANNER ẢNH BÌA TOÀN CẢNH (ĐÃ BỎ THANH MENU DƯỚI)
               ======================================================== */}
-          <section className="mt-6 overflow-hidden rounded-2xl border border-[#cbebf0] dark:border-border shadow-sm bg-stone-900">
+          <section className="mt-6 overflow-hidden rounded-2xl border border-[#cbebf0] dark:border-[#8F9EDC]/25 shadow-sm dark:shadow-[0_0_0_1px_rgba(143,158,220,0.12),0_20px_60px_rgba(76,62,170,0.42),0_0_100px_rgba(70,160,225,0.14)] bg-stone-900">
             <div className="relative aspect-[3.3/1] min-h-[200px] sm:min-h-[250px] w-full overflow-hidden">
               <Image
                 src="/anaxa.png"
@@ -71,24 +71,12 @@ export default async function HomePage() {
                 {/* KHU VỰC TRUYỆN MỚI CẬP NHẬT */}
                 <div id="main-content" className="scroll-mt-24">
                   <div className="flex items-center justify-between pb-3 mb-5 border-b border-[#cbebf0] dark:border-border">
-                    <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2 text-[#2c3e66] dark:text-foreground">
-                      <Sparkles className="size-5 text-sky-500" />
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2c3e66] dark:text-foreground">
                       Mới cập nhật
                     </h3>
-                    <Link 
-                      href="/truyen" 
-                      className="group flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#0284c7] hover:underline"
-                    >
-                      Xem tất cả 
-                      <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                    {featured.map((story) => (
-                      <StoryCard key={story.slug} story={story} />
-                    ))}
-                  </div>
+                  <RibbonCarousel stories={featured} />
                 </div>
 
               </div>
@@ -98,22 +86,22 @@ export default async function HomePage() {
                 
                 {/* WIDGET 1: GIỚI THIỆU CHỦ NHÀ (ẢNH NỀN MÂY SAO OLIVIA) */}
                 <div 
-                  className="relative overflow-hidden rounded-[24px] shadow-sm min-h-[420px] p-6 sm:p-8 flex flex-col justify-center items-center text-center text-[#4a5a85] dark:text-[#d3dcf7] border border-[#cbebf0]/70"
+                  className="relative overflow-hidden rounded-[24px] shadow-sm min-h-[420px] p-6 sm:p-8 flex flex-col justify-center items-center text-center text-[#4a5a85] dark:text-[#DCE4F6] dark:bg-[#26335F] dark:bg-blend-multiply border border-[#cbebf0]/70"
                   style={{
                     backgroundImage: "url('https://i.postimg.cc/Sx9skCSj/Our-Little-Star-Olivia.png')",
                     backgroundPosition: "center",
                     backgroundSize: "cover",
                     backgroundRepeat: "no-repeat",
-                    textShadow: "0 0 10px rgba(255, 255, 255, 0.9)"
+                    textShadow: "var(--widget-shadow)"
                   }}
                 >
                   <p className="text-xl m-0 select-none font-serif tracking-widest">☾ ⋆｡°✩ ☾</p>
 
-                  <p className="text-lg font-bold my-2 text-[#314268]">
+                  <p className="text-lg font-bold my-2 text-[#314268] dark:text-[#E8EFFB]">
                     Chào mọi người, tui là Yue~
                   </p>
 
-                  <p className="italic text-sm my-1 text-[#3b4c73]">
+                  <p className="italic text-sm my-1 text-[#3b4c73] dark:text-[#C9D5EE]">
                     {"Các vợ muốn gọi tui là gì cũng được ฅ^>⩊<^ ฅ"}
                   </p>
 
@@ -123,7 +111,7 @@ export default async function HomePage() {
                     của cp tui yêu nữa ✧
                   </p>
 
-                  <p className="text-sm font-semibold my-1 text-[#2d3e64]">
+                  <p className="text-sm font-semibold my-1 text-[#2d3e64] dark:text-[#DCE4F6]">
                     Cảm ơn các vợ đã ghé thăm ♡
                   </p>
 
@@ -134,16 +122,16 @@ export default async function HomePage() {
 
                 {/* WIDGET 2: TRUYỆN ĐƯỢC ĐỌC NHIỀU NHẤT */}
                 <div 
-                  className="relative overflow-hidden rounded-[24px] shadow-sm p-6 flex flex-col text-[#4a5a85] dark:text-[#d3dcf7] border border-[#cbebf0]/70"
+                  className="relative overflow-hidden rounded-[24px] shadow-sm p-6 flex flex-col text-[#4a5a85] dark:text-[#DCE4F6] dark:bg-[#26335F] dark:bg-blend-multiply border border-[#cbebf0]/70"
                   style={{
                     backgroundImage: "url('https://i.postimg.cc/Sx9skCSj/Our-Little-Star-Olivia.png')",
                     backgroundPosition: "center",
                     backgroundSize: "cover",
                     backgroundRepeat: "no-repeat",
-                    textShadow: "0 0 8px rgba(255, 255, 255, 0.85)"
+                    textShadow: "var(--widget-shadow)"
                   }}
                 >
-                  <h4 className="font-serif text-base font-bold flex items-center gap-2 mb-4 text-[#314268]">
+                  <h4 className="font-serif text-base font-bold flex items-center gap-2 mb-4 text-[#314268] dark:text-[#E8EFFB]">
                     <Flame className="size-4 text-[#e06d53]" />
                     Được đọc nhiều nhất
                   </h4>
@@ -153,16 +141,16 @@ export default async function HomePage() {
                       <Link
                         key={item.slug}
                         href={`/truyen/${item.slug}`}
-                        className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/70 dark:bg-card/60 backdrop-blur-sm border border-white/90 hover:bg-white/95 transition-all shadow-[0_2px_8px_rgba(186,230,253,0.25)]"
+                        className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/70 dark:bg-card/60 backdrop-blur-sm border border-white/90 dark:border-[#8F9EDC]/20 hover:bg-white/95 dark:hover:bg-[#222F50]/80 transition-all shadow-[0_2px_8px_rgba(186,230,253,0.25)]"
                       >
-                        <span className={`w-5 text-center font-serif font-bold text-sm ${index === 0 ? 'text-[#d97706]' : index === 1 ? 'text-[#475569]' : 'text-[#64748b]'}`}>
+                        <span className={`w-5 text-center font-serif font-bold text-sm ${index === 0 ? 'text-[#d97706] dark:text-[#C5A0C7]' : index === 1 ? 'text-[#475569] dark:text-[#B5A4D6]' : 'text-[#64748b] dark:text-[#8FA0C0]'}`}>
                           {index + 1}
                         </span>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs sm:text-sm font-semibold text-[#1e293b] truncate group-hover:text-[#0284c7] transition-colors">
+                          <p className="text-xs sm:text-sm font-semibold text-[#1e293b] dark:text-[#E8EFFB] truncate group-hover:text-[#0284c7] transition-colors">
                             {item.title}
                           </p>
-                          <p className="text-[11px] text-[#62749d] truncate">
+                          <p className="text-[11px] text-[#62749d] dark:text-[#8FA0C0] truncate">
                             {item.views || 0} lượt đọc
                           </p>
                         </div>

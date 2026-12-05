@@ -163,7 +163,7 @@ export function ParagraphComments({
         onClick={() => setParaCommentOpen(false)}
         className="fixed inset-0 z-[9999]"
       >
-        <div className="absolute inset-0 bg-black/50 backdrop-blur-xs duration-200" />
+        <div className="absolute inset-0 bg-[#0A1022]/50 backdrop-blur-xs duration-200" />
 
         <div
           onClick={(e) => e.stopPropagation()}
@@ -180,7 +180,7 @@ export function ParagraphComments({
           `}} />
 
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-stone-800">
+          <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-[#344467]">
             <div className="flex items-center gap-2">
               <img src="/klein.png" alt="Klein" className="w-7 h-5.5 object-contain dark:brightness-125 dark:drop-shadow-[0_0_2px_rgba(255,255,255,0.3)]" />
               <span className="font-serif font-bold text-base">₍^ &gt;⩊&lt; ^₎Ⳋ Gửi lời meo meo vào đây</span>
@@ -221,7 +221,7 @@ export function ParagraphComments({
                     onClick={() => handleStickerClick(sticker.id)}
                     className={cn(
                       "flex flex-col items-center justify-between p-1.5 border transition-all duration-200 hover:scale-105 rounded-xl w-14 h-16 relative select-none",
-                      isSelected ? POPUP_THEME_MAPPING[readerTheme]?.activeEmoji : "bg-[#FFFDFB] dark:bg-stone-900 border-stone-200/40 dark:border-stone-800"
+                      isSelected ? POPUP_THEME_MAPPING[readerTheme]?.activeEmoji : "bg-[#FFFDFB] dark:bg-[#151F3B] border-stone-200/40 dark:border-[#344467]"
                     )}
                     title={sticker.label}
                   >
@@ -243,7 +243,7 @@ export function ParagraphComments({
           <div className="flex-1 overflow-y-auto space-y-3.5 py-2 pr-1 min-h-[100px]">
             {isLoadingComments ? (
               <div className="flex flex-col items-center justify-center py-10 gap-2">
-                <Loader2 className="size-5 animate-spin text-[#8B5E3C] dark:text-[#EADBC8]" />
+                <Loader2 className="size-5 animate-spin text-[#8B5E3C] dark:text-[#DCE4F6]" />
                 <span className="text-xs text-stone-400">Đang tải bình luận đoạn...</span>
               </div>
             ) : rootComments.length > 0 ? (
@@ -264,9 +264,9 @@ export function ParagraphComments({
                 const isExpanded = expandedCommentIds.includes(comm.id)
 
                 return (
-                  <div key={comm.id} className="flex gap-2.5 items-start text-xs border-b border-stone-150/40 dark:border-stone-850/30 pb-4">
+                  <div key={comm.id} className="flex gap-2.5 items-start text-xs border-b border-stone-150/40 dark:border-[#2A3757]/30 pb-4">
                     {displayAvatar ? (
-                      <img src={displayAvatar} alt={rawName} className="size-7 rounded-full object-cover shrink-0 border border-stone-200 dark:border-stone-700 shadow-sm" />
+                      <img src={displayAvatar} alt={rawName} className="size-7 rounded-full object-cover shrink-0 border border-stone-200 dark:border-[#41537A] shadow-sm" />
                     ) : (
                       <div className={cn("flex h-7 w-7 items-center justify-center rounded-full font-bold shrink-0 text-xs border border-stone-200/20", POPUP_THEME_MAPPING[readerTheme]?.fallback)}>
                         {rawName.charAt(0).toUpperCase()}
@@ -276,10 +276,10 @@ export function ParagraphComments({
                     <div className="flex-1 space-y-1 text-left">
                       <div className="flex justify-between items-center">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-bold text-stone-800 dark:text-stone-200">{rawName}</span>
+                          <span className="font-bold text-stone-800 dark:text-[#D0DAF0]">{rawName}</span>
                           
                           {isCommenterAdmin && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-stone-900 border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-90 origin-left select-none">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-[#151F3B] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-90 origin-left select-none">
                               ⋆. ˚࿔ Admin 𝜗𝜚˚⋆
                             </span>
                           )}
@@ -301,15 +301,15 @@ export function ParagraphComments({
                         <Input 
                           value={editingCommentText}
                           onChange={(e) => setEditingCommentText(e.target.value)}
-                          className="h-8.5 text-xs rounded-full border-stone-250 w-full mt-1 bg-transparent px-3 text-stone-800 dark:text-stone-200"
+                          className="h-8.5 text-xs rounded-full border-stone-250 w-full mt-1 bg-transparent px-3 text-stone-800 dark:text-[#D0DAF0]"
                           onKeyDown={(e) => e.key === 'Enter' && handleSaveCommentEdit(comm.id)}
                         />
                       ) : (
-                        <p className="text-stone-600 dark:text-stone-300 leading-normal text-[11.5px] whitespace-pre-line">{textPart}</p>
+                        <p className="text-stone-600 dark:text-[#AAB8D2] leading-normal text-[11.5px] whitespace-pre-line">{textPart}</p>
                       )}
 
                       {imgPart && (
-                        <div className="relative mt-2 max-w-[150px] rounded-lg overflow-hidden border border-stone-200 dark:border-stone-800 shadow-sm cursor-zoom-in group">
+                        <div className="relative mt-2 max-w-[150px] rounded-lg overflow-hidden border border-stone-200 dark:border-[#344467] shadow-sm cursor-zoom-in group">
                           <img src={imgPart} alt="Ảnh đính kèm" className="object-cover w-full max-h-32 transition-transform duration-300 group-hover:scale-105" onClick={() => window.open(imgPart, '_blank')} />
                         </div>
                       )}
@@ -360,8 +360,8 @@ export function ParagraphComments({
                                     className={cn(
                                       "flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold border transition-all active:scale-95",
                                       data.userReacted
-                                        ? "bg-[#FFF4E7] dark:bg-[#3D2D23] border-[#D89A52] text-[#A45C12] dark:text-[#F4C27A]"
-                                        : "bg-stone-50 dark:bg-[#1A1615] border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400"
+                                        ? "bg-[#FFF4E7] dark:bg-[#2A3A63] border-[#D89A52] text-[#A45C12] dark:text-[#C5A0C7]"
+                                        : "bg-stone-50 dark:bg-[#1B2745] border-stone-200 dark:border-[#344467] text-stone-600 dark:text-[#8FA0C0]"
                                     )}
                                     title={`${data.count} người đã thả dấu chân ${stickerObj.label}`}
                                   >
@@ -423,10 +423,10 @@ export function ParagraphComments({
                                     <div className="flex-1 space-y-0.5">
                                       <div className="flex justify-between items-center">
                                         <div className="flex items-center gap-1.5 flex-wrap">
-                                          <span className="font-bold text-stone-800 dark:text-stone-300">{rRawName}</span>
+                                          <span className="font-bold text-stone-800 dark:text-[#AAB8D2]">{rRawName}</span>
                                           
                                           {isReplyCommenterAdmin && (
-                                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-stone-900 border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-[0.85] origin-left select-none">
+                                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-[#151F3B] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-[0.85] origin-left select-none">
                                               ⋆. ˚࿔ Admin 𝜗𝜚˚⋆
                                             </span>
                                           )}
@@ -438,11 +438,11 @@ export function ParagraphComments({
                                         <Input
                                           value={editingCommentText}
                                           onChange={(e) => setEditingCommentText(e.target.value)}
-                                          className="h-8 text-xs rounded-full border-stone-250 w-full bg-transparent px-3 text-stone-800 dark:text-stone-200"
+                                          className="h-8 text-xs rounded-full border-stone-250 w-full bg-transparent px-3 text-stone-800 dark:text-[#D0DAF0]"
                                           onKeyDown={(e) => e.key === 'Enter' && handleSaveCommentEdit(reply.id)}
                                         />
                                       ) : (
-                                        <p className="text-stone-600 dark:text-stone-400 leading-normal text-[11px]">{rTextPart}</p>
+                                        <p className="text-stone-600 dark:text-[#8FA0C0] leading-normal text-[11px]">{rTextPart}</p>
                                       )}
 
                                       {/* TÁC VỤ TRÊN PHẢN HỒI CON */}
@@ -491,8 +491,8 @@ export function ParagraphComments({
                                                     className={cn(
                                                       "flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold border transition-all active:scale-95",
                                                       data.userReacted
-                                                        ? "bg-[#FFF4E7] dark:bg-[#3D2D23] border-[#D89A52] text-[#A45C12] dark:text-[#F4C27A]"
-                                                        : "bg-stone-50 dark:bg-[#1A1615] border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400"
+                                                        ? "bg-[#FFF4E7] dark:bg-[#2A3A63] border-[#D89A52] text-[#A45C12] dark:text-[#C5A0C7]"
+                                                        : "bg-stone-50 dark:bg-[#1B2745] border-stone-200 dark:border-[#344467] text-stone-600 dark:text-[#8FA0C0]"
                                                     )}
                                                     title={`${data.count} người đã thả dấu chân ${stickerObj.label}`}
                                                   >
@@ -537,22 +537,22 @@ export function ParagraphComments({
             ) : (
               <div className="flex flex-col items-center justify-center py-10 text-center text-stone-400 space-y-2">
                 <img src="/klein.png" alt="Trống" className="w-12 h-9 object-contain opacity-50 dark:brightness-125 dark:drop-shadow-[0_0_3px_rgba(255,255,255,0.2)]" />
-                <p className="text-xs italic font-semibold text-stone-400 dark:text-stone-500">Chưa có mèo nhỏ nào bày tỏ meo meo ₍^. .^₎⟆</p>
+                <p className="text-xs italic font-semibold text-stone-400 dark:text-[#8292B1]">Chưa có mèo nhỏ nào bày tỏ meo meo ₍^. .^₎⟆</p>
               </div>
             )}
           </div>
 
           {/* 🌟 BẢNG CHỌN STICKER KLEIN THẢ DẤU CHÂN FLOATING PALETTE NỔI TRỰC TIẾP Ở NỀN MODAL (KHÔNG BAO GIỜ BỊ OVERFLOW CHE CẮT) */}
           {activePickerCommentId && (
-            <div className="absolute bottom-[76px] left-4 right-4 z-[99999] p-4 rounded-[24px] border-2 border-[#D89A52] bg-[#FAF3EB] dark:bg-[#1E1410] shadow-[0_12px_35px_rgba(0,0,0,0.35)] animate-in fade-in slide-in-from-bottom-3 duration-200 font-sans">
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#EADBC8] dark:border-stone-800">
-                <span className="text-xs font-extrabold text-[#7A4F37] dark:text-[#F4C27A] uppercase tracking-wider flex items-center gap-1.5">
+            <div className="absolute bottom-[76px] left-4 right-4 z-[99999] p-4 rounded-[24px] border-2 border-[#D89A52] bg-[#FAF3EB] dark:bg-[#10182F] shadow-[0_12px_35px_rgba(0,0,0,0.35)] animate-in fade-in slide-in-from-bottom-3 duration-200 font-sans">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#EADBC8] dark:border-[#344467]">
+                <span className="text-xs font-extrabold text-[#7A4F37] dark:text-[#C5A0C7] uppercase tracking-wider flex items-center gap-1.5">
                   <span>Thả dấu chân Mèo Klein </span> ({KLEIN_STICKERS.length})
                 </span>
                 <button
                   type="button"
                   onClick={() => setActivePickerCommentId(null)}
-                  className="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1 rounded-full hover:bg-[#EADBC8]/50 transition-colors"
+                  className="text-stone-400 hover:text-stone-700 dark:hover:text-[#D0DAF0] p-1 rounded-full hover:bg-[#EADBC8]/50 transition-colors"
                 >
                   <X className="size-4" />
                 </button>
@@ -564,7 +564,7 @@ export function ParagraphComments({
                     key={st.id}
                     type="button"
                     onClick={() => handleReactSticker(activePickerCommentId, st.id)}
-                    className="p-1.5 rounded-xl bg-white dark:bg-[#2C1F1A] border border-[#EEDFD0]/80 dark:border-stone-800 hover:border-[#D89A52] hover:scale-110 active:scale-95 transition-all duration-150 flex items-center justify-center shadow-xs"
+                    className="p-1.5 rounded-xl bg-white dark:bg-[#1B2745] border border-[#EEDFD0]/80 dark:border-[#344467] hover:border-[#D89A52] hover:scale-110 active:scale-95 transition-all duration-150 flex items-center justify-center shadow-xs"
                     title={st.label}
                   >
                     <img src={st.url} alt={st.label} className="size-9 object-contain select-none" />
@@ -576,11 +576,11 @@ export function ParagraphComments({
 
           {/* Khung dưới cùng */}
           {!isSignedIn ? (
-            <div className="text-center py-4 bg-stone-50/50 dark:bg-stone-950/20 rounded-2xl border border-dashed border-stone-200 dark:border-stone-850 mt-2">
+            <div className="text-center py-4 bg-stone-50/50 dark:bg-[#10182F]/20 rounded-2xl border border-dashed border-stone-200 dark:border-[#2A3757] mt-2">
               <p className="text-xs text-stone-500">
                 Vui lòng{" "}
                 <SignInButton mode="modal">
-                  <span className="text-[#8B5E3C] dark:text-[#EADBC8] hover:underline font-bold cursor-pointer">
+                  <span className="text-[#8B5E3C] dark:text-[#DCE4F6] hover:underline font-bold cursor-pointer">
                     đăng nhập
                   </span>
                 </SignInButton>{" "}
@@ -588,7 +588,7 @@ export function ParagraphComments({
               </p>
             </div>
           ) : (
-            <div className="border-t border-stone-100 dark:border-stone-850 pt-4 mt-2 space-y-2.5">
+            <div className="border-t border-stone-100 dark:border-[#2A3757] pt-4 mt-2 space-y-2.5">
               {commentImgUrl && (
                 <div className="relative inline-block mt-1">
                   <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-[#E5D8C8] shadow-sm">
@@ -620,7 +620,7 @@ export function ParagraphComments({
                     POPUP_THEME_MAPPING[readerTheme]?.imgBtn
                   )}
                 >
-                  {isUploadingCommentImg ? <Loader2 className="size-4 animate-spin text-[#8B5E3C] dark:text-[#EADBC8]" /> : <ImageIcon className="size-4 text-[#8B5E3C] dark:text-[#EADBC8]" />}
+                  {isUploadingCommentImg ? <Loader2 className="size-4 animate-spin text-[#8B5E3C] dark:text-[#DCE4F6]" /> : <ImageIcon className="size-4 text-[#8B5E3C] dark:text-[#DCE4F6]" />}
                 </Button>
 
                 <Input 

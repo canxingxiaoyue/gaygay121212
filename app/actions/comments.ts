@@ -3,22 +3,57 @@
 import { sql } from '@vercel/postgres'
 import { auth } from '@clerk/nextjs/server'
 
+// 🛠 ĐẢM BẢO BẢNG comments ĐÚNG SCHEMA (chạy 1 lần / mỗi instance server)
+// Bảng cũ trên Database có thể còn cột `story_id` NOT NULL (từ phiên bản trước),
+// trong khi code hiện tại chỉ ghi `story_slug` -> gây lỗi:
+//   null value in column "story_id" of relation "comments" violates not-null constraint
+let commentsTableReady: Promise<void> | null = null
+
+async function ensureCommentsTable() {
+  if (!commentsTableReady) {
+    commentsTableReady = (async () => {
+      await sql`
+        CREATE TABLE IF NOT EXISTS comments (
+          id SERIAL PRIMARY KEY,
+          story_slug TEXT NOT NULL,
+          user_id TEXT NOT NULL,
+          user_name TEXT NOT NULL,
+          user_avatar TEXT,
+          content TEXT,
+          rating INT DEFAULT 5,
+          parent_id INT,
+          created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+        );
+      `
+      // Bảng cũ thiếu cột nào thì bổ sung
+      await sql`ALTER TABLE comments ADD COLUMN IF NOT EXISTS story_slug TEXT`
+      await sql`ALTER TABLE comments ADD COLUMN IF NOT EXISTS user_avatar TEXT`
+      await sql`ALTER TABLE comments ADD COLUMN IF NOT EXISTS rating INT DEFAULT 5`
+      await sql`ALTER TABLE comments ADD COLUMN IF NOT EXISTS parent_id INT`
+      // Gỡ ràng buộc NOT NULL của cột story_id cũ (nếu còn tồn tại)
+      await sql`
+        DO $$
+        BEGIN
+          IF EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name = 'comments' AND column_name = 'story_id'
+          ) THEN
+            ALTER TABLE comments ALTER COLUMN story_id DROP NOT NULL;
+          END IF;
+        END $$;
+      `
+    })().catch((err) => {
+      commentsTableReady = null // lần sau thử lại nếu lỗi
+      throw err
+    })
+  }
+  return commentsTableReady
+}
+
 // 1. ACTION: LẤY DANH SÁCH BÌNH LUẬN CỦA TRUYỆN
 export async function getComments(storySlug: string) {
   try {
-    await sql`
-      CREATE TABLE IF NOT EXISTS comments (
-        id SERIAL PRIMARY KEY,
-        story_slug TEXT NOT NULL,
-        user_id TEXT NOT NULL,
-        user_name TEXT NOT NULL,
-        user_avatar TEXT,
-        content TEXT,
-        rating INT DEFAULT 5,
-        parent_id INT,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-      );
-    `
+    await ensureCommentsTable()
 
     const res = await sql`
       SELECT * FROM comments 
@@ -43,6 +78,7 @@ export async function addComment(
   parentId?: number
 ) {
   try {
+    await ensureCommentsTable()
     const res = await sql`
       INSERT INTO comments (story_slug, user_id, user_name, user_avatar, content, rating, parent_id)
       VALUES (${storySlug}, ${userId}, ${userName}, ${userAvatar}, ${content}, ${rating}, ${parentId || null})
@@ -173,19 +209,7 @@ export async function getCommentReactions(commentIds: number[]) {
 // 🌟 6. ACTION MỚI: LẤY ĐIỂM ĐÁNH GIÁ TRUNG BÌNH CỦA TRUYỆN (SỬA LỖI STORY RATING)
 export async function getStoryRating(storySlug: string) {
   try {
-    await sql`
-      CREATE TABLE IF NOT EXISTS comments (
-        id SERIAL PRIMARY KEY,
-        story_slug TEXT NOT NULL,
-        user_id TEXT NOT NULL,
-        user_name TEXT NOT NULL,
-        user_avatar TEXT,
-        content TEXT,
-        rating INT DEFAULT 5,
-        parent_id INT,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-      );
-    `
+    await ensureCommentsTable()
 
     const res = await sql`
       SELECT rating FROM comments 

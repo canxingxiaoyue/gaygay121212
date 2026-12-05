@@ -31,7 +31,7 @@ if (isSignedIn) {
     <SignInButton mode="modal">
       <Button variant="outline" size="sm" className="h-9 gap-2 rounded-full border-stone-200 hover:bg-stone-100">
         <UserIcon className="size-4 text-stone-600" />
-        <span className="hidden sm:inline text-stone-700 font-medium">Đăng nhập</span>
+        <span className="hidden sm:inline text-stone-700 dark:text-[#E8EFFB] font-medium">Đăng nhập</span>
       </Button>
     </SignInButton>
   )

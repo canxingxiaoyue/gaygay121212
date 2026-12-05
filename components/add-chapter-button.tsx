@@ -322,7 +322,7 @@ export function AddChapterButton({
           setIsOpen(true)
         }}
         size="sm"
-        className="bg-amber-800 hover:bg-amber-700 text-white rounded-xl text-xs gap-1.5 h-8 px-3 shadow-sm transition-all hover:scale-[1.02] border-none"
+        className="bg-[#0284c7] hover:bg-[#0369a1] dark:bg-amber-800 dark:hover:bg-amber-700 text-white rounded-xl text-xs gap-1.5 h-8 px-3 shadow-sm transition-all hover:scale-[1.02] border-none"
       >
         <Plus className="size-3.5" />
         Thêm chương
@@ -341,7 +341,7 @@ export function AddChapterButton({
         }}
         size="sm"
         variant="outline"
-        className="border border-[#E5D8C8] dark:border-stone-850 hover:bg-stone-50 dark:hover:bg-stone-800/50 rounded-xl text-xs gap-1.5 h-8 px-3 shadow-sm transition-all hover:scale-[1.02] text-stone-700 dark:text-stone-300"
+        className="border border-sky-300 bg-white hover:bg-sky-100 dark:border-[#2A3757] dark:bg-transparent dark:hover:bg-[#222F50]/50 rounded-xl text-xs gap-1.5 h-8 px-3 shadow-sm transition-all hover:scale-[1.02] text-sky-900 hover:text-sky-900 dark:text-[#AAB8D2]"
       >
         <Upload className="size-3.5" />
         Nhập từ tệp
@@ -350,7 +350,7 @@ export function AddChapterButton({
       {/* MÀNG PHỦ NỀN CLICK AWAY */}
       {isOpen && (
         <div 
-          className="fixed inset-0 bg-black/45 backdrop-blur-xs duration-200 z-[9999]"
+          className="fixed inset-0 bg-[#0A1022]/45 backdrop-blur-xs duration-200 z-[9999]"
           onClick={() => !isImporting && !isLoading && setIsOpen(false)}
         />
       )}
@@ -359,32 +359,32 @@ export function AddChapterButton({
       {isOpen && (
         <div 
           className={cn(
-            "fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[500px] p-5 sm:p-6 rounded-[22px] border border-stone-200 dark:border-stone-800 bg-[#FFFDFB] dark:bg-stone-900 shadow-2xl z-[10000] flex flex-col gap-4 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto"
+            "fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[500px] p-5 sm:p-6 rounded-[22px] border border-stone-200 dark:border-[#344467] bg-[#FFFDFB] dark:bg-[#151F3B] shadow-2xl z-[10000] flex flex-col gap-4 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto"
           )}
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-stone-200/50 dark:border-stone-800">
-            <span className="text-sm font-bold text-stone-800 dark:text-stone-200 font-cute-comfortaa flex items-center gap-1.5">
+          <div className="flex items-center justify-between pb-3 border-b border-stone-200/50 dark:border-[#344467]">
+            <span className="text-sm font-bold text-stone-800 dark:text-[#D0DAF0] font-cute-comfortaa flex items-center gap-1.5">
               🌙 Góc quản lý chương truyện
             </span>
             <button
               type="button"
               onClick={() => !isImporting && !isLoading && setIsOpen(false)}
-              className="text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-full transition-colors"
+              className="text-stone-400 hover:text-stone-600 dark:hover:text-[#D0DAF0] p-1 hover:bg-stone-100 dark:hover:bg-[#222F50] rounded-full transition-colors"
             >
               <X className="size-4.5" />
             </button>
           </div>
 
           {/* TABS CHUYỂN ĐỔI CHẾ ĐỘ */}
-          <div className="grid grid-cols-2 gap-2 p-1 bg-stone-100/50 dark:bg-stone-950/20 rounded-xl">
+          <div className="grid grid-cols-2 gap-2 p-1 bg-stone-100/50 dark:bg-[#10182F]/20 rounded-xl">
             <button
               onClick={() => !isImporting && setActiveTab('manual')}
               className={cn(
                 "py-1.5 rounded-lg text-xs font-bold transition-all",
                 activeTab === 'manual'
-                  ? "bg-white dark:bg-stone-800 text-stone-800 dark:text-stone-100 shadow-sm"
-                  : "text-stone-500 dark:text-stone-400 hover:text-stone-800"
+                  ? "bg-white dark:bg-[#222F50] text-stone-800 dark:text-[#E8EFFB] shadow-sm"
+                  : "text-stone-500 dark:text-[#8FA0C0] hover:text-stone-800"
               )}
             >
               ➕ Thêm thủ công
@@ -394,8 +394,8 @@ export function AddChapterButton({
               className={cn(
                 "py-1.5 rounded-lg text-xs font-bold transition-all",
                 activeTab === 'file'
-                  ? "bg-white dark:bg-stone-800 text-stone-800 dark:text-stone-100 shadow-sm"
-                  : "text-stone-500 dark:text-stone-400 hover:text-stone-800"
+                  ? "bg-white dark:bg-[#222F50] text-stone-800 dark:text-[#E8EFFB] shadow-sm"
+                  : "text-stone-500 dark:text-[#8FA0C0] hover:text-stone-800"
               )}
             >
               📂 Nhập từ tệp tin
@@ -406,44 +406,44 @@ export function AddChapterButton({
           {activeTab === 'manual' && (
             <form onSubmit={handleAddManual} className="flex flex-col gap-4 text-xs text-left">
               <div className="space-y-1.5">
-                <label className="font-bold text-stone-600 dark:text-stone-300">Tiêu đề chương:</label>
+                <label className="font-bold text-stone-600 dark:text-[#AAB8D2]">Tiêu đề chương:</label>
                 <Input
                   type="text"
                   required
                   value={manualTitle}
                   onChange={(e) => setManualTitle(e.target.value)}
                   placeholder="Ví dụ: Chương 1: Sự khởi đầu mới..."
-                  className="h-9.5 rounded-xl border border-stone-200 dark:border-stone-850 bg-stone-50/10 focus-visible:ring-amber-500 font-semibold px-4 text-xs w-full text-stone-800 dark:text-stone-100"
+                  className="h-9.5 rounded-xl border border-stone-200 dark:border-[#2A3757] bg-stone-50/10 focus-visible:ring-sky-500 dark:focus-visible:ring-amber-500 font-semibold px-4 text-xs w-full text-stone-800 dark:text-[#E8EFFB]"
                   disabled={isLoading}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-bold text-stone-600 dark:text-stone-300">Nội dung chương:</label>
+                <label className="font-bold text-stone-600 dark:text-[#AAB8D2]">Nội dung chương:</label>
                 <Textarea
                   required
                   value={manualContent}
                   onChange={(e) => setManualContent(e.target.value)}
                   placeholder="Dán hoặc viết nội dung chương truyện vào đây..."
-                  className="min-h-[160px] max-h-[260px] rounded-xl border-stone-200 dark:border-stone-850 bg-stone-50/10 focus-visible:ring-amber-500 p-3.5 leading-relaxed text-xs text-stone-800 dark:text-stone-100 whitespace-pre-wrap"
+                  className="min-h-[160px] max-h-[260px] rounded-xl border-stone-200 dark:border-[#2A3757] bg-stone-50/10 focus-visible:ring-sky-500 dark:focus-visible:ring-amber-500 p-3.5 leading-relaxed text-xs text-stone-800 dark:text-[#E8EFFB] whitespace-pre-wrap"
                   disabled={isLoading}
                 />
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-stone-200/40 dark:border-stone-800 pt-3">
+              <div className="flex justify-end gap-2 border-t border-stone-200/40 dark:border-[#344467] pt-3">
                 <Button
                   type="button"
                   variant="ghost"
                   onClick={() => setIsOpen(false)}
                   disabled={isLoading}
-                  className="h-9 px-4 rounded-xl text-xs font-semibold dark:text-stone-300 dark:hover:bg-stone-800"
+                  className="h-9 px-4 rounded-xl text-xs font-semibold dark:text-[#AAB8D2] dark:hover:bg-[#222F50]"
                 >
                   Hủy
                 </Button>
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="h-9 px-5 rounded-xl text-xs font-bold bg-amber-800 hover:bg-amber-700 text-white"
+                  className="h-9 px-5 rounded-xl text-xs font-bold bg-[#0284c7] hover:bg-[#0369a1] dark:bg-amber-800 dark:hover:bg-amber-700 text-white"
                 >
                   {isLoading ? <Loader2 className="size-3.5 animate-spin mr-1.5" /> : null}
                   Tạo và Lưu chương
@@ -457,7 +457,7 @@ export function AddChapterButton({
             <div className="flex flex-col gap-4 text-xs text-left">
               {/* Vùng chọn và tải tệp */}
               <div className="space-y-2">
-                <label className="font-bold text-stone-600 dark:text-stone-300">Chọn tệp tin nội dung (Tự động tách chương):</label>
+                <label className="font-bold text-stone-600 dark:text-[#AAB8D2]">Chọn tệp tin nội dung (Tự động tách chương):</label>
                 <input
                   type="file"
                   ref={fileInputRef}
@@ -471,19 +471,19 @@ export function AddChapterButton({
                   className={cn(
                     "border-2 border-dashed rounded-2xl p-5 flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors duration-200 bg-stone-50/10",
                     fileName 
-                      ? "border-amber-800/60 bg-amber-500/5" 
-                      : "border-stone-200 hover:border-stone-450 hover:bg-stone-100/50 dark:border-stone-850 dark:hover:border-stone-800/40"
+                      ? "border-sky-500/60 bg-sky-500/5 dark:border-amber-800/60 dark:bg-amber-500/5" 
+                      : "border-stone-200 hover:border-stone-450 hover:bg-stone-100/50 dark:border-[#2A3757] dark:hover:border-[#344467]/40"
                   )}
                 >
                   {isParsing ? (
                     <>
-                      <Loader2 className="size-8 animate-spin text-amber-800 dark:text-amber-400" />
+                      <Loader2 className="size-8 animate-spin text-sky-700 dark:text-[#C5A0C7]" />
                       <span className="text-[11px] font-bold text-stone-500">Đang giải mã và phân tích tệp...</span>
                     </>
                   ) : fileName ? (
                     <>
-                      <FileText className="size-8 text-amber-800 dark:text-amber-400" />
-                      <span className="text-[11.5px] font-bold text-stone-800 dark:text-stone-200 text-center truncate max-w-xs">{fileName}</span>
+                      <FileText className="size-8 text-sky-700 dark:text-[#C5A0C7]" />
+                      <span className="text-[11.5px] font-bold text-stone-800 dark:text-[#D0DAF0] text-center truncate max-w-xs">{fileName}</span>
                       <span className="text-[10px] text-green-600 dark:text-green-400 font-bold flex items-center gap-1">
                         <CheckCircle2 className="size-3.5" /> Giải mã tệp tin thành công!
                       </span>
@@ -491,8 +491,8 @@ export function AddChapterButton({
                   ) : (
                     <>
                       <Upload className="size-8 text-stone-400" />
-                      <span className="text-[11.5px] font-bold text-stone-600 dark:text-stone-300">Nhấp để tải tệp truyện lên</span>
-                      <span className="text-[10px] text-stone-400 dark:text-stone-500 text-center">Hỗ trợ .txt, .html, .docx (Word)</span>
+                      <span className="text-[11.5px] font-bold text-stone-600 dark:text-[#AAB8D2]">Nhấp để tải tệp truyện lên</span>
+                      <span className="text-[10px] text-stone-400 dark:text-[#8292B1] text-center">Hỗ trợ .txt, .html, .docx (Word)</span>
                     </>
                   )}
                 </div>
@@ -520,14 +520,14 @@ export function AddChapterButton({
               {/* VÙNG PREVIEW DANH SÁCH CHƯƠNG ĐÃ NHẬN DIỆN THÀNH CÔNG */}
               {parsedChapters.length > 0 && (
                 <div className="space-y-2.5 animate-fade-in">
-                  <div className="flex justify-between items-center text-[11.5px] font-bold text-stone-600 dark:text-stone-300">
+                  <div className="flex justify-between items-center text-[11.5px] font-bold text-stone-600 dark:text-[#AAB8D2]">
                     <span>📚 Nhận diện thành công: {parsedChapters.length} chương</span>
-                    <span className="text-amber-800 dark:text-amber-400">Import từ: Chương {currentCount + 1}</span>
+                    <span className="text-sky-700 dark:text-[#C5A0C7]">Import từ: Chương {currentCount + 1}</span>
                   </div>
 
                   {/* Grid xem trước chương */}
-                  <div className="grid grid-cols-5 gap-2 border border-stone-200/60 dark:border-stone-850 p-2.5 rounded-xl bg-stone-50/10">
-                    <div className="col-span-2 max-h-40 overflow-y-auto space-y-1 pr-1 border-r border-stone-200/50 dark:border-stone-850/60">
+                  <div className="grid grid-cols-5 gap-2 border border-stone-200/60 dark:border-[#2A3757] p-2.5 rounded-xl bg-stone-50/10">
+                    <div className="col-span-2 max-h-40 overflow-y-auto space-y-1 pr-1 border-r border-stone-200/50 dark:border-[#2A3757]/60">
                       {parsedChapters.map((chap, idx) => (
                         <button
                           key={idx}
@@ -536,7 +536,7 @@ export function AddChapterButton({
                           className={cn(
                             "w-full text-left px-2 py-1.5 rounded-lg text-[10.5px] font-semibold truncate block transition-colors",
                             previewIndex === idx
-                              ? "bg-amber-800/10 text-amber-900 dark:bg-stone-850 dark:text-amber-400 font-bold"
+                              ? "bg-sky-500/10 text-sky-900 dark:bg-[#1B2745] dark:text-[#C5A0C7] font-bold"
                               : "text-stone-500 hover:bg-stone-50"
                           )}
                         >
@@ -545,10 +545,10 @@ export function AddChapterButton({
                       ))}
                     </div>
 
-                    <div className="col-span-3 max-h-40 overflow-y-auto p-2 rounded-lg bg-stone-100/30 dark:bg-stone-950/20 text-[10px] text-stone-600 dark:text-stone-400 leading-relaxed pr-1 select-none whitespace-pre-wrap">
+                    <div className="col-span-3 max-h-40 overflow-y-auto p-2 rounded-lg bg-stone-100/30 dark:bg-[#10182F]/20 text-[10px] text-stone-600 dark:text-[#8FA0C0] leading-relaxed pr-1 select-none whitespace-pre-wrap">
                       {previewIndex !== null && parsedChapters[previewIndex] ? (
                         <>
-                          <p className="font-bold text-stone-800 dark:text-stone-200 mb-2 border-b border-stone-200/30 pb-1.5">{parsedChapters[previewIndex].title}</p>
+                          <p className="font-bold text-stone-800 dark:text-[#D0DAF0] mb-2 border-b border-stone-200/30 pb-1.5">{parsedChapters[previewIndex].title}</p>
                           <div dangerouslySetInnerHTML={{ __html: parsedChapters[previewIndex].content }} />
                         </>
                       ) : (
@@ -564,14 +564,14 @@ export function AddChapterButton({
                 <div className="space-y-2 animate-fade-in bg-stone-50/10 p-3 rounded-xl border border-stone-200/40">
                   <div className="flex justify-between items-center text-[10px] font-bold text-stone-500">
                     <span className="flex items-center gap-1.5">
-                      <Loader2 className="size-3 animate-spin text-amber-800" />
+                      <Loader2 className="size-3 animate-spin text-sky-700 dark:text-amber-800" />
                       Đang đồng bộ dữ liệu lên máy chủ...
                     </span>
                     <span className="font-semibold">{progress}%</span>
                   </div>
-                  <div className="w-full h-1.5 bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-stone-200 dark:bg-[#222F50] rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-amber-800 rounded-full transition-all duration-300 ease-out"
+                      className="h-full bg-[#0284c7] dark:bg-amber-800 rounded-full transition-all duration-300 ease-out"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
@@ -587,13 +587,13 @@ export function AddChapterButton({
               )}
 
               {/* Các nút bấm điều khiển tệp */}
-              <div className="flex justify-end gap-2.5 mt-2 border-t border-stone-200/40 dark:border-stone-800 pt-3">
+              <div className="flex justify-end gap-2.5 mt-2 border-t border-stone-200/40 dark:border-[#344467] pt-3">
                 <Button
                   type="button"
                   variant="ghost"
                   onClick={() => setIsOpen(false)}
                   disabled={isImporting || isParsing}
-                  className="h-9 px-4 rounded-xl text-xs font-semibold dark:text-stone-300 dark:hover:bg-stone-800"
+                  className="h-9 px-4 rounded-xl text-xs font-semibold dark:text-[#AAB8D2] dark:hover:bg-[#222F50]"
                 >
                   Hủy
                 </Button>
@@ -601,7 +601,7 @@ export function AddChapterButton({
                   type="button"
                   onClick={handleBulkImport}
                   disabled={isImporting || isParsing || parsedChapters.length === 0}
-                  className="h-9 px-5 rounded-xl text-xs font-bold bg-amber-800 hover:bg-amber-700 text-white gap-1.5"
+                  className="h-9 px-5 rounded-xl text-xs font-bold bg-[#0284c7] hover:bg-[#0369a1] dark:bg-amber-800 dark:hover:bg-amber-700 text-white gap-1.5"
                 >
                   {isImporting ? (
                     <>
@@ -617,7 +617,7 @@ export function AddChapterButton({
           )}
 
           {/* Dòng chữ nhỏ tinh tế ở chân thiệp */}
-          <div className="text-center text-[10px] italic opacity-60 mt-1 select-none pointer-events-none text-stone-500 dark:text-stone-400">
+          <div className="text-center text-[10px] italic opacity-60 mt-1 select-none pointer-events-none text-stone-500 dark:text-[#8FA0C0]">
             🐾 Mèo Klein sẽ hỗ trợ giải mã tệp tin thành trang đọc đẹp mắt.
           </div>
         </div>

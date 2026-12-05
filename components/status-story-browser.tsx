@@ -103,28 +103,28 @@ export function StatusStoryBrowser({
   const chipBase =
     'h-[36px] px-4 rounded-full text-[13px] font-semibold transition-all duration-200 select-none border flex items-center gap-1.5'
   const chipOn =
-    'bg-[#0284c7] text-white border-[#0284c7] shadow-md dark:bg-gradient-to-r dark:from-[#7dd3fc] dark:to-[#38bdf8] dark:border-[#38bdf8] dark:text-[#0c2233]'
+    'bg-[#0284c7] text-white border-[#0284c7] shadow-md dark:bg-gradient-to-r dark:from-[#A4DDF3] dark:to-[#75C9EF] dark:border-[#75C9EF] dark:text-[#10182F]'
   const chipOff =
-    'bg-white dark:bg-[#0f2a3d] border-[#cbebf0] dark:border-white/10 text-stone-700 dark:text-[#e0f2fe] hover:border-[#38bdf8] hover:text-[#0284c7] dark:hover:border-[#38bdf8] dark:hover:text-[#7dd3fc] hover:-translate-y-0.5 hover:shadow-sm'
+    'bg-white dark:bg-[#1B2745] border-[#cbebf0] dark:border-[#8F9EDC]/10 text-stone-700 dark:text-[#E8EFFB] hover:border-[#38bdf8] hover:text-[#0284c7] dark:hover:border-[#75C9EF] dark:hover:text-[#75C9EF] hover:-translate-y-0.5 hover:shadow-sm'
 
   return (
     <div className="space-y-6 font-sans text-left pb-16">
       {/* KHUNG TÌM KIẾM + THỂ LOẠI */}
-      <div className="p-5 sm:p-6 rounded-[28px] border border-[#cbebf0] dark:border-white/10 bg-white dark:bg-[#0c2233] shadow-[0_8px_30px_rgba(2,132,199,0.08)] space-y-5">
+      <div className="p-5 sm:p-6 rounded-[28px] border border-[#cbebf0] dark:border-[#8F9EDC]/10 bg-white dark:bg-[#151F3B] shadow-[0_8px_30px_rgba(2,132,199,0.08)] space-y-5">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-stone-400 dark:text-stone-500" />
+          <Search className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-stone-400 dark:text-[#8292B1]" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Tìm theo tên truyện, tác giả hoặc thể loại..."
-            className="w-full h-[52px] rounded-[18px] border border-[#cbebf0] dark:border-white/10 bg-white dark:bg-[#0f2a3d] pl-12 pr-10 text-[15px] font-medium text-stone-800 dark:text-[#e0f2fe] placeholder:text-stone-400 focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] transition-all"
+            className="w-full h-[52px] rounded-[18px] border border-[#cbebf0] dark:border-[#8F9EDC]/10 bg-white dark:bg-[#1B2745] pl-12 pr-10 text-[15px] font-medium text-stone-800 dark:text-[#E8EFFB] placeholder:text-stone-400 focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] transition-all"
           />
           {searchTerm && (
             <button
               type="button"
               onClick={() => setSearchTerm('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-stone-700 dark:hover:text-[#e0f2fe] transition-colors"
+              className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-stone-700 dark:hover:text-[#E8EFFB] transition-colors"
               aria-label="Xóa tìm kiếm"
             >
               <X className="size-4" />
@@ -133,7 +133,7 @@ export function StatusStoryBrowser({
         </div>
 
         <div className="space-y-3">
-          <span className="text-sm font-semibold text-stone-500 dark:text-stone-400">Thể loại:</span>
+          <span className="text-sm font-semibold text-stone-500 dark:text-[#8FA0C0]">Thể loại:</span>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -177,7 +177,7 @@ export function StatusStoryBrowser({
                   value={newGenre}
                   onChange={(e) => setNewGenre(e.target.value)}
                   placeholder="Thêm thể loại mới..."
-                  className="h-9 text-xs rounded-full border-[#cbebf0] dark:border-white/10 bg-white dark:bg-[#0a1a26] w-36 sm:w-48 px-3.5 focus-visible:ring-[#38bdf8]"
+                  className="h-9 text-xs rounded-full border-[#cbebf0] dark:border-[#8F9EDC]/10 bg-white dark:bg-[#10182F] w-36 sm:w-48 px-3.5 focus-visible:ring-[#38bdf8]"
                   onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAdd())}
                 />
                 <Button
@@ -197,9 +197,9 @@ export function StatusStoryBrowser({
       </div>
 
       {/* SỐ KẾT QUẢ */}
-      <div className="text-[15px] font-medium text-stone-600 dark:text-stone-400 px-1">
+      <div className="text-[15px] font-medium text-stone-600 dark:text-[#8FA0C0] px-1">
         Tìm thấy{' '}
-        <span className="font-bold text-[#0284c7] dark:text-[#7dd3fc] text-lg">{filtered.length}</span> truyện
+        <span className="font-bold text-[#0284c7] dark:text-[#75C9EF] text-lg">{filtered.length}</span> truyện
       </div>
 
       {/* LƯỚI TRUYỆN */}
@@ -217,10 +217,10 @@ export function StatusStoryBrowser({
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 bg-white dark:bg-[#0c2233] rounded-[24px] border border-[#cbebf0] dark:border-white/10 p-8 max-w-md mx-auto shadow-[0_8px_30px_rgba(2,132,199,0.08)]">
+        <div className="text-center py-16 bg-white dark:bg-[#151F3B] rounded-[24px] border border-[#cbebf0] dark:border-[#8F9EDC]/10 p-8 max-w-md mx-auto shadow-[0_8px_30px_rgba(2,132,199,0.08)]">
           <Sparkles className="size-8 text-[#38bdf8] mx-auto mb-4 opacity-60" />
-          <p className="text-[#0c4a6e] dark:text-[#e0f2fe] text-[15px] font-bold">{emptyText}</p>
-          <p className="text-stone-500 dark:text-stone-400 text-sm mt-1.5">
+          <p className="text-[#0c4a6e] dark:text-[#E8EFFB] text-[15px] font-bold">{emptyText}</p>
+          <p className="text-stone-500 dark:text-[#8FA0C0] text-sm mt-1.5">
             Thử đổi từ khóa hoặc bấm &quot;Tất cả&quot; xem sao nha!
           </p>
           <button

@@ -58,16 +58,16 @@ export function StoryPasswordGuard({
 
   return (
     <div className="py-12 px-4 max-w-md mx-auto font-sans text-center">
-      <div className="p-7 sm:p-8 rounded-[28px] border border-[#cbebf0] dark:border-white/10 bg-white dark:bg-[#0c2233] shadow-[0_8px_30px_rgba(2,132,199,0.1)] space-y-5 animate-in zoom-in-95 duration-200">
-        <div className="flex size-14 items-center justify-center rounded-2xl bg-[#f0f9ff] dark:bg-[#0f3a57] text-[#0284c7] dark:text-[#7dd3fc] mx-auto shadow-xs">
+      <div className="p-7 sm:p-8 rounded-[28px] border border-[#cbebf0] dark:border-[#8F9EDC]/10 bg-white dark:bg-[#151F3B] shadow-[0_8px_30px_rgba(2,132,199,0.1)] space-y-5 animate-in zoom-in-95 duration-200">
+        <div className="flex size-14 items-center justify-center rounded-2xl bg-[#f0f9ff] dark:bg-[#222F50] text-[#0284c7] dark:text-[#75C9EF] mx-auto shadow-xs">
           <KeyRound className="size-7" />
         </div>
 
         <div>
-          <h2 className="font-serif text-2xl font-bold text-[#0c4a6e] dark:text-[#e0f2fe]">
+          <h2 className="font-serif text-2xl font-bold text-[#0c4a6e] dark:text-[#E8EFFB]">
             Truyện này có mật khẩu
           </h2>
-          <p className="text-xs text-stone-500 dark:text-stone-400 mt-2 leading-relaxed">
+          <p className="text-xs text-stone-500 dark:text-[#8FA0C0] mt-2 leading-relaxed">
             Chủ nhà đã đặt mật khẩu bảo vệ cho tác phẩm này. Vui lòng nhập đúng pass để mở khóa xem nội dung.
           </p>
         </div>
@@ -81,7 +81,7 @@ export function StoryPasswordGuard({
               setErrorMsg('')
             }}
             placeholder="Nhập mật khẩu bảo vệ..."
-            className="h-11 rounded-xl text-center bg-stone-50/50 dark:bg-[#0a1a26] border-[#cbebf0] dark:border-white/10 font-bold text-stone-800 dark:text-[#e0f2fe] placeholder:font-normal focus:border-[#38bdf8]"
+            className="h-11 rounded-xl text-center bg-stone-50/50 dark:bg-[#10182F] border-[#cbebf0] dark:border-[#8F9EDC]/10 font-bold text-stone-800 dark:text-[#E8EFFB] placeholder:font-normal focus:border-[#38bdf8]"
           />
 
           {errorMsg && (
@@ -98,10 +98,10 @@ export function StoryPasswordGuard({
           </Button>
         </form>
 
-        <div className="pt-3 border-t border-[#cbebf0] dark:border-white/10">
+        <div className="pt-3 border-t border-[#cbebf0] dark:border-[#8F9EDC]/10">
           <Link
             href="/luu-y"
-            className="text-xs font-semibold text-[#0284c7] dark:text-[#7dd3fc] hover:underline flex items-center justify-center gap-1"
+            className="text-xs font-semibold text-[#0284c7] dark:text-[#75C9EF] hover:underline flex items-center justify-center gap-1"
           >
             <span>Gợi ý giải pass xem tại "Lưu ý của chủ nhà"</span>
             <ArrowRight className="size-3" />
