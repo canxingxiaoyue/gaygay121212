@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { Sparkles, Flame, ChevronRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { StoryCard } from '@/components/story-card'
+import { NoticeBoard } from '@/components/notice-board'
 import { getMergedStories } from '@/app/actions/admin'
 
 export default async function HomePage() {
@@ -64,66 +65,8 @@ export default async function HomePage() {
               {/* ---------------- CỘT TRÁI (8/12): NỘI DUNG CHÍNH ---------------- */}
               <div className="lg:col-span-8 flex flex-col gap-8">
                 
-                {/* KHUNG THÔNG BÁO "HƯỚNG DẪN NGẮM TRĂNG" */}
-                <div 
-                  id="huong-dan"
-                  className="rounded-[28px] p-5 sm:p-6 bg-[#E4F7FA] dark:bg-[#16333c]/60 border border-[#cbebf0] dark:border-cyan-900/40 shadow-[0_10px_25px_rgba(0,0,0,0.04)] transition-all scroll-mt-24"
-                >
-                  <div className="rounded-[20px] bg-white dark:bg-card p-6 sm:p-7 shadow-[0_4px_15px_rgba(186,230,253,0.25)] text-[#1e293b] dark:text-stone-200 text-sm sm:text-[15px] leading-[1.75]">
-                    
-                    <div className="italic text-[#334155] dark:text-stone-300">
-                      {"Há luuu~ (ﾉ´ヮ`)ﾉ*: ･ﾟ Cảm ơn các vk đã đến với ổ của mình. Ổ này chỉ có một mình mình. Nơi đây mình dùng để sụk mấy thứ mình thích, nên nếu như con vk nào thấy không lọ chéo được thì có thể rời đi."}
-                    </div>
-
-                    <p className="mt-5 mb-2.5 font-bold text-[#0284c7] dark:text-sky-400">
-                      Cái gì mình cũng ô kê, nhưng có một số điều sau đây mong các bạn lưu ý:
-                    </p>
-
-                    <ol className="mt-0 pl-5 list-decimal space-y-3">
-                      <li>
-                        <strong className="font-bold text-[#0f172a] dark:text-white">Không được crackcanon</strong>, mình rất ghét những ai phá cp trong ổ của mình, thấy thì mình sẽ block ngay lập tức.
-                      </li>
-                      <li>
-                        <strong className="font-bold text-[#0f172a] dark:text-white">Không reup, chuyển ver</strong> truyện và fanfic mình làm.
-                      </li>
-                      <li>
-                        Sau khi mình edit xong bộ nào thì sẽ pack EPUB của bộ đó. Nếu ai có nhu cầu có thể ib cho mình, các bạn tự pack mình cũng ô kê nhưng mình sẽ không chịu trách nhiệm cho nội dung trong file các bạn tự pack.
-                      </li>
-                      <li>
-                        Truyện nhà mình chỉ đăng tải ở wattpad <strong className="font-bold text-[#0f172a] dark:text-white">@cunconcongvantue</strong> và wordpress <strong className="font-bold text-[#0f172a] dark:text-white">gaygayhomesexsual.wordpress.com</strong>.
-                      </li>
-                    </ol>
-
-                    <div className="mt-6 pt-2">
-                      <p className="font-bold text-[#0284c7] dark:text-sky-400 mb-2.5">
-                        Các bạn có thể tìm mình ở:
-                      </p>
-                      <div className="flex flex-wrap gap-2.5">
-                        <a
-                          href="https://www.facebook.com/profile.php?id=61595820740437"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-block px-5 py-1.5 text-sm font-semibold text-[#0284c7] dark:text-sky-300 bg-[#f0f9ff] dark:bg-sky-950/50 border border-[#bae6fd] dark:border-sky-800 rounded-full hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-colors"
-                        >
-                          Facebook
-                        </a>
-                        <a
-                          href="https://www.threads.com/@feng.yu1092"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-block px-5 py-1.5 text-sm font-semibold text-[#0284c7] dark:text-sky-300 bg-[#f0f9ff] dark:bg-sky-950/50 border border-[#bae6fd] dark:border-sky-800 rounded-full hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-colors"
-                        >
-                          Threads
-                        </a>
-                      </div>
-                    </div>
-
-                    <div className="text-center mt-6 pt-5 border-t border-dashed border-[#cbd5e1] dark:border-stone-700 italic text-[#334155] dark:text-stone-300">
-                      {"Cảm ơn các bạn đã đọc đến đây, chúc một ngày tốt lành (˵◝ ⩊ ◜˵マ"}
-                    </div>
-
-                  </div>
-                </div>
+                {/* BẢNG LƯU Ý – BLUE KAWAII NOTEBOOK (components/notice-board.tsx) */}
+                <NoticeBoard />
 
                 {/* KHU VỰC TRUYỆN MỚI CẬP NHẬT */}
                 <div id="main-content" className="scroll-mt-24">

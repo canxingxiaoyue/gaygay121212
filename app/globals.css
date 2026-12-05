@@ -135,129 +135,482 @@
 }
 
 /* ==========================================================================
-   HỆ THỐNG CON TRỎ CHUỘT PIXEL ART (HONKAI THEME)
-   Ưu tiên: GIF -> Dự phòng: CUR -> Native Fallback
+   CON TRỎ ANAXA (HONKAI: STAR RAIL) – PIXEL ART
+   - Bản chính: overlay GIF động (components/anaxa-cursor.tsx) dùng GIF gốc
+     32x32 trong /public/cursors/anaxa. Khi overlay chạy, <html> có class
+     `anaxa-cursor-on` và con trỏ hệ thống bị ẩn.
+   - Chế độ Tĩnh (người dùng chọn qua nút ở header) hoặc dự phòng khi overlay
+     không chạy: PNG tĩnh trong /public/cursors/anaxa/static; nếu lỗi thì dùng con trỏ hệ thống.
    ========================================================================== */
 
-@media (pointer: fine) {
-  /* 1. Trạng thái cơ bản toàn trang */
+@media (hover: hover) and (pointer: fine) {
+  html.anaxa-cursor-on,
+  html.anaxa-cursor-on * {
+    cursor: none !important;
+  }
+
+  #anaxa-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    z-index: 2147483647;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform;
+    contain: layout style;
+  }
+  #anaxa-cursor.is-visible {
+    opacity: 1;
+  }
+  #anaxa-cursor .anaxa-cursor-inner {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    transition: transform 90ms ease-out;
+  }
+  #anaxa-cursor .anaxa-cursor-inner.is-hover {
+    transform: scale(1.2);
+  }
+  #anaxa-cursor .anaxa-cursor-inner.is-pressed {
+    transform: scale(0.9);
+  }
+  #anaxa-cursor img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    max-width: none;
+    opacity: 0;
+    image-rendering: pixelated;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  #anaxa-cursor img.is-active {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #anaxa-cursor .anaxa-cursor-inner {
+    transition: none;
+  }
+}
+
+/* ---- Con trỏ TĨNH: ảnh khung đầu của GIF gốc (nền trong suốt), có hotspot chính xác.
+        Dùng khi người dùng chọn chế độ Tĩnh, hoặc làm dự phòng khi overlay động không chạy. ---- */
+@media (hover: hover) and (pointer: fine) {
   html,
   body {
-    cursor: url('/cursors/pointer.gif'), url('/cursors/Normal.cur'), auto !important;
+    cursor: url('/cursors/anaxa/static/normal.png') 0 0, auto;
   }
-
-  /* 2. Liên kết, Nút bấm, Menu điều hướng, Thẻ truyện, Checkbox, Radio */
-  a,
-  button,
-  [role="button"],
-  [role="link"],
-  [role="tab"],
-  [role="option"],
-  [role="menuitem"],
-  [role="combobox"],
-  select,
-  summary,
-  label,
-  input[type="button"],
-  input[type="submit"],
-  input[type="reset"],
-  input[type="checkbox"],
-  input[type="radio"],
-  .cursor-pointer,
-  [data-radix-collection-item] {
-    cursor: url('/cursors/link.gif'), url('/cursors/Link.cur'), pointer !important;
+  /* Chữ có thể chọn (con trỏ chữ I của Anaxa) */
+  p, h1, h2, h3, h4, h5, h6, li, blockquote, pre, code, td, th, figcaption, dt, dd {
+    cursor: url('/cursors/anaxa/static/text.png') 4 9, text;
   }
-
-  /* 3. Vùng nhập liệu, Soạn thảo văn bản, Textarea */
-  input[type="text"],
-  input[type="search"],
-  input[type="email"],
-  input[type="password"],
-  input[type="number"],
-  input[type="tel"],
-  input[type="url"],
-  textarea,
-  [contenteditable="true"] {
-    cursor: url('/cursors/text.gif'), url('/cursors/Text.cur'), text !important;
+  a, button, [role="button"], [role="link"], [role="tab"], [role="option"],
+  [role="menuitem"], [role="combobox"], select, summary, label[for],
+  input[type="button"], input[type="submit"], input[type="reset"],
+  input[type="checkbox"], input[type="radio"], .cursor-pointer,
+  [data-radix-collection-item],
+  :is(a, button, [role="button"], [role="link"], [role="tab"], [role="menuitem"], .cursor-pointer) :is(p, h1, h2, h3, h4, h5, h6, li, span, div, svg) {
+    cursor: url('/cursors/anaxa/static/link.png') 4 0, pointer;
   }
-
-  /* 4. Thành phần bị vô hiệu hóa / Bị cấm (Disabled) */
-  button:disabled,
-  input:disabled,
-  textarea:disabled,
-  select:disabled,
-  [aria-disabled="true"],
-  .disabled,
-  .cursor-not-allowed {
-    cursor: url('/cursors/unavailable.gif'), url('/cursors/Unavailable.cur'), not-allowed !important;
+  input[type="text"], input[type="search"], input[type="email"],
+  input[type="password"], input[type="number"], input[type="tel"],
+  input[type="url"], textarea, [contenteditable="true"] {
+    cursor: url('/cursors/anaxa/static/text.png') 4 9, text;
   }
-
-  /* 5. Trợ giúp, Hướng dẫn, Chú thích (Help & Tooltips) */
-  abbr,
-  [role="tooltip"],
-  .help,
-  [data-tooltip] {
-    cursor: url('/cursors/help.gif'), url('/cursors/Help.cur'), help !important;
+  abbr, [role="tooltip"], .help, [data-tooltip] {
+    cursor: url('/cursors/anaxa/static/help.png') 0 0, help;
   }
-
-  /* 6. Đang bận, Tải dữ liệu, Nút đang load */
-  [aria-busy="true"],
-  .loading,
-  .is-loading {
-    cursor: url('/cursors/busy.gif'), url('/cursors/Busy.cur'), wait !important;
+  [aria-busy="true"], .loading, .is-loading {
+    cursor: url('/cursors/anaxa/static/busy.png') 0 0, wait;
   }
-
-  /* 7. Xử lý nền (Progress) */
-  .in-progress,
-  .working {
-    cursor: url('/cursors/working.gif'), url('/cursors/Working.cur'), progress !important;
+  .in-progress, .working {
+    cursor: url('/cursors/anaxa/static/working.png') 0 0, progress;
   }
-
-  /* 8. Hồ sơ người dùng, Avatar cá nhân */
-  [href*="/user"],
-  [href*="/profile"],
-  .user-avatar,
-  .user-profile {
-    cursor: url('/cursors/person.gif'), url('/cursors/Person.cur'), pointer !important;
+  [href*="/user"], [href*="/profile"], .user-avatar, .user-profile, [data-slot="avatar"] {
+    cursor: url('/cursors/anaxa/static/person.png') 0 0, pointer;
   }
-
-  /* 9. Chọn chính xác / Tâm ngắm (Precision / Crosshair) */
-  .cursor-crosshair,
-  canvas {
-    cursor: url('/cursors/cross.gif'), url('/cursors/Precision.cur'), crosshair !important;
+  .cursor-crosshair, canvas {
+    cursor: url('/cursors/anaxa/static/precision.png') 5 6, crosshair;
   }
-
-  /* 10. Di chuyển đối tượng (Move) */
-  [draggable="true"],
-  .cursor-move {
-    cursor: url('/cursors/Move.cur'), move !important;
+  [draggable="true"], .cursor-move, .cursor-grab {
+    cursor: url('/cursors/anaxa/static/move.png') 15 15, move;
   }
-
-  /* 11. Kéo giãn kích thước (Resize controls) */
-  .cursor-ew-resize,
-  .col-resize {
-    cursor: url('/cursors/Horizontal.cur'), ew-resize !important;
+  .cursor-ew-resize, .cursor-col-resize, .col-resize {
+    cursor: url('/cursors/anaxa/static/horizontal.png') 15 15, ew-resize;
   }
-
-  .cursor-ns-resize,
-  .row-resize {
-    cursor: url('/cursors/Vertical.cur'), ns-resize !important;
+  .cursor-ns-resize, .cursor-row-resize, .row-resize {
+    cursor: url('/cursors/anaxa/static/vertical.png') 15 15, ns-resize;
   }
-
   .cursor-nwse-resize {
-    cursor: url('/cursors/Diagonal1.cur'), nwse-resize !important;
+    cursor: url('/cursors/anaxa/static/diagonal1.png') 15 15, nwse-resize;
   }
-
   .cursor-nesw-resize {
-    cursor: url('/cursors/Diagonal2.cur'), nesw-resize !important;
+    cursor: url('/cursors/anaxa/static/diagonal2.png') 15 15, nesw-resize;
   }
+  button:disabled, input:disabled, textarea:disabled, select:disabled,
+  [aria-disabled="true"], .disabled, .cursor-not-allowed {
+    cursor: url('/cursors/anaxa/static/unavailable.png') 0 0, not-allowed;
+  }
+}
 
-  /* 12. Ghim & Viết tay */
-  .cursor-pin {
-    cursor: url('/cursors/Pin.cur'), pointer !important;
-  }
+/* ==========================================================================
+   BẢNG LƯU Ý – BLUE KAWAII NOTEBOOK
+   Mọi selector đều bắt đầu bằng `.kn-board` / `.kn-*` nên không ảnh hưởng phần khác.
+   ========================================================================== */
+.kn-board {
+  --kn-bg: #eaf6fc;
+  --kn-paper: #ffffff;
+  --kn-light: #e2f2ff;
+  --kn-pastel: #cde8fc;
+  --kn-border: #b5d9f5;
+  --kn-accent: #65ade8;
+  --kn-deep: #286b9e;
+  --kn-text: #344c67;
+  --kn-grid: rgba(101, 173, 232, 0.1);
+  --kn-shadow: 0 12px 28px rgba(40, 107, 158, 0.12), 0 2px 6px rgba(40, 107, 158, 0.08);
 
-  .cursor-handwriting {
-    cursor: url('/cursors/Handwriting.cur'), cell !important;
-  }
+  position: relative;
+  font-family: var(--font-nunito), 'Nunito Fallback', ui-rounded, sans-serif;
+  color: var(--kn-text);
+  padding-top: 14px;
+  animation: kn-rise 0.6s ease-out both;
+}
+.dark .kn-board {
+  --kn-bg: #0f2233;
+  --kn-paper: #14293d;
+  --kn-light: #1a3550;
+  --kn-pastel: #214a70;
+  --kn-border: #2f5d86;
+  --kn-accent: #7dbdf0;
+  --kn-deep: #a9d4f7;
+  --kn-text: #d6e6f5;
+  --kn-grid: rgba(125, 189, 240, 0.07);
+  --kn-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Tờ giấy: caro mờ + viền pastel + đường may nét đứt */
+.kn-board .kn-sheet {
+  position: relative;
+  background-color: var(--kn-paper);
+  background-image:
+    linear-gradient(var(--kn-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--kn-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1.5px solid var(--kn-border);
+  border-radius: 28px;
+  box-shadow: var(--kn-shadow);
+  padding: 44px 26px 24px;
+}
+.kn-board .kn-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed var(--kn-border);
+  border-radius: 21px;
+  pointer-events: none;
+}
+
+/* Washi tape */
+.kn-board .kn-tape {
+  position: absolute;
+  top: 2px;
+  width: 78px;
+  height: 22px;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(205, 232, 252, 0.92) 0 8px,
+    rgba(255, 255, 255, 0.75) 8px 16px
+  );
+  border-left: 2px dotted rgba(101, 173, 232, 0.45);
+  border-right: 2px dotted rgba(101, 173, 232, 0.45);
+  box-shadow: 0 1px 3px rgba(40, 107, 158, 0.15);
+}
+.dark .kn-board .kn-tape {
+  background: repeating-linear-gradient(135deg, rgba(60, 110, 160, 0.85) 0 8px, rgba(90, 140, 190, 0.7) 8px 16px);
+}
+.kn-board .kn-tape--left {
+  left: 30px;
+  transform: rotate(-8deg);
+}
+.kn-board .kn-tape--right {
+  right: 30px;
+  transform: rotate(7deg);
+}
+
+/* Tiêu đề: nhãn giấy dán */
+.kn-board .kn-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.kn-board .kn-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 18px 8px 14px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--kn-deep);
+  background: var(--kn-pastel);
+  border: 1.5px dashed var(--kn-accent);
+  border-radius: 16px 16px 16px 6px;
+  box-shadow: 0 3px 0 var(--kn-border);
+  transform: rotate(-1.6deg);
+}
+.kn-board .kn-title-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.kn-board .kn-title-star {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: var(--kn-accent);
+  color: var(--kn-accent);
+}
+
+/* Mèo sticker (nhẹ nhàng nổi lên xuống) */
+.kn-board .kn-cat {
+  width: 62px;
+  height: 62px;
+  flex: none;
+  transform: rotate(6deg);
+  filter: drop-shadow(0 3px 4px rgba(40, 107, 158, 0.22));
+  animation: kn-float 5s ease-in-out infinite;
+}
+.kn-board .kn-cat-die path {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+/* Tờ note lời chào */
+.kn-board .kn-greet {
+  position: relative;
+  margin: 6px 0 20px;
+  padding: 16px 18px 16px 22px;
+  background: var(--kn-light);
+  border: 1.5px solid var(--kn-border);
+  border-radius: 8px 20px 20px 20px;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  transform: rotate(-0.4deg);
+  box-shadow: 0 3px 8px rgba(40, 107, 158, 0.08);
+}
+.kn-board .kn-greet p {
+  margin: 0;
+}
+.kn-board .kn-greet-badge {
+  position: absolute;
+  top: -13px;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--kn-paper);
+  color: var(--kn-accent);
+  border: 1.5px solid var(--kn-border);
+  border-radius: 999px;
+  transform: rotate(-10deg);
+}
+.kn-board .kn-greet-badge svg {
+  width: 15px;
+  height: 15px;
+}
+
+.kn-board .kn-lead {
+  margin: 0 0 14px;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--kn-deep);
+}
+
+/* Thẻ quy tắc */
+.kn-board .kn-rules {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: kn-rule;
+}
+.kn-board .kn-rule {
+  position: relative;
+  counter-increment: kn-rule;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 40px 14px 14px;
+  background: var(--kn-paper);
+  border: 1.5px solid var(--kn-border);
+  border-radius: 18px;
+  box-shadow: 0 2px 0 var(--kn-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.kn-board .kn-rule::before {
+  content: counter(kn-rule);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--kn-accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 0 0 3px var(--kn-light);
+}
+.dark .kn-board .kn-rule::before {
+  color: #0f2233;
+}
+.kn-board .kn-rule:hover {
+  transform: translateY(-3px);
+  border-color: var(--kn-accent);
+  box-shadow: 0 6px 0 var(--kn-border), 0 10px 18px rgba(40, 107, 158, 0.12);
+}
+.kn-board .kn-rule p {
+  margin: 0;
+  padding-top: 3px;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.kn-board .kn-rule-icon {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--kn-accent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Từ khóa highlight */
+.kn-board .kn-key {
+  font-weight: 800;
+  color: var(--kn-deep);
+  background: linear-gradient(transparent 38%, var(--kn-pastel) 38%, var(--kn-pastel) 92%, transparent 92%);
+  padding: 0 3px;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Mạng xã hội */
+.kn-board .kn-social {
+  margin-top: 24px;
+}
+.kn-board .kn-label {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 5px 14px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--kn-deep);
+  background: var(--kn-light);
+  border: 1.5px dashed var(--kn-border);
+  border-radius: 12px;
+  transform: rotate(-1deg);
+}
+.kn-board .kn-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.kn-board .kn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px 7px 12px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--kn-deep);
+  background: var(--kn-pastel);
+  border: 1.5px dashed var(--kn-accent);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.kn-board .kn-pill:hover,
+.kn-board .kn-pill:focus-visible {
+  transform: translateY(-3px);
+  background: var(--kn-accent);
+  color: #fff;
+  box-shadow: 0 6px 12px rgba(40, 107, 158, 0.2);
+  outline: none;
+}
+.dark .kn-board .kn-pill:hover,
+.dark .kn-board .kn-pill:focus-visible {
+  color: #0f2233;
+}
+
+/* Footer */
+.kn-board .kn-foot {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--kn-border);
+  text-align: center;
+  font-style: italic;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+.kn-board .kn-foot p {
+  margin: 0;
+}
+.kn-board .kn-foot-deco {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: var(--kn-accent);
+}
+.kn-board .kn-foot-deco svg {
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes kn-float {
+  0%, 100% { transform: rotate(6deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-5px); }
+}
+@keyframes kn-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  .kn-board .kn-sheet { padding: 40px 16px 20px; border-radius: 24px; }
+  .kn-board .kn-sheet::before { inset: 6px; border-radius: 19px; }
+  .kn-board .kn-tape { width: 62px; }
+  .kn-board .kn-tape--left { left: 18px; }
+  .kn-board .kn-tape--right { right: 18px; }
+  .kn-board .kn-title { font-size: 1.05rem; padding: 7px 14px 7px 11px; }
+  .kn-board .kn-cat { width: 50px; height: 50px; }
+  .kn-board .kn-rule { grid-template-columns: 30px 1fr; gap: 11px; padding: 12px 34px 12px 12px; }
+  .kn-board .kn-rule::before { width: 30px; height: 30px; font-size: 0.85rem; }
+  .kn-board .kn-rule p, .kn-board .kn-greet { font-size: 0.92rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kn-board, .kn-board .kn-cat { animation: none; }
+  .kn-board .kn-rule, .kn-board .kn-pill { transition: none; }
 }

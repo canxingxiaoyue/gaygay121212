@@ -16,6 +16,7 @@ import {
 import { cn } from '@/lib/utils'
 import { AccountMenu } from '@/components/account-menu'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { CursorModeToggle } from '@/components/cursor-mode-toggle'
 import { NotificationBell } from '@/components/notification-bell'
 
 // 🌟 HỆ THỐNG MENU ĐIỀU HƯỚNG
@@ -184,6 +185,7 @@ export function SiteHeader() {
                 />
               </div>
             </form>
+            <CursorModeToggle />
             <ThemeToggle />
             <NotificationBell />
             <AccountMenu />
@@ -224,6 +226,7 @@ export function SiteHeader() {
               <div className="flex items-center justify-between px-3 py-2 border-y border-[#cbebf0] dark:border-border bg-sky-50/50 dark:bg-sky-950/20 rounded-2xl mx-2">
                 <span className="text-[11px] font-bold text-stone-400 dark:text-stone-500 uppercase tracking-wider">Hộp tiện ích:</span>
                 <div className="flex items-center gap-2.5">
+                  <CursorModeToggle />
                   <ThemeToggle />
                   <NotificationBell />
                   <AccountMenu />
