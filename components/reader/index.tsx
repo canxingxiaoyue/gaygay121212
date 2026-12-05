@@ -111,6 +111,12 @@ export function ChapterReader({
   const hasNext = chapter.number < total
   const isLam = readerTheme === 'lam'
 
+  // Tải trước chương kế tiếp / chương trước để bấm sang là vào ngay
+  useEffect(() => {
+    if (hasNext) router.prefetch(`/truyen/${story.slug}/${chapter.number + 1}`)
+    if (hasPrev) router.prefetch(`/truyen/${story.slug}/${chapter.number - 1}`)
+  }, [router, story.slug, chapter.number, hasNext, hasPrev])
+
   useEffect(() => {
     recordReading(story.slug, chapter.number)
     if (typeof window !== 'undefined' && window.speechSynthesis) {

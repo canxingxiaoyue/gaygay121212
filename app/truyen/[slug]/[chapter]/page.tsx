@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import Link from 'next/link' // Bổ sung import Link
 import { notFound } from 'next/navigation'
+import { after } from 'next/server'
 import { sql } from '@vercel/postgres'
 import { auth } from '@clerk/nextjs/server'
 import { SiteHeader } from '@/components/site-header'
@@ -36,22 +37,26 @@ export default async function ChapterPage({
   const adminId = (process.env.NEXT_PUBLIC_ADMIN_ID || '').replace(/['"]/g, '')
   const isAdmin = userId === adminId
   
-  // 2. Tự động tìm kiếm gộp từ cả stories.ts và database (truyền false để nạp cả truyện ẩn)
-  const allStories = await getMergedStories(false)
+  const chapterNum = Number(chapter)
+
+  // 2+3+7. Chạy SONG SONG: danh sách truyện, tiêu đề các chương, nội dung chương hiện tại
+  const [allStories, dbChaptersResult, dbResultRaw] = await Promise.all([
+    getMergedStories(false),
+    sql`SELECT chapter_number, title FROM chapter_contents WHERE story_slug = ${slug}`.catch((error) => {
+      console.error("Lỗi đọc dữ liệu chương từ Postgres:", error)
+      return null
+    }),
+    sql`
+      SELECT content, title FROM chapter_contents 
+      WHERE story_slug = ${slug} AND chapter_number = ${chapterNum}
+      LIMIT 1
+    `.catch(() => null),
+  ])
+
   const story = allStories.find((s) => s.slug === slug)
   if (!story) notFound()
 
-  // 3. 🌟 ĐÃ THÊM: Đọc toàn bộ danh sách tiêu đề chương thực tế đã lưu từ Database để đồng bộ vào dropdown select
-  let dbChapters: { chapter_number: number; title: string }[] = []
-  try {
-    const dbChaptersResult = await sql`
-      SELECT chapter_number, title FROM chapter_contents 
-      WHERE story_slug = ${slug}
-    `
-    dbChapters = dbChaptersResult.rows as any[]
-  } catch (error) {
-    console.error("Lỗi đọc dữ liệu chương từ Postgres:", error)
-  }
+  const dbChapters = (dbChaptersResult?.rows || []) as { chapter_number: number; title: string }[]
 
   // 4. Đồng bộ tiêu đề chương thực tế từ DB vào danh sách gốc
   const mergedChapters = story.chapters.map((ch) => {
@@ -67,7 +72,6 @@ export default async function ChapterPage({
     chapters: mergedChapters
   }
 
-  const chapterNum = Number(chapter)
   const found = mergedChapters.find((c) => c.number === chapterNum)
   if (!found) notFound()
 
@@ -90,7 +94,8 @@ export default async function ChapterPage({
   }
 
   // 6. Tăng lượt xem thực tế (CHỈ KHI ĐÃ LỌT QUA ĐƯỢC BỨC TƯỜNG BẢO MẬT MỚI TÍNH VIEW)
-  await incrementViews(slug)
+  // Chạy sau khi đã trả trang cho người đọc -> không làm chậm việc mở chương
+  after(() => incrementViews(slug))
 
   let dbResult: any = null // <-- KHAI BÁO RỘNG BIẾN DB_RESULT Ở ĐÂY ĐỂ TRÁNH LỖI BLOCK-SCOPE
   let paragraphArray: string[] = []
@@ -98,12 +103,8 @@ export default async function ChapterPage({
   let isHtmlContent = false // Biến xác định đây là nội dung HTML từ database
 
   try {
-    // 7. ƯU TIÊN ĐỌC NỘI DUNG CHƯƠNG TỪ DATABASE TRƯỚC (CÓ CẢ CONTENT VÀ TITLE)
-    dbResult = await sql`
-      SELECT content, title FROM chapter_contents 
-      WHERE story_slug = ${slug} AND chapter_number = ${chapterNum}
-      LIMIT 1
-    `
+    // 7. Nội dung chương đã được nạp song song ở trên
+    dbResult = dbResultRaw
 
     if (dbResult && dbResult.rows.length > 0) {
       const dbContent = dbResult.rows[0].content

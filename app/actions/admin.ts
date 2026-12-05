@@ -15,33 +15,33 @@ function checkIsAdmin(userId: string | null | undefined) {
 }
 
 // ACTION: LẤY TAG VÀ TỰ ĐỘNG GỠ BỎ CONSTRAINT CŨ "hidden_tags_name_key"
+// Tạo bảng tag chỉ 1 lần mỗi tiến trình (trước đây chạy 4 câu DDL mỗi lần mở trang)
+let tagsSchemaPromise: Promise<void> | null = null
+function ensureTagsSchema(): Promise<void> {
+  if (!tagsSchemaPromise) {
+    tagsSchemaPromise = (async () => {
+      try {
+        await sql`CREATE TABLE IF NOT EXISTS managed_tags (id SERIAL PRIMARY KEY, type TEXT NOT NULL, name TEXT NOT NULL);`
+        await sql`CREATE TABLE IF NOT EXISTS hidden_tags (id SERIAL PRIMARY KEY, type TEXT NOT NULL DEFAULT 'genre', name TEXT NOT NULL);`
+        try { await sql`ALTER TABLE hidden_tags DROP CONSTRAINT IF EXISTS hidden_tags_name_key;` } catch (_) {}
+        try { await sql`ALTER TABLE hidden_tags ADD COLUMN IF NOT EXISTS type TEXT DEFAULT 'genre';` } catch (_) {}
+      } catch (e) {
+        tagsSchemaPromise = null
+        throw e
+      }
+    })()
+  }
+  return tagsSchemaPromise
+}
+
 export async function getManagedTags() {
   try {
-    await sql`
-      CREATE TABLE IF NOT EXISTS managed_tags (
-        id SERIAL PRIMARY KEY,
-        type TEXT NOT NULL,
-        name TEXT NOT NULL
-      );
-    `
-    await sql`
-      CREATE TABLE IF NOT EXISTS hidden_tags (
-        id SERIAL PRIMARY KEY,
-        type TEXT NOT NULL DEFAULT 'genre',
-        name TEXT NOT NULL
-      );
-    `
+    await ensureTagsSchema()
 
-    try {
-      await sql`ALTER TABLE hidden_tags DROP CONSTRAINT IF EXISTS hidden_tags_name_key;`
-    } catch (_) {}
-
-    try {
-      await sql`ALTER TABLE hidden_tags ADD COLUMN IF NOT EXISTS type TEXT DEFAULT 'genre';`
-    } catch (_) {}
-
-    const res = await sql`SELECT type, name FROM managed_tags ORDER BY id ASC`
-    const hiddenRes = await sql`SELECT type, name FROM hidden_tags`
+    const [res, hiddenRes] = await Promise.all([
+      sql`SELECT type, name FROM managed_tags ORDER BY id ASC`,
+      sql`SELECT type, name FROM hidden_tags`,
+    ])
 
     const fandoms: string[] = []
     const shipdoms: string[] = []
@@ -188,6 +188,28 @@ async function syncGenresToManagedTags(genresCsv: string | undefined | null) {
   }
 }
 
+// Migration cột chỉ cần chạy 1 lần cho mỗi tiến trình server
+let storiesSchemaPromise: Promise<void> | null = null
+function ensureStoriesSchema(): Promise<void> {
+  if (!storiesSchemaPromise) {
+    storiesSchemaPromise = (async () => {
+      try {
+        await Promise.all([
+          sql`ALTER TABLE stories ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW();`,
+          sql`ALTER TABLE story_metadata ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW();`,
+          sql`ALTER TABLE stories ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'Đang ra';`,
+          sql`ALTER TABLE story_metadata ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'Đang ra';`,
+          sql`ALTER TABLE stories ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`,
+          sql`ALTER TABLE story_metadata ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`,
+        ])
+      } catch (_) {
+        storiesSchemaPromise = null // lỗi thì lần sau thử lại
+      }
+    })()
+  }
+  return storiesSchemaPromise
+}
+
 // 🌟 ACTION: GỘP TRUYỆN VÀ QUÉT LẤY LƯỢT XEM CHÍNH XÁC NHẤT (Math.max)
 export async function getMergedStories(onlyPublic: boolean = false): Promise<Story[]> {
   let userId: string | null = null
@@ -201,29 +223,25 @@ export async function getMergedStories(onlyPublic: boolean = false): Promise<Sto
   const isAdmin = checkIsAdmin(userId)
 
   try {
-    try {
-      await sql`ALTER TABLE stories ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW();`
-      await sql`ALTER TABLE story_metadata ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW();`
-      await sql`ALTER TABLE stories ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'Đang ra';`
-      await sql`ALTER TABLE story_metadata ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'Đang ra';`
-      await sql`ALTER TABLE stories ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`
-      await sql`ALTER TABLE story_metadata ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`
-    } catch (_) {}
+    // Chỉ chạy migration 1 lần / tiến trình (trước đây chạy 6 câu ALTER mỗi lần mở trang)
+    await ensureStoriesSchema()
 
-    // 1. NẠP TOÀN BỘ LƯỢT XEM REAL-TIME TỪ BẢNG story_views
+    // Chạy song song 3 truy vấn độc lập thay vì tuần tự
+    const [viewsRes, dbResult, metaResult] = await Promise.all([
+      sql`SELECT story_slug, views FROM story_views`.catch(() => ({ rows: [] as any[] })),
+      sql`
+        SELECT *, COALESCE(updated_at, created_at) as last_updated 
+        FROM stories 
+        ORDER BY COALESCE(updated_at, created_at) DESC
+      `,
+      sql`SELECT * FROM story_metadata`,
+    ])
+
     const viewsMap = new Map<string, number>()
-    try {
-      const viewsRes = await sql`SELECT story_slug, views FROM story_views`
-      viewsRes.rows.forEach(r => {
-        viewsMap.set(r.story_slug, Number(r.views || 0))
-      })
-    } catch (_) {}
+    viewsRes.rows.forEach((r: any) => {
+      viewsMap.set(r.story_slug, Number(r.views || 0))
+    })
 
-    const dbResult = await sql`
-      SELECT *, COALESCE(updated_at, created_at) as last_updated 
-      FROM stories 
-      ORDER BY COALESCE(updated_at, created_at) DESC
-    `
     const dbStories: Story[] = dbResult.rows.map((row) => {
       const baseViews = Number(row.views || 0)
       const realTimeViews = viewsMap.get(row.slug) || 0
@@ -252,7 +270,6 @@ export async function getMergedStories(onlyPublic: boolean = false): Promise<Sto
       }
     })
 
-    const metaResult = await sql`SELECT * FROM story_metadata`
     const metadataMap = new Map<string, any>()
     metaResult.rows.forEach((row) => {
       metadataMap.set(row.slug, row)

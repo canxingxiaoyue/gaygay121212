@@ -125,9 +125,9 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-3 sm:px-6">
         
         {/* LOGO */}
-        <Link href="/" className="flex h-9 items-center shrink-0 hover:text-[#0284c7] transition-colors select-none pr-2">
-          <span className="font-cute-thu-phap text-[19px] sm:text-xl lg:text-2xl font-normal leading-none tracking-wide whitespace-nowrap pt-1 text-[#1e293b] dark:text-foreground hover:text-[#0284c7] transition-colors">
-            ⋆｡˚☾月.✦ ݁˖
+        <Link href="/" aria-label="月" className="flex h-9 items-center gap-1.5 shrink-0 hover:text-[#0284c7] transition-colors select-none pr-2">
+          <span className="font-cute-thu-phap text-xl sm:text-2xl font-normal leading-none whitespace-nowrap pt-1 text-[#1e293b] dark:text-foreground transition-colors">
+            月
           </span>
         </Link>
 
@@ -187,7 +187,7 @@ export function SiteHeader() {
             
             <SheetContent side="right" className="w-80 flex flex-col gap-5 pt-6 font-sans bg-[#f0f9ff] dark:bg-[#151F3B] border-l border-[#bae6fd] dark:border-border [&>button]:text-[#0284c7] dark:[&>button]:text-[#75C9EF] [&>button]:opacity-90">
               <SheetHeader className="text-left border-b border-[#bae6fd] dark:border-border pb-3">
-                <SheetTitle className="font-cute-thu-phap text-3xl leading-none tracking-wide pt-1 text-[#0284c7] dark:text-[#75C9EF]">
+                <SheetTitle className="flex items-center gap-2 font-cute-thu-phap text-3xl leading-none tracking-wide pt-1 text-[#0284c7] dark:text-[#75C9EF]">
                   月
                 </SheetTitle>
               </SheetHeader>

@@ -30,7 +30,7 @@ const hanCalligraphy = Zhi_Mang_Xing({
 })
 
 export const metadata: Metadata = {
-  title: '风雨',
+  title: '月',
   description: 'Chúc mọi người một ngày vui vẻ.',
   generator: 'v0.app',
 }

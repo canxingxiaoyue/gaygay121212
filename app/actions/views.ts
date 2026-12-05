@@ -2,52 +2,53 @@
 
 import { sql } from '@vercel/postgres'
 
+// Tạo bảng/cột chỉ 1 lần mỗi tiến trình (trước đây chạy 5 câu lệnh DDL mỗi lượt xem)
+let viewsSchemaPromise: Promise<void> | null = null
+function ensureViewsSchema(): Promise<void> {
+  if (!viewsSchemaPromise) {
+    viewsSchemaPromise = (async () => {
+      try {
+        await sql`CREATE TABLE IF NOT EXISTS story_views (story_slug TEXT PRIMARY KEY, views INT DEFAULT 0);`
+        await Promise.all([
+          sql`ALTER TABLE stories ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`,
+          sql`ALTER TABLE story_metadata ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`,
+          sql`ALTER TABLE story_views ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`,
+        ])
+      } catch (_) {
+        viewsSchemaPromise = null
+      }
+    })()
+  }
+  return viewsSchemaPromise
+}
+
 // 🌟 ACTION: TĂNG LƯỢT XEM VÀ ĐỒNG BỘ THẲNG VÀO TẤT CẢ BẢNG DATABASE
 export async function incrementViews(storySlug: string) {
   if (!storySlug) return { success: false }
 
   try {
-    // 1. Tự động kiểm tra và tạo cột views cho bảng stories và story_metadata
-    try {
-      await sql`ALTER TABLE stories ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`
-      await sql`ALTER TABLE story_metadata ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`
-    } catch (_) {}
+    await ensureViewsSchema()
 
-    // 2. Tạo bảng story_views nếu chưa có
-    await sql`
-      CREATE TABLE IF NOT EXISTS story_views (
-        story_slug TEXT PRIMARY KEY,
-        views INT DEFAULT 0
-      );
-    `
-
-    // 🌟 BƯỚC FIX LỖI: ÉP THÊM CỘT 'views' NẾU BẢNG CŨ CHƯA CÓ CỘT NÀY
-    try {
-      await sql`ALTER TABLE story_views ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`
-    } catch (_) {}
-
-    // 3. Tăng lượt xem trong bảng story_views
-    await sql`
-      INSERT INTO story_views (story_slug, views)
-      VALUES (${storySlug}, 1)
-      ON CONFLICT (story_slug)
-      DO UPDATE SET views = COALESCE(story_views.views, 0) + 1
-    `
-
-    // 4. ĐỒNG BỘ TRỰC TIẾP VÀO BẢNG STORIES ĐỂ TRANG CHỦ ĐỌC THẲNG
-    await sql`
-      UPDATE stories 
-      SET views = COALESCE(views, 0) + 1 
-      WHERE slug = ${storySlug}
-    `
-
-    // 5. ĐỒNG BỘ TRỰC TIẾP VÀO BẢNG STORY_METADATA
-    await sql`
-      INSERT INTO story_metadata (slug, views)
-      VALUES (${storySlug}, 1)
-      ON CONFLICT (slug)
-      DO UPDATE SET views = COALESCE(story_metadata.views, 0) + 1
-    `
+    // 3 lệnh ghi độc lập -> chạy song song
+    await Promise.all([
+      sql`
+        INSERT INTO story_views (story_slug, views)
+        VALUES (${storySlug}, 1)
+        ON CONFLICT (story_slug)
+        DO UPDATE SET views = COALESCE(story_views.views, 0) + 1
+      `,
+      sql`
+        UPDATE stories 
+        SET views = COALESCE(views, 0) + 1 
+        WHERE slug = ${storySlug}
+      `,
+      sql`
+        INSERT INTO story_metadata (slug, views)
+        VALUES (${storySlug}, 1)
+        ON CONFLICT (slug)
+        DO UPDATE SET views = COALESCE(story_metadata.views, 0) + 1
+      `,
+    ])
 
     return { success: true }
   } catch (error) {
