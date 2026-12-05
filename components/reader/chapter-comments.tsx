@@ -95,12 +95,6 @@ export function ChapterComments({
 
   return (
     <div className="mt-12 border-t border-dashed border-stone-200 dark:border-[#344467] pt-8 font-sans animate-fade-in">
-      <style dangerouslySetInnerHTML={{ __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap');
-        .font-cute-comfortaa {
-          font-family: 'Comfortaa', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
-        }
-      `}} />
 
       <div className="flex items-center gap-2 mb-6">
         <img src="/klein.png" alt="Klein" className="w-8 h-6 object-contain" />

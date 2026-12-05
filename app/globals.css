@@ -997,3 +997,28 @@ body, header, [data-slot='card'], [data-slot='input'] {
   .rb-bow-btn:hover .rb-bow-art,
   .rb-bow-btn:active .rb-bow-art { transition: none; transform: none; }
 }
+
+
+/* ===== Font phụ (đã tải 1 lần ở app/layout.tsx) + tiện ích dùng chung ===== */
+.font-cute-quicksand {
+  font-family: 'Quicksand', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
+}
+.font-cute-comfortaa {
+  font-family: 'Comfortaa', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
+}
+.font-cute-thu-phap {
+  font-family: 'Great Vibes', 'Dancing Script', var(--font-han), 'Zhi Mang Xing', cursive !important;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.cl-userButtonPopoverCard, .cl-portal, .cl-popover {
+  pointer-events: auto !important;
+}
+.cl-rootBox {
+  font-family: 'Quicksand', sans-serif !important;
+}

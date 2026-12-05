@@ -121,25 +121,6 @@ export function SiteHeader() {
 
   return (
     <header className="w-full border-b border-[#cbebf0] dark:border-border bg-white/90 dark:bg-[#080D20]/65 backdrop-blur-xl dark:border-[#8F9EDC]/15 dark:shadow-[0_1px_0_rgba(143,158,220,0.06)] sticky top-0 z-40 font-cute-quicksand transition-colors">
-      <style dangerouslySetInnerHTML={{ __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&family=Comfortaa:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap');
-        .font-cute-quicksand {
-          font-family: 'Quicksand', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
-        }
-        .font-cute-thu-phap {
-          font-family: 'Great Vibes', 'Dancing Script', var(--font-han), 'Zhi Mang Xing', cursive !important;
-        }
-        .no-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-        .no-scrollbar {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-        .cl-userButtonPopoverCard, .cl-portal, .cl-popover {
-          pointer-events: auto !important;
-        }
-      `}} />
 
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-3 sm:px-6">
         

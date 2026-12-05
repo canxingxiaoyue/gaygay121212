@@ -248,15 +248,6 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
 
   return (
     <div className="mt-8 space-y-6 border-t border-stone-200 dark:border-[#344467]/60 pt-8 font-cute-quicksand">
-      <style dangerouslySetInnerHTML={{ __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Quicksand:wght@500;600;700&display=swap');
-        .font-cute-comfortaa {
-          font-family: 'Comfortaa', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
-        }
-        .font-cute-quicksand {
-          font-family: 'Quicksand', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
-        }
-      `}} />
 
       {/* KHỐI THỐNG KÊ CHI TIẾT ĐỘNG */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-[#f0f9ff] dark:bg-[#151F3B] p-6 rounded-[22px] border border-[#cbebf0] dark:border-[#344467] shadow-sm animate-fade-in">
