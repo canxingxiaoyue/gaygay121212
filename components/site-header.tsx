@@ -204,7 +204,7 @@ export function SiteHeader() {
             <SheetContent side="right" className="w-80 flex flex-col gap-5 pt-6 font-sans bg-[#f0f9ff] dark:bg-[#111B3A] border-l border-[#bae6fd] dark:border-border [&>button]:text-[#0284c7] dark:[&>button]:text-[#83CFFF] [&>button]:opacity-90">
               <SheetHeader className="text-left border-b border-[#bae6fd] dark:border-border pb-3">
                 <SheetTitle className="flex items-center gap-2 font-cute-thu-phap text-3xl leading-none tracking-wide pt-1 text-[#0284c7] dark:text-[#83CFFF]">
-                  月
+                  风雨
                 </SheetTitle>
               </SheetHeader>
 

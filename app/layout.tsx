@@ -30,7 +30,7 @@ const hanFont = Noto_Sans_SC({
 })
 
 export const metadata: Metadata = {
-  title: '月',
+  title: '风雨',
   description: 'Chúc mọi người một ngày vui vẻ.',
   generator: 'v0.app',
 }
