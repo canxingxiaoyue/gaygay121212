@@ -11,7 +11,7 @@ export default async function FavoritesPage() { // <-- Thêm async ở đây
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <header className="mb-6">
-          <h1 className="font-serif text-3xl font-bold md:text-4xl text-[#0c4a6e] dark:text-[#E8EFFB]">
+          <h1 className="font-serif text-3xl font-bold md:text-4xl text-[#0c4a6e] dark:text-[#E5EEFF]">
             Tủ sách của bạn
           </h1>
           <p className="mt-1 text-stone-500">

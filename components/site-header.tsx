@@ -60,16 +60,16 @@ function NavItems({
             className={
               variant === 'desktop'
                 ? cn(
-                    'inline-flex h-9 shrink-0 items-center justify-center rounded-full border px-3 text-xs xl:px-3.5 xl:text-sm font-semibold leading-none transition-all whitespace-nowrap',
+                    'inline-flex h-9 shrink-0 items-center justify-center rounded-full border px-3 text-xs 2xl:px-3.5 2xl:text-sm font-semibold leading-none transition-all duration-200 whitespace-nowrap',
                     active
-                      ? 'bg-[#E0F2FE] text-[#0284c7] font-bold border-[#bae6fd] shadow-xs dark:bg-[#1E2C50]/80 dark:text-[#75C9EF] dark:border-[#344467]'
-                      : 'border-transparent text-[#475569] dark:text-[#AAB8D2] hover:text-[#0284c7] hover:bg-[#E0F2FE]/70 dark:hover:text-[#75C9EF] dark:hover:bg-[#1E2C50]/50',
+                      ? 'bg-[#E0F2FE] text-[#0284c7] font-bold border-[#bae6fd] shadow-xs dark:bg-[#22337A] dark:text-[#E5EEFF] dark:border-[#83CFFF]/70 dark:shadow-[0_0_10px_rgba(131,207,255,0.35)]'
+                      : 'border-transparent text-[#475569] dark:text-[#A8B8D6] hover:text-[#0284c7] hover:bg-[#E0F2FE]/70 dark:hover:text-[#83CFFF] dark:hover:bg-[#1D2D55]/50',
                   )
                 : cn(
                     'rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors flex items-center justify-between',
                     active
-                      ? 'bg-[#E0F2FE] text-[#0284c7] font-bold ring-1 ring-[#bae6fd] dark:ring-[#344467] dark:bg-[#1E2C50] dark:text-[#75C9EF]'
-                      : 'text-[#334155] dark:text-[#AAB8D2] hover:text-[#0284c7] hover:bg-white dark:hover:bg-[#1E2C50]/50',
+                      ? 'bg-[#E0F2FE] text-[#0284c7] font-bold ring-1 ring-[#bae6fd] dark:ring-[#526FA8] dark:bg-[#1D2D55] dark:text-[#83CFFF]'
+                      : 'text-[#334155] dark:text-[#A8B8D6] hover:text-[#0284c7] hover:bg-white dark:hover:bg-[#1D2D55]/50',
                   )
             }
           >
@@ -120,19 +120,35 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="w-full border-b border-[#cbebf0] dark:border-border bg-white/90 dark:bg-[#080D20]/65 backdrop-blur-xl dark:border-[#8F9EDC]/15 dark:shadow-[0_1px_0_rgba(143,158,220,0.06)] sticky top-0 z-40 font-cute-quicksand transition-colors">
+    <header className="w-full border-b border-[#cbebf0] dark:border-border bg-white/90 dark:bg-[#080F28]/82 backdrop-blur-xl dark:border-[#526FA8]/55 dark:shadow-[0_4px_16px_rgba(3,8,24,0.35)] sticky top-0 z-40 font-cute-quicksand transition-colors">
 
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-3 sm:px-6">
         
         {/* LOGO */}
-        <Link href="/" aria-label="月" className="flex h-9 items-center gap-1.5 shrink-0 hover:text-[#0284c7] transition-colors select-none pr-2">
-          <span className="font-cute-thu-phap text-xl sm:text-2xl font-normal leading-none whitespace-nowrap pt-1 text-[#1e293b] dark:text-foreground transition-colors">
-            月
-          </span>
+        <Link href="/" aria-label="Trang chủ" className="flex h-9 items-center gap-1.5 shrink-0 hover:text-[#0284c7] transition-colors select-none pr-2">
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <defs>
+              <linearGradient id="moon-logo-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#C4E4F8" />
+                <stop offset="1" stopColor="#6FB1E8" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M15.5 3.2a9 9 0 1 0 5.3 15.1A8 8 0 0 1 15.5 3.2z"
+              fill="url(#moon-logo-grad)"
+            />
+          </svg>
+
         </Link>
 
         {/* ĐIỀU HƯỚNG MÁY TÍNH (lg) - ĐỒNG BỘ MÀU XANH DƯƠNG KHI HOVER & ACTIVE */}
-        <nav className="hidden h-full items-center gap-1.5 xl:gap-2.5 lg:flex flex-1 justify-start min-w-0 overflow-x-auto no-scrollbar [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto">
+        <nav className="hidden h-full items-center gap-1.5 2xl:gap-2.5 xl:flex flex-1 justify-start min-w-0 overflow-x-auto no-scrollbar [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto">
           <NavList variant="desktop" pathname={pathname} />
 
           {/* NÚT ĐĂNG TRUYỆN ADMIN - ĐỒNG BỘ THEO TÔNG XANH DƯƠNG */}
@@ -140,10 +156,10 @@ export function SiteHeader() {
             <Link
               href="/admin/new-story"
               className={cn(
-                'inline-flex h-9 shrink-0 items-center justify-center rounded-full border px-3 text-xs xl:px-3.5 xl:text-sm font-bold leading-none transition-all whitespace-nowrap ml-1',
+                'inline-flex h-9 shrink-0 items-center justify-center rounded-full border px-3 text-xs 2xl:px-3.5 2xl:text-sm font-bold leading-none transition-all whitespace-nowrap ml-1',
                 pathname === '/admin/new-story'
                   ? 'bg-[#0284c7] text-white border-[#0284c7] shadow-xs'
-                  : 'bg-sky-50 dark:bg-[#1E2C50]/40 text-[#0284c7] dark:text-[#75C9EF] border-[#bae6fd] dark:border-[#344467] hover:bg-[#0284c7] hover:text-white',
+                  : 'bg-sky-50 dark:bg-[#1D2D55]/40 text-[#0284c7] dark:text-[#83CFFF] border-[#bae6fd] dark:border-[#526FA8] hover:bg-[#0284c7] hover:text-white',
               )}
             >
               Đăng truyện
@@ -154,7 +170,7 @@ export function SiteHeader() {
         {/* CÁC NÚT ĐIỀU KHIỂN & TÌM KIẾM BÊN PHẢI */}
         <div className="flex items-center gap-2 shrink-0">
           
-          <div className="hidden lg:flex h-9 items-center gap-1.5 shrink-0">
+          <div className="hidden xl:flex h-9 items-center gap-1.5 shrink-0">
             <form onSubmit={submitSearch}>
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -162,7 +178,7 @@ export function SiteHeader() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Tìm truyện..."
-                  className="w-32 xl:w-40 rounded-full pl-8 h-9 text-xs bg-white/70 dark:bg-card border-[#cbebf0] dark:border-border transition-all focus:w-44 focus-visible:ring-[#0284c7]"
+                  className="w-32 2xl:w-40 rounded-full pl-8 h-9 text-xs bg-white/70 dark:bg-card border-[#cbebf0] dark:border-border transition-all focus:w-44 focus-visible:ring-[#0284c7]"
                 />
               </div>
             </form>
@@ -178,16 +194,16 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="lg:hidden rounded-full hover:bg-sky-50 dark:hover:bg-[#1E2C50]"
+                className="xl:hidden ml-auto rounded-full hover:bg-sky-50 dark:hover:bg-[#1D2D55]"
                 aria-label="Mở menu"
               >
-                <Menu className="size-5 text-[#334155] dark:text-[#AAB8D2]" />
+                <Menu className="size-5 text-[#334155] dark:text-[#A8B8D6]" />
               </Button>
             </SheetTrigger>
             
-            <SheetContent side="right" className="w-80 flex flex-col gap-5 pt-6 font-sans bg-[#f0f9ff] dark:bg-[#151F3B] border-l border-[#bae6fd] dark:border-border [&>button]:text-[#0284c7] dark:[&>button]:text-[#75C9EF] [&>button]:opacity-90">
+            <SheetContent side="right" className="w-80 flex flex-col gap-5 pt-6 font-sans bg-[#f0f9ff] dark:bg-[#111B3A] border-l border-[#bae6fd] dark:border-border [&>button]:text-[#0284c7] dark:[&>button]:text-[#83CFFF] [&>button]:opacity-90">
               <SheetHeader className="text-left border-b border-[#bae6fd] dark:border-border pb-3">
-                <SheetTitle className="flex items-center gap-2 font-cute-thu-phap text-3xl leading-none tracking-wide pt-1 text-[#0284c7] dark:text-[#75C9EF]">
+                <SheetTitle className="flex items-center gap-2 font-cute-thu-phap text-3xl leading-none tracking-wide pt-1 text-[#0284c7] dark:text-[#83CFFF]">
                   月
                 </SheetTitle>
               </SheetHeader>
@@ -204,8 +220,8 @@ export function SiteHeader() {
                 </div>
               </form>
 
-              <div className="flex items-center justify-between px-3 py-2 border border-[#bae6fd] dark:border-border bg-white/80 dark:bg-[#1E2C50]/20 rounded-2xl mx-2">
-                <span className="text-[11px] font-bold text-[#0284c7]/70 dark:text-[#75C9EF]/70 uppercase tracking-wider">Hộp tiện ích:</span>
+              <div className="flex items-center justify-between px-3 py-2 border border-[#bae6fd] dark:border-border bg-white/80 dark:bg-[#1D2D55]/20 rounded-2xl mx-2">
+                <span className="text-[11px] font-bold text-[#0284c7]/70 dark:text-[#83CFFF]/70 uppercase tracking-wider">Hộp tiện ích:</span>
                 <div className="flex items-center gap-2.5">
                   <CursorModeToggle />
                   <ThemeToggle />
@@ -216,7 +232,7 @@ export function SiteHeader() {
 
               {/* Navigation Menu Mobile với tông màu xanh dương */}
               <nav className="flex flex-col gap-1 px-2 mt-2 overflow-y-auto max-h-[calc(100vh-280px)]">
-                <span className="text-[11px] font-bold text-[#0284c7]/70 dark:text-[#75C9EF]/70 uppercase tracking-wider mb-2 px-1">Danh mục chính:</span>
+                <span className="text-[11px] font-bold text-[#0284c7]/70 dark:text-[#83CFFF]/70 uppercase tracking-wider mb-2 px-1">Danh mục chính:</span>
                 <NavList variant="mobile" pathname={pathname} onNavigate={() => setMobileOpen(false)} />
 
                 {isAdmin && (
@@ -227,7 +243,7 @@ export function SiteHeader() {
                       "rounded-xl px-3.5 py-2.5 text-xs font-bold transition-colors flex items-center justify-between mt-2 border border-[#bae6fd]",
                       pathname === '/admin/new-story'
                         ? "bg-[#0284c7] text-white"
-                        : "bg-white dark:bg-[#1E2C50]/40 text-[#0284c7] dark:text-[#75C9EF] hover:bg-[#0284c7] hover:text-white"
+                        : "bg-white dark:bg-[#1D2D55]/40 text-[#0284c7] dark:text-[#83CFFF] hover:bg-[#0284c7] hover:text-white"
                     )}
                   >
                     Đăng truyện mới

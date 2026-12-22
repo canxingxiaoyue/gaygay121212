@@ -6,6 +6,7 @@ import fs from 'fs/promises'
 import path from 'path'
 import { put } from '@vercel/blob' 
 import { unstable_cache, updateTag } from 'next/cache'
+import { coverUrl } from '@/lib/cover'
 import { Story } from '@/lib/stories'
 const STORIES: Story[] = []
 
@@ -322,7 +323,7 @@ async function loadMergedStoriesUncached(): Promise<Story[]> {
       return timeB - timeA
     })
     
-    return fullyMergedStories
+    return fullyMergedStories.map((s) => ({ ...s, cover: coverUrl(s.slug, s.cover) }))
   } catch (e) {
     console.error("Lỗi đọc danh sách truyện từ Postgres:", e)
     throw e
@@ -330,8 +331,8 @@ async function loadMergedStoriesUncached(): Promise<Story[]> {
 }
 
 // Cache danh sách truyện giữa các request
-const loadMergedStoriesCached = unstable_cache(loadMergedStoriesUncached, ['merged-stories-v1'], {
-  revalidate: 60,
+const loadMergedStoriesCached = unstable_cache(loadMergedStoriesUncached, ['merged-stories-v2'], {
+  revalidate: 300,
   tags: ['stories'],
 })
 
@@ -696,6 +697,35 @@ async function updateStoryMetadata_impl(slug: string, description: string, link:
   }
 }
 
+// Nới các cột văn bản bị giới hạn ký tự (VARCHAR) thành TEXT để lưu được tóm tắt dài
+async function widenStoryTextColumns() {
+  const res = await sql`
+    SELECT 1 FROM information_schema.columns
+    WHERE table_name IN ('stories', 'story_metadata')
+      AND column_name IN ('title', 'author', 'cover', 'description', 'link', 'genres')
+      AND data_type = 'character varying'
+    LIMIT 1
+  `
+  if (res.rows.length === 0) return
+  const results = await Promise.allSettled([
+    sql`ALTER TABLE stories ALTER COLUMN title TYPE TEXT;`,
+    sql`ALTER TABLE stories ALTER COLUMN author TYPE TEXT;`,
+    sql`ALTER TABLE stories ALTER COLUMN cover TYPE TEXT;`,
+    sql`ALTER TABLE stories ALTER COLUMN description TYPE TEXT;`,
+    sql`ALTER TABLE stories ALTER COLUMN link TYPE TEXT;`,
+    sql`ALTER TABLE stories ALTER COLUMN genres TYPE TEXT;`,
+    sql`ALTER TABLE story_metadata ALTER COLUMN title TYPE TEXT;`,
+    sql`ALTER TABLE story_metadata ALTER COLUMN author TYPE TEXT;`,
+    sql`ALTER TABLE story_metadata ALTER COLUMN cover TYPE TEXT;`,
+    sql`ALTER TABLE story_metadata ALTER COLUMN description TYPE TEXT;`,
+    sql`ALTER TABLE story_metadata ALTER COLUMN link TYPE TEXT;`,
+    sql`ALTER TABLE story_metadata ALTER COLUMN genres TYPE TEXT;`,
+  ])
+  for (const r of results) {
+    if (r.status === 'rejected') console.error('Không nới được cột:', r.reason)
+  }
+}
+
 // ACTION: CHỈNH SỬA TOÀN DIỆN THÔNG TIN TRUYỆN
 async function updateFullStoryInfo_impl(
   slug: string,
@@ -715,6 +745,21 @@ async function updateFullStoryInfo_impl(
       await sql`ALTER TABLE stories ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`
       await sql`ALTER TABLE story_metadata ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`
     } catch (_) {}
+
+    try {
+      await widenStoryTextColumns()
+    } catch (e) {
+      console.error('Lỗi nới cột văn bản:', e)
+    }
+
+    // Form sửa gửi lại link /api/cover khi không đổi ảnh: giữ nguyên ảnh gốc trong database
+    if (data.cover.startsWith('/api/cover/')) {
+      const metaCover = await sql`SELECT cover FROM story_metadata WHERE slug = ${slug} LIMIT 1`
+      const storyCover = await sql`SELECT cover FROM stories WHERE slug = ${slug} LIMIT 1`
+      const original = metaCover.rows[0]?.cover || storyCover.rows[0]?.cover
+      if (!original) return { success: false, error: 'Không đọc được ảnh bìa gốc, hãy chọn lại ảnh.' }
+      data = { ...data, cover: original }
+    }
 
     const cleanPassword = (data.password || '').trim();
     const cleanStatus = (data.status || 'Đang ra').trim();
@@ -1068,7 +1113,7 @@ async function getStoryBySlugUncached(slug: string): Promise<Story | null> {
       slug: row.slug,
       title: meta?.title || row.title,
       author: meta?.author || row.author || 'Ẩn danh',
-      cover: meta?.cover || row.cover || '/placeholder.svg',
+      cover: coverUrl(row.slug, meta?.cover || row.cover || '/placeholder.svg'),
       description: meta?.description || row.description || '',
       link: meta?.link || row.link || '',
       genres: meta?.genres ? meta.genres.split(',').map((g: string) => g.trim()).filter(Boolean) : (row.genres ? row.genres.split(',').map((g: string) => g.trim()).filter(Boolean) : []),
@@ -1158,15 +1203,15 @@ export async function bulkDeleteChapters(...args: Parameters<typeof bulkDeleteCh
 }
 
 export async function getStoryBySlug(slug: string): Promise<Story | null> {
-  return unstable_cache(() => getStoryBySlugUncached(slug), ['story-by-slug-v1', slug], {
-    revalidate: 60,
+  return unstable_cache(() => getStoryBySlugUncached(slug), ['story-by-slug-v2', slug], {
+    revalidate: 300,
     tags: ['stories'],
   })()
 }
 
 export async function getStoryVolumes(storySlug: string) {
   return unstable_cache(() => getStoryVolumesUncached(storySlug), ['story-volumes-v1', storySlug], {
-    revalidate: 60,
+    revalidate: 300,
     tags: ['stories'],
   })()
 }

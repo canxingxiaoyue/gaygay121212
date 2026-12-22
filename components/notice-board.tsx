@@ -37,6 +37,33 @@ function MoonSticker() {
   )
 }
 
+/** Nhãn "Note": sticker viền bo tròn, đường may nét đứt, kẹp bướm phía trên */
+function NoteSticker() {
+  const body = 'M655 251 H880 Q906 251 915 275 L942 380 Q948 407 920 407 H614 Q586 407 592 380 L621 275 Q629 251 655 251 Z'
+  const wire = 'M668 382 Q662 362 692 355 L715 250 Q716 228 703 205 L676 160 Q662 114 718 111 H818 Q874 114 858 160 L828 210 Q817 230 820 250 L844 355 Q874 360 866 382 Q850 398 830 382 H706 Q685 398 668 382 Z'
+  const letters = 'M430 660 V492 L570 660 V492 M872 506 V626 A34 34 0 0 0 906 660 L918 659 M840 548 H920 M982 598 H1106 A62 62 0 1 0 1090 639'
+  const o = 'M712 536 a62 62 0 1 0 0.1 0 Z'
+  const line = { fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  return (
+    <svg className="kn-note" viewBox="140 84 1256 752" aria-hidden="true" focusable="false">
+      <rect x="160" y="314" width="1216" height="504" rx="165" fill="#fff" stroke="#b4dbfd" strokeWidth="16" />
+      <rect x="198" y="354" width="1140" height="424" rx="128" fill="#d8eefe" stroke="#b4dbfd" strokeWidth="9" />
+      <rect x="224" y="376" width="1088" height="379" rx="108" {...line} stroke="#93c8f7" strokeWidth="8" strokeDasharray="24 26" />
+      <path d={body} fill="#fff" stroke="#fff" strokeWidth="34" strokeLinejoin="round" />
+      <path d={wire} {...line} stroke="#fff" strokeWidth="56" />
+      <path d={body} fill="#82b9ec" stroke="#5c9ed8" strokeWidth="12" strokeLinejoin="round" />
+      <path d={wire} {...line} stroke="#6aa9e2" strokeWidth="34" />
+      <path d={wire} {...line} stroke="#eaf5ff" strokeWidth="12" />
+      {[{ c: '#fff', w: 64 }, { c: '#5a98d0', w: 40 }].map(({ c, w }) => (
+        <g key={w} stroke={c}>
+          <path d={letters} {...line} strokeWidth={w} />
+          <path d={o} {...line} strokeWidth={w} />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
 /** Kẹp giấy kim loại xanh */
 function PaperClip() {
   return (
@@ -98,8 +125,8 @@ export function NoticeBoard() {
         <header className="kn-head">
           <MoonSticker />
           <h2 id="kn-title" className="kn-title">
-            <span className="kn-title-main">Note</span>
-            <StarDoodle className="kn-title-star" />
+            <NoteSticker />
+            <span className="sr-only">Note</span>
           </h2>
         </header>
 
@@ -110,7 +137,7 @@ export function NoticeBoard() {
             <PawPrint />
           </span>
           <p>
-            {'Há luuu~ (ﾉ´ヮ`)ﾉ*: ･ﾟ Cảm ơn các vk đã đến với ổ của mình. Ổ này chỉ có một mình mình. Nơi đây mình dùng để sụk mấy thứ mình thích, nên nếu như con vk nào thấy không lọ chéo được thì có thể rời đi.'}
+            {'Há luuu~ (ﾉ´ヮ`)ﾉ*: ･ﾟ Cảm ơn các vk đã đến với ổ của mình. Ổ này chỉ có một mình mình. Nơi đây mình dùng để sụk mấy thứ mình thích~'}
           </p>
         </div>
 
@@ -135,7 +162,7 @@ export function NoticeBoard() {
           </li>
           <li className="kn-rule">
             <p>
-              Truyện nhà mình chỉ đăng tải ở wattpad <strong className="kn-key">@cunconcongvantue</strong> và wordpress <strong className="kn-key">gaygayhomesexsual.wordpress.com</strong>.
+              Truyện nhà mình chỉ đăng tải ở wattpad <a href="https://www.wattpad.com/user/cunconcongvantue" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2"><strong className="kn-key">@cunconcongvantue</strong></a> và web: <a href="https://canxingxiaoyue.vercel.app/" target="_blank" rel="noopener noreferrer" className="break-words underline underline-offset-2"><strong className="kn-key">canxingxiaoyue.vercel.app</strong></a>
             </p>
           </li>
         </ol>

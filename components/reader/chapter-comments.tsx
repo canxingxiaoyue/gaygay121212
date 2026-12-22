@@ -4,6 +4,8 @@ import { Loader2, X, Image as ImageIcon, MessageSquare } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { PixelCommentIcon } from './pixel-comment-icon'
+import { EmojiPicker, renderEmojiText } from './emoji-picker'
 
 interface ChapterCommentsProps {
   chapterComments: any[]
@@ -94,15 +96,15 @@ export function ChapterComments({
   }
 
   return (
-    <div className="mt-12 border-t border-dashed border-stone-200 dark:border-[#344467] pt-8 font-sans animate-fade-in">
+    <div className="mt-12 border-t border-dashed border-stone-200 dark:border-[#526FA8] pt-8 font-sans animate-fade-in">
 
       <div className="flex items-center gap-2 mb-6">
-        <img src="/klein.png" alt="Klein" className="w-8 h-6 object-contain" />
+        <PixelCommentIcon dark={readerTheme === 'dark'} />
         <h3 className="font-serif font-bold text-lg">Bình luận chương ({rootComments.length})</h3>
       </div>
 
       {!isSignedIn ? (
-        <div className="text-center py-4 bg-stone-50/50 dark:bg-[#10182F]/20 rounded-2xl border border-dashed mb-6">
+        <div className="text-center py-4 bg-stone-50/50 dark:bg-[#111B3A]/20 rounded-2xl border border-dashed mb-6">
           <p className="text-xs text-stone-500">Vui lòng đăng nhập để bình luận chương.</p>
         </div>
       ) : (
@@ -132,9 +134,10 @@ export function ChapterComments({
                 POPUP_THEME_MAPPING[readerTheme]?.imgBtn
               )}
             >
-              {isUploadingCommentImg ? <Loader2 className="size-4 animate-spin text-[#8B5E3C]" /> : <ImageIcon className="size-4 text-[#8B5E3C] dark:text-[#DCE4F6]" />}
+              {isUploadingCommentImg ? <Loader2 className="size-4 animate-spin text-[#8B5E3C]" /> : <ImageIcon className="size-4 text-[#8B5E3C] dark:text-[#E5EEFF]" />}
             </Button>
 
+            <EmojiPicker value={commentText} onChange={setCommentText} />
             <Input
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
@@ -176,9 +179,9 @@ export function ChapterComments({
               const isExpanded = expandedCommentIds.includes(comm.id)
 
               return (
-                <div key={comm.id} className="flex gap-2.5 items-start text-xs border-b border-stone-150/50 dark:border-[#2A3757] pb-4">
+                <div key={comm.id} className="flex gap-2.5 items-start text-xs border-b border-stone-150/50 dark:border-[#526FA8] pb-4">
                   {displayAvatar ? (
-                    <img src={displayAvatar} alt={rawName} className="size-8 rounded-full object-cover shrink-0 border border-stone-200 dark:border-[#41537A] shadow-sm" />
+                    <img src={displayAvatar} alt={rawName} className="size-8 rounded-full object-cover shrink-0 border border-stone-200 dark:border-[#4A5FA8] shadow-sm" />
                   ) : (
                     <div className={cn("flex h-8 w-8 items-center justify-center rounded-full font-bold shrink-0 text-xs border border-stone-200/20", POPUP_THEME_MAPPING[readerTheme]?.fallback)}>
                       {rawName.charAt(0).toUpperCase()}
@@ -188,16 +191,16 @@ export function ChapterComments({
                   <div className="flex-1 space-y-1 text-left">
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-bold text-stone-900 dark:text-[#E8EFFB]">{rawName}</span>
+                        <span className="font-bold text-stone-900 dark:text-[#E5EEFF]">{rawName}</span>
                         
                         {isCommenterAdmin && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-[#151F3B] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-90 origin-left select-none">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-[#111B3A] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-90 origin-left select-none">
                             ⋆. ˚࿔ Chủ nhà 𝜗𝜚˚⋆
                           </span>
                         )}
 
                         {comm.paragraph_index !== -1 && (
-                          <span className="text-[9px] bg-stone-100 dark:bg-[#222F50] px-1.5 py-0.5 rounded text-stone-500 font-medium select-none">Đoạn {comm.paragraph_index + 1}</span>
+                          <span className="text-[9px] bg-stone-100 dark:bg-[#1D2D55] px-1.5 py-0.5 rounded text-stone-500 font-medium select-none">Đoạn {comm.paragraph_index + 1}</span>
                         )}
                       </div>
                       <span className={cn("text-[9px]", POPUP_THEME_MAPPING[readerTheme]?.mutedText)}>{new Date(comm.created_at).toLocaleDateString('vi-VN')}</span>
@@ -207,15 +210,15 @@ export function ChapterComments({
                       <Input
                         value={editingCommentText}
                         onChange={(e) => setEditingCommentText(e.target.value)}
-                        className="h-8.5 text-xs rounded-full border-stone-250 w-full mt-1 bg-transparent px-3 text-stone-800 dark:text-[#D0DAF0]"
+                        className="h-8.5 text-xs rounded-full border-stone-250 w-full mt-1 bg-transparent px-3 text-stone-800 dark:text-[#D6E2FA]"
                         onKeyDown={(e) => e.key === 'Enter' && handleSaveCommentEdit(comm.id)}
                       />
                     ) : (
-                      <p className="text-stone-600 dark:text-[#AAB8D2] leading-normal text-[11.5px] whitespace-pre-line">{textPart}</p>
+                      <p className="text-stone-600 dark:text-[#A8B8D6] leading-normal text-[11.5px] whitespace-pre-line">{renderEmojiText(textPart)}</p>
                     )}
 
                     {imgPart && (
-                      <div className="relative mt-2 max-w-[150px] rounded-lg overflow-hidden border border-stone-200 dark:border-[#344467] shadow-sm cursor-zoom-in">
+                      <div className="relative mt-2 max-w-[150px] rounded-lg overflow-hidden border border-stone-200 dark:border-[#526FA8] shadow-sm cursor-zoom-in">
                         <img src={imgPart} alt="Ảnh đính kèm" className="object-cover w-full max-h-32" onClick={() => window.open(imgPart, '_blank')} />
                       </div>
                     )}
@@ -244,6 +247,7 @@ export function ChapterComments({
 
                     {replyingToId === comm.id && (
                       <div className="mt-2.5 flex gap-2 max-w-md items-center animate-in slide-in-from-top-1 duration-150">
+                        <EmojiPicker value={replyText} onChange={setReplyText} />
                         <Input
                           value={replyText}
                           onChange={(e) => setReplyText(e.target.value)}
@@ -288,10 +292,10 @@ export function ChapterComments({
                                   <div className="flex-1 space-y-0.5">
                                     <div className="flex justify-between items-center">
                                       <div className="flex items-center gap-1.5 flex-wrap">
-                                        <span className="font-bold text-stone-800 dark:text-[#AAB8D2]">{rRawName}</span>
+                                        <span className="font-bold text-stone-800 dark:text-[#A8B8D6]">{rRawName}</span>
                                         
                                         {isReplyCommenterAdmin && (
-                                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-[#151F3B] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-[0.85] origin-left select-none">
+                                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-amber-100 dark:from-rose-950/40 dark:to-[#111B3A] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-[0.85] origin-left select-none">
                                             ⋆. ˚࿔ Chủ nhà 𝜗𝜚˚⋆
                                           </span>
                                         )}
@@ -302,11 +306,11 @@ export function ChapterComments({
                                       <Input
                                         value={editingCommentText}
                                         onChange={(e) => setEditingCommentText(e.target.value)}
-                                        className="h-8 text-xs rounded-full border-stone-250 w-full bg-transparent px-3 text-stone-800 dark:text-[#D0DAF0]"
+                                        className="h-8 text-xs rounded-full border-stone-250 w-full bg-transparent px-3 text-stone-800 dark:text-[#D6E2FA]"
                                         onKeyDown={(e) => e.key === 'Enter' && handleSaveCommentEdit(reply.id)}
                                       />
                                     ) : (
-                                      <p className="text-stone-600 dark:text-[#8FA0C0] leading-normal text-[11px]">{rTextPart}</p>
+                                      <p className="text-stone-600 dark:text-[#A8B8D6] leading-normal text-[11px]">{renderEmojiText(rTextPart)}</p>
                                     )}
 
                                     {/* 🌟 NÚT ACTION CỦA PHẢN HỒI CON ĐÃ ĐƯỢC ĐỒNG BỘ THEME */}
@@ -334,6 +338,7 @@ export function ChapterComments({
                                     {/* Khung nhập phản hồi con lồng nhau */}
                                     {replyingToId === reply.id && (
                                       <div className="mt-2 flex gap-2 max-w-md items-center animate-in slide-in-from-top-1 duration-150">
+                                        <EmojiPicker value={replyText} onChange={setReplyText} />
                                         <Input
                                           value={replyText}
                                           onChange={(e) => setReplyText(e.target.value)}

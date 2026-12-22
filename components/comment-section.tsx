@@ -31,6 +31,12 @@ export const KLEIN_STICKERS = [
   { id: 'klein_ghichep', label: 'Ghi chép', url: '/stickers/Kleinghichep.jpg' },
   { id: 'klein_gomo', label: 'Gõ mõ', url: '/stickers/Kleingomo.jpg' },
   { id: 'klein_hoahong', label: 'Hoa hồng', url: '/stickers/Kleinhoahong.jpg' },
+  { id: 'emoji_khoc', label: 'Khóc che miệng', url: '/stickers/emoji-khoc.webp' },
+  { id: 'emoji_dam', label: 'Bịt mõm', url: '/stickers/emoji-dam.webp' },
+  { id: 'emoji_de', label: 'Lổ quần', url: '/stickers/emoji-de.webp' },
+  { id: 'emoji_lamduyen', label: 'Blink', url: '/stickers/emoji-lamduyen.webp' },
+  { id: 'emoji_tanghoa', label: 'Mèo tặng hoa', url: '/stickers/emoji-tanghoa.webp' },
+  { id: 'emoji_nhechmep', label: 'Ai bt j đâu', url: '/stickers/emoji-nhechmep.webp' },
 ] as const
 
 // HÀM TỰ ĐỘNG NHẬN DIỆN VÀ TÔ ĐẬM MÀU NÂU NỔI BẬT CHO CÁC THẺ @TAG-TÊN
@@ -40,7 +46,7 @@ function renderContent(content: string) {
   return parts.map((part, index) => {
     if (part.startsWith('@')) {
       return (
-        <span key={index} className="text-sky-800 dark:text-[#75C9EF] font-bold hover:underline cursor-pointer mr-1">
+        <span key={index} className="text-sky-800 dark:text-[#83CFFF] font-bold hover:underline cursor-pointer mr-1">
           {part}
         </span>
       )
@@ -247,17 +253,17 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
   }
 
   return (
-    <div className="mt-8 space-y-6 border-t border-stone-200 dark:border-[#344467]/60 pt-8 font-cute-quicksand">
+    <div className="mt-8 space-y-6 border-t border-stone-200 dark:border-[#526FA8]/60 pt-8 font-cute-quicksand">
 
       {/* KHỐI THỐNG KÊ CHI TIẾT ĐỘNG */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-[#f0f9ff] dark:bg-[#151F3B] p-6 rounded-[22px] border border-[#cbebf0] dark:border-[#344467] shadow-sm animate-fade-in">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-[#f0f9ff] dark:bg-[#111B3A] p-6 rounded-[22px] border border-[#cbebf0] dark:border-[#526FA8] shadow-sm animate-fade-in">
         <div className="md:col-span-4 flex flex-col items-center justify-center text-center pb-6 md:pb-0 md:pr-6 gap-1.5 select-none">
-          <span className="text-[11px] font-bold text-[#64748b] dark:text-[#8FA0C0] uppercase tracking-widest flex items-center gap-1.5">
+          <span className="text-[11px] font-bold text-[#64748b] dark:text-[#A8B8D6] uppercase tracking-widest flex items-center gap-1.5">
             🐾 Dấu chân của các mèo nhỏ
           </span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-4xl font-serif font-black text-[#0c4a6e] dark:text-[#E8EFFB] leading-none">{averageRating}</span>
-            <span className="text-[#64748b] dark:text-[#8292B1] text-xs font-semibold">/ 5.0</span>
+            <span className="text-4xl font-serif font-black text-[#0c4a6e] dark:text-[#E5EEFF] leading-none">{averageRating}</span>
+            <span className="text-[#64748b] dark:text-[#95A6C8] text-xs font-semibold">/ 5.0</span>
           </div>
           
           <div className="flex gap-0.5 my-1">
@@ -276,12 +282,12 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
               )
             })}
           </div>
-          <p className="text-[10px] text-stone-400 dark:text-[#8292B1] font-semibold mt-1">
+          <p className="text-[10px] text-stone-400 dark:text-[#95A6C8] font-semibold mt-1">
             👣 {totalRatingsCount.toLocaleString('vi-VN')} lượt để lại dấu chân
           </p>
 
           {hasRated && (
-            <div className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f0f9ff] border border-[#cbebf0]/60 dark:bg-[#222F50] dark:border-[#344467] text-[#0c4a6e] dark:text-[#75C9EF] text-[10px] font-bold animate-fade-in shadow-sm">
+            <div className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f0f9ff] border border-[#cbebf0]/60 dark:bg-[#1D2D55] dark:border-[#526FA8] text-[#0c4a6e] dark:text-[#83CFFF] text-[10px] font-bold animate-fade-in shadow-sm">
               <span>🐾 Bạn đã để lại dấu chân {userRatingRow.rating}★</span>
             </div>
           )}
@@ -290,18 +296,18 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
         <div className="md:col-span-8 flex flex-col justify-center gap-2.5">
           {starDistribution.map(({ star, count, percent }) => (
             <div key={star} className="flex items-center gap-3 text-xs">
-              <span className="w-10 text-right font-semibold text-stone-500 dark:text-[#8FA0C0] flex items-center justify-end gap-0.5 shrink-0 select-none">
+              <span className="w-10 text-right font-semibold text-stone-500 dark:text-[#A8B8D6] flex items-center justify-end gap-0.5 shrink-0 select-none">
                 {star} <Star className="size-3 fill-stone-400 text-stone-400" />
               </span>
 
-              <div className="flex-1 h-2 bg-[#cbebf0]/40 dark:bg-[#10182F] rounded-full overflow-hidden relative shadow-inner">
+              <div className="flex-1 h-2 bg-[#cbebf0]/40 dark:bg-[#111B3A] rounded-full overflow-hidden relative shadow-inner">
                 <div 
                   className="h-full bg-gradient-to-r from-[#7dd3fc] to-[#0284c7] dark:from-[#0284c7] dark:to-[#0369a1] rounded-full transition-all duration-500 ease-out" 
                   style={{ width: `${percent}%` }}
                 />
               </div>
 
-              <span className="w-16 text-left font-bold text-stone-700 dark:text-[#AAB8D2] flex items-center gap-1.5 shrink-0 select-none">
+              <span className="w-16 text-left font-bold text-stone-700 dark:text-[#A8B8D6] flex items-center gap-1.5 shrink-0 select-none">
                 <span>{percent}%</span>
                 <span className="text-[10px] text-stone-400 font-normal">({count})</span>
               </span>
@@ -312,14 +318,14 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
 
       {/* FORM ĐÁNH GIÁ */}
       {hasRated ? (
-        <div className="bg-[#f0f9ff] dark:bg-[#151F3B] p-5 rounded-2xl border border-[#cbebf0]/60 dark:border-[#344467]/50 flex flex-col sm:flex-row items-center justify-between gap-4 animate-fade-in shadow-sm">
+        <div className="bg-[#f0f9ff] dark:bg-[#111B3A] p-5 rounded-2xl border border-[#cbebf0]/60 dark:border-[#526FA8]/50 flex flex-col sm:flex-row items-center justify-between gap-4 animate-fade-in shadow-sm">
           <div className="flex items-start gap-1 text-left">
             <div>
-              <p className="text-sm font-bold text-[#0c4a6e] dark:text-[#E8EFFB] leading-snug">
+              <p className="text-sm font-bold text-[#0c4a6e] dark:text-[#E5EEFF] leading-snug">
                Cảm ơn bạn đã để lại dấu chân (˶' ꒳ '˶) 💕
               </p>
-              <p className="text-xs text-[#64748b] dark:text-[#8FA0C0] mt-1">
-                Bạn đã chấm <span className="font-bold text-sky-700 dark:text-[#75C9EF]">{userRatingRow.rating}★</span> cho bộ truyện này vào ngày {new Date(userRatingRow.created_at).toLocaleDateString('vi-VN')}.{userRatingRow.content !== "||EMPTY_COMMENT||" && " Cảm ơn vì lời meow dễ thương của bạn ♡"}
+              <p className="text-xs text-[#64748b] dark:text-[#A8B8D6] mt-1">
+                Bạn đã chấm <span className="font-bold text-sky-700 dark:text-[#83CFFF]">{userRatingRow.rating}★</span> cho bộ truyện này vào ngày {new Date(userRatingRow.created_at).toLocaleDateString('vi-VN')}.{userRatingRow.content !== "||EMPTY_COMMENT||" && " Cảm ơn vì lời meow dễ thương của bạn ♡"}
               </p>
             </div>
           </div>
@@ -329,7 +335,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
             onClick={handleEditOwnReview}
             disabled={isLoading}
             variant="outline"
-            className="rounded-full border-[#cbebf0] dark:border-[#344467] bg-transparent text-[#0c4a6e] dark:text-[#E8EFFB] hover:bg-[#cbebf0]/50 dark:hover:bg-[#222F50] h-9 px-4.5 text-xs font-semibold shrink-0 transition-all duration-200 active:scale-95"
+            className="rounded-full border-[#cbebf0] dark:border-[#526FA8] bg-transparent text-[#0c4a6e] dark:text-[#E5EEFF] hover:bg-[#cbebf0]/50 dark:hover:bg-[#1D2D55] h-9 px-4.5 text-xs font-semibold shrink-0 transition-all duration-200 active:scale-95"
           >
             {isLoading ? <Loader2 className="size-3.5 animate-spin mr-1.5" /> : "🐾 Sửa dấu chân"}
           </Button>
@@ -339,7 +345,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
           <Show when="signed-in">
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-stone-600 dark:text-[#8FA0C0]">Đánh giá của bạn:</span>
+                <span className="text-sm font-semibold text-stone-600 dark:text-[#A8B8D6]">Đánh giá của bạn:</span>
                 <div className="flex">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
@@ -358,9 +364,9 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                     </button>
                   ))}
                 </div>
-                <span className="text-xs text-stone-400 dark:text-[#8292B1] font-semibold">( {rating}/5 sao )</span>
+                <span className="text-xs text-stone-400 dark:text-[#95A6C8] font-semibold">( {rating}/5 sao )</span>
               </div>
-              <span className="text-[10px] text-[#64748b] dark:text-[#8FA0C0] italic">🐾 Mỗi lượt đánh giá là một dấu chân nhỏ dành cho bộ truyện này.</span>
+              <span className="text-[10px] text-[#64748b] dark:text-[#A8B8D6] italic">🐾 Mỗi lượt đánh giá là một dấu chân nhỏ dành cho bộ truyện này.</span>
             </div>
           </Show>
 
@@ -369,7 +375,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
             disabled={!isSignedIn || isLoading}
-            className="min-h-[100px] resize-none border-stone-200 dark:border-[#2A3757] bg-white dark:bg-[#10182F] text-stone-800 dark:text-[#E8EFFB] focus-visible:ring-sky-500"
+            className="min-h-[100px] resize-none border-stone-200 dark:border-[#526FA8] bg-white dark:bg-[#111B3A] text-stone-800 dark:text-[#E5EEFF] focus-visible:ring-sky-500"
           />
           <div className="flex justify-end">
             <Show when="signed-in">
@@ -380,9 +386,9 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
             </Show>
             <Show when="signed-out">
               <SignInButton mode="modal">
-                <Button type="button" variant="outline" className="gap-2 rounded-full border-stone-200 dark:border-[#2A3757] hover:bg-stone-100 dark:hover:bg-[#151F3B] h-10 px-5 text-xs">
-                  <UserIcon className="size-4 text-stone-600 dark:text-[#8FA0C0]" />
-                  <span className="text-stone-700 dark:text-[#AAB8D2] font-medium">Đăng nhập để đánh giá</span>
+                <Button type="button" variant="outline" className="gap-2 rounded-full border-stone-200 dark:border-[#526FA8] hover:bg-stone-100 dark:hover:bg-[#111B3A] h-10 px-5 text-xs">
+                  <UserIcon className="size-4 text-stone-600 dark:text-[#A8B8D6]" />
+                  <span className="text-stone-700 dark:text-[#A8B8D6] font-medium">Đăng nhập để đánh giá</span>
                 </Button>
               </SignInButton>
             </Show>
@@ -392,7 +398,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
 
       {/* DANH SÁCH ĐÁNH GIÁ VÀ PHẢN HỒI */}
       <div className="space-y-6 mt-6">
-        <h3 className="text-base font-bold font-serif text-[#0c4a6e] dark:text-[#E8EFFB] leading-tight flex items-center gap-1.5">
+        <h3 className="text-base font-bold font-serif text-[#0c4a6e] dark:text-[#E5EEFF] leading-tight flex items-center gap-1.5">
           <span>🌸</span> Góc cảm nhận từ các mèo nhỏ ({parentComments.length})
         </h3>
 
@@ -402,17 +408,17 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
 
           return (
             <div key={comment.id} className="space-y-3">
-              <div className="flex gap-4 bg-white dark:bg-[#151F3B] p-5 rounded-xl shadow-sm border border-stone-100 dark:border-[#344467]/40 relative group animate-fade-in">
-                <Avatar className="size-10 border border-stone-200 dark:border-[#344467]">
+              <div className="flex gap-4 bg-white dark:bg-[#111B3A] p-5 rounded-xl shadow-sm border border-stone-100 dark:border-[#526FA8]/40 relative group animate-fade-in">
+                <Avatar className="size-10 border border-stone-200 dark:border-[#526FA8]">
                   <AvatarImage src={comment.user_avatar} />
                   <AvatarFallback>{comment.user_name?.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 pr-8 flex-wrap">
-                    <p className="font-bold text-sm text-stone-800 dark:text-[#D0DAF0]">{comment.user_name}</p>
+                    <p className="font-bold text-sm text-stone-800 dark:text-[#D6E2FA]">{comment.user_name}</p>
                     
                     {isCommentAuthorAdmin && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-sky-100 dark:from-rose-950/40 dark:to-[#151F3B] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-90 origin-left select-none">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-sky-100 dark:from-rose-950/40 dark:to-[#111B3A] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-90 origin-left select-none">
                         ⋆. ˚࿔ Admin 𝜗𝜚˚⋆
                       </span>
                     )}
@@ -422,17 +428,17 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                         <Star key={i} className={`size-3.5 ${i < (comment.rating || 5) ? "fill-amber-400 text-amber-400" : "text-stone-300 dark:text-[#5B6B90]"}`} />
                       ))}
                     </div>
-                    <span className="text-xs text-stone-400 dark:text-[#8292B1] ml-auto">
+                    <span className="text-xs text-stone-400 dark:text-[#95A6C8] ml-auto">
                       {new Date(comment.created_at).toLocaleString('vi-VN')}
                     </span>
                   </div>
 
                   {comment.content && comment.content !== "||EMPTY_COMMENT||" ? (
-                    <p className="text-stone-750 dark:text-[#AAB8D2] mt-2 whitespace-pre-wrap leading-relaxed text-sm">
+                    <p className="text-stone-750 dark:text-[#A8B8D6] mt-2 whitespace-pre-wrap leading-relaxed text-sm">
                       {renderContent(comment.content)}
                     </p>
                   ) : (
-                    <p className="text-stone-400 dark:text-[#8292B1] mt-2 text-xs italic select-none">
+                    <p className="text-stone-400 dark:text-[#95A6C8] mt-2 text-xs italic select-none">
                       (Độc giả chỉ đánh giá sao)
                     </p>
                   )}
@@ -445,7 +451,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                           setReplyToId(comment.id)
                           setReplyContent(`@${comment.user_name} `)
                         }}
-                        className="flex items-center gap-1.5 text-xs text-stone-500 dark:text-[#8FA0C0] hover:text-sky-700 dark:hover:text-[#75C9EF] font-semibold transition-colors"
+                        className="flex items-center gap-1.5 text-xs text-stone-500 dark:text-[#A8B8D6] hover:text-sky-700 dark:hover:text-[#83CFFF] font-semibold transition-colors"
                       >
                         <MessageSquare className="size-3.5" />
                         Phản hồi
@@ -459,16 +465,16 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                       <button
                         type="button"
                         onClick={() => setActivePickerCommentId(activePickerCommentId === comment.id ? null : comment.id)}
-                        className="hover:text-sky-700 dark:hover:text-[#75C9EF] transition-colors flex items-center gap-1 text-xs text-stone-500 dark:text-[#8FA0C0] font-semibold"
+                        className="hover:text-sky-700 dark:hover:text-[#83CFFF] transition-colors flex items-center gap-1 text-xs text-stone-500 dark:text-[#A8B8D6] font-semibold"
                       >
                         <span>🐾 Thả dấu chân</span>
                       </button>
 
                       {/* POPUP BẢNG CHỌN 19 STICKER KLEIN NỔI LÊN TRÊN (bottom-full mb-2) */}
                       {activePickerCommentId === comment.id && (
-                        <div className="absolute left-0 bottom-full mb-2 z-[99999] w-[280px] sm:w-[330px] p-3.5 rounded-[22px] border-2 border-[#38bdf8] bg-[#f0f9ff] dark:bg-[#10182F] shadow-[0_12px_35px_rgba(0,0,0,0.3)] animate-in fade-in zoom-in-95 duration-200 font-sans">
-                          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#e0f2fe] dark:border-[#344467]">
-                            <span className="text-[11px] font-extrabold text-[#0c4a6e] dark:text-[#75C9EF] uppercase tracking-wider flex items-center gap-1">
+                        <div className="absolute left-0 bottom-full mb-2 z-[99999] w-[280px] sm:w-[330px] p-3.5 rounded-[22px] border-2 border-[#38bdf8] bg-[#f0f9ff] dark:bg-[#111B3A] shadow-[0_12px_35px_rgba(0,0,0,0.3)] animate-in fade-in zoom-in-95 duration-200 font-sans">
+                          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#e0f2fe] dark:border-[#526FA8]">
+                            <span className="text-[11px] font-extrabold text-[#0c4a6e] dark:text-[#83CFFF] uppercase tracking-wider flex items-center gap-1">
                               <span>🐾</span> Thả dấu chân Mèo Klein
                             </span>
                             <button
@@ -486,7 +492,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                                 key={st.id}
                                 type="button"
                                 onClick={() => handleReactSticker(comment.id, st.id)}
-                                className="p-1.5 rounded-xl hover:bg-[#f0f9ff] dark:hover:bg-[#222F50] transition-all hover:scale-110 active:scale-90 flex flex-col items-center justify-center group"
+                                className="p-1.5 rounded-xl hover:bg-[#f0f9ff] dark:hover:bg-[#1D2D55] transition-all hover:scale-110 active:scale-90 flex flex-col items-center justify-center group"
                                 title={st.label}
                               >
                                 <img src={st.url} alt={st.label} className="size-10 object-contain select-none" />
@@ -512,8 +518,8 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                             className={cn(
                               "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all active:scale-95",
                               data.userReacted
-                                ? "bg-[#f0f9ff] dark:bg-[#222F50] border-[#38bdf8] text-[#0284c7] dark:text-[#75C9EF] shadow-2xs"
-                                : "bg-stone-50 dark:bg-[#10182F] border-stone-200 dark:border-[#344467] text-stone-600 dark:text-[#8FA0C0] hover:border-[#38bdf8]"
+                                ? "bg-[#f0f9ff] dark:bg-[#1D2D55] border-[#38bdf8] text-[#0284c7] dark:text-[#83CFFF] shadow-2xs"
+                                : "bg-stone-50 dark:bg-[#111B3A] border-stone-200 dark:border-[#526FA8] text-stone-600 dark:text-[#A8B8D6] hover:border-[#38bdf8]"
                             )}
                             title={`${data.count} người đã thả dấu chân ${stickerObj.label}`}
                           >
@@ -539,32 +545,32 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
               </div>
 
               {/* DANH SÁCH CÁC PHẢN HỒI CON (REPLIES) */}
-              <div className="ml-12 space-y-3 border-l-2 border-stone-200 dark:border-[#2A3757] pl-4">
+              <div className="ml-12 space-y-3 border-l-2 border-stone-200 dark:border-[#526FA8] pl-4">
                 {getReplies(comment.id).map((reply) => {
                   const isReplyAuthorAdmin = reply.user_id && reply.user_id === process.env.NEXT_PUBLIC_ADMIN_ID
                   const replyReactions = reactions[reply.id] || {}
 
                   return (
-                    <div key={reply.id} className="flex gap-3 bg-stone-50/50 dark:bg-[#10182F] p-4 rounded-xl border border-stone-100/50 dark:border-[#344467]/30 relative group">
-                      <Avatar className="size-8 border border-stone-200 dark:border-[#344467]">
+                    <div key={reply.id} className="flex gap-3 bg-stone-50/50 dark:bg-[#111B3A] p-4 rounded-xl border border-stone-100/50 dark:border-[#526FA8]/30 relative group">
+                      <Avatar className="size-8 border border-stone-200 dark:border-[#526FA8]">
                         <AvatarImage src={reply.user_avatar} />
                         <AvatarFallback>{reply.user_name?.charAt(0)}</AvatarFallback>
                       </Avatar>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 pr-8 flex-wrap">
-                          <p className="font-bold text-sm text-stone-800 dark:text-[#D0DAF0]">{reply.user_name}</p>
+                          <p className="font-bold text-sm text-stone-800 dark:text-[#D6E2FA]">{reply.user_name}</p>
                           
                           {isReplyAuthorAdmin && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[8px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-sky-100 dark:from-rose-950/40 dark:to-[#151F3B] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-[0.85] origin-left select-none">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[8px] font-cute-comfortaa font-bold bg-gradient-to-r from-rose-100 to-sky-100 dark:from-rose-950/40 dark:to-[#111B3A] border border-rose-200/40 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(244,63,94,0.3)] scale-[0.85] origin-left select-none">
                               ⋆. ˚࿔ Admin 𝜗𝜚˚⋆
                             </span>
                           )}
 
-                          <span className="text-[10px] text-stone-400 dark:text-[#8292B1] ml-auto">
+                          <span className="text-[10px] text-stone-400 dark:text-[#95A6C8] ml-auto">
                             {new Date(reply.created_at).toLocaleString('vi-VN')}
                           </span>
                         </div>
-                        <p className="text-stone-750 dark:text-[#AAB8D2] mt-1 whitespace-pre-wrap leading-relaxed text-sm">
+                        <p className="text-stone-750 dark:text-[#A8B8D6] mt-1 whitespace-pre-wrap leading-relaxed text-sm">
                           {renderContent(reply.content)}
                         </p>
 
@@ -576,7 +582,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                                 setReplyToId(comment.id)
                                 setReplyContent(`@${reply.user_name} `)
                               }}
-                              className="flex items-center gap-1 text-stone-500 dark:text-[#8FA0C0] hover:text-sky-700 dark:hover:text-[#75C9EF] transition-colors"
+                              className="flex items-center gap-1 text-stone-500 dark:text-[#A8B8D6] hover:text-sky-700 dark:hover:text-[#83CFFF] transition-colors"
                             >
                               <MessageSquare className="size-3" />
                               Phản hồi
@@ -591,15 +597,15 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                               <button
                                 type="button"
                                 onClick={() => setActivePickerCommentId(activePickerCommentId === reply.id ? null : reply.id)}
-                                className="hover:text-sky-700 dark:hover:text-[#75C9EF] transition-colors flex items-center gap-1 text-stone-500 dark:text-[#8FA0C0] font-semibold"
+                                className="hover:text-sky-700 dark:hover:text-[#83CFFF] transition-colors flex items-center gap-1 text-stone-500 dark:text-[#A8B8D6] font-semibold"
                               >
                                 <span>🐾 Thả dấu chân</span>
                               </button>
 
                               {activePickerCommentId === reply.id && (
-                                <div className="absolute left-0 bottom-full mb-2 z-[99999] w-[260px] sm:w-[300px] p-3.5 rounded-[22px] border-2 border-[#38bdf8] bg-[#f0f9ff] dark:bg-[#10182F] shadow-[0_12px_35px_rgba(0,0,0,0.3)] animate-in fade-in zoom-in-95 duration-200 font-sans">
-                                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#e0f2fe] dark:border-[#344467]">
-                                    <span className="text-[11px] font-extrabold text-[#0c4a6e] dark:text-[#75C9EF] uppercase tracking-wider flex items-center gap-1">
+                                <div className="absolute left-0 bottom-full mb-2 z-[99999] w-[260px] sm:w-[300px] p-3.5 rounded-[22px] border-2 border-[#38bdf8] bg-[#f0f9ff] dark:bg-[#111B3A] shadow-[0_12px_35px_rgba(0,0,0,0.3)] animate-in fade-in zoom-in-95 duration-200 font-sans">
+                                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#e0f2fe] dark:border-[#526FA8]">
+                                    <span className="text-[11px] font-extrabold text-[#0c4a6e] dark:text-[#83CFFF] uppercase tracking-wider flex items-center gap-1">
                                       <span>🐾</span> Thả dấu chân Mèo Klein
                                     </span>
                                     <button type="button" onClick={() => setActivePickerCommentId(null)} className="text-stone-400 hover:text-stone-600 rounded-full p-0.5">
@@ -613,7 +619,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                                         key={st.id}
                                         type="button"
                                         onClick={() => handleReactSticker(reply.id, st.id)}
-                                        className="p-1 rounded-xl hover:bg-[#f0f9ff] dark:hover:bg-[#222F50] transition-all hover:scale-110 active:scale-90 flex items-center justify-center"
+                                        className="p-1 rounded-xl hover:bg-[#f0f9ff] dark:hover:bg-[#1D2D55] transition-all hover:scale-110 active:scale-90 flex items-center justify-center"
                                         title={st.label}
                                       >
                                         <img src={st.url} alt={st.label} className="size-8 object-contain" />
@@ -647,8 +653,8 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                                   className={cn(
                                     "flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold border transition-all active:scale-95",
                                     data.userReacted
-                                      ? "bg-[#f0f9ff] dark:bg-[#222F50] border-[#38bdf8] text-[#0284c7] dark:text-[#75C9EF]"
-                                      : "bg-stone-50 dark:bg-[#10182F] border-stone-200 dark:border-[#344467] text-stone-600 dark:text-[#8FA0C0]"
+                                      ? "bg-[#f0f9ff] dark:bg-[#1D2D55] border-[#38bdf8] text-[#0284c7] dark:text-[#83CFFF]"
+                                      : "bg-stone-50 dark:bg-[#111B3A] border-stone-200 dark:border-[#526FA8] text-stone-600 dark:text-[#A8B8D6]"
                                   )}
                                   title={`${data.count} người đã thả dấu chân ${stickerObj.label}`}
                                 >
@@ -682,11 +688,11 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                       placeholder="Viết câu trả lời của bạn..."
                       value={replyContent}
                       onChange={(e) => setReplyContent(e.target.value)}
-                      className="flex-1 text-sm h-9 border-stone-200 dark:border-[#344467] bg-white dark:bg-[#10182F] text-stone-800 dark:text-[#E8EFFB] focus-visible:ring-sky-500"
+                      className="flex-1 text-sm h-9 border-stone-200 dark:border-[#526FA8] bg-white dark:bg-[#111B3A] text-stone-800 dark:text-[#E5EEFF] focus-visible:ring-sky-500"
                       autoFocus
                     />
                     <Button type="submit" size="sm" className="h-9 bg-[#0c4a6e] hover:bg-[#082f49] text-[#f0f9ff]">Gửi</Button>
-                    <Button type="button" variant="ghost" size="sm" className="h-9 dark:text-[#AAB8D2] dark:hover:bg-[#1B2745]" onClick={() => setReplyToId(null)}>Hủy</Button>
+                    <Button type="button" variant="ghost" size="sm" className="h-9 dark:text-[#A8B8D6] dark:hover:bg-[#17264A]" onClick={() => setReplyToId(null)}>Hủy</Button>
                   </form>
                 )}
               </div>
@@ -695,13 +701,13 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
         })}
 
         {parentComments.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-12 text-center text-stone-400 dark:text-[#6F7FA3] space-y-3 bg-[#f0f9ff] dark:bg-[#151F3B] rounded-2xl border border-dashed border-[#cbebf0] dark:border-[#344467] p-6 animate-fade-in select-none">
+          <div className="flex flex-col items-center justify-center py-12 text-center text-stone-400 dark:text-[#6F7FA3] space-y-3 bg-[#f0f9ff] dark:bg-[#111B3A] rounded-2xl border border-dashed border-[#cbebf0] dark:border-[#526FA8] p-6 animate-fade-in select-none">
             <div className="text-3xl opacity-55 animate-bounce duration-1000">ᓚ₍⑅^..^₎♡</div>
             <div className="space-y-1">
-              <p className="text-xs font-bold text-stone-500 dark:text-[#8FA0C0]">
+              <p className="text-xs font-bold text-stone-500 dark:text-[#A8B8D6]">
                 🐾 Chưa có mèo nhỏ nào để lại lời meow cả...
               </p>
-              <p className="text-[11px] text-stone-400 dark:text-[#8292B1] italic">
+              <p className="text-[11px] text-stone-400 dark:text-[#95A6C8] italic">
                 Hãy là người đầu tiên ghé qua và để lại chút yêu thương nhé!
               </p>
             </div>

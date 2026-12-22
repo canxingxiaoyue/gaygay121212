@@ -108,14 +108,14 @@ export function AdminStoryControls({ story }: { story: Story }) {
   }
 
   return (
-    <div className="mt-8 p-4 rounded-2xl bg-sky-50/40 dark:bg-[#151F3B]/60 border border-sky-200/60 dark:border-[#344467] flex flex-wrap items-center justify-between gap-3 text-left font-sans">
+    <div className="mt-8 p-4 rounded-2xl bg-sky-50/40 dark:bg-[#111B3A]/60 border border-sky-200/60 dark:border-[#526FA8] flex flex-wrap items-center justify-between gap-3 text-left font-sans">
       <div className="flex items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-sky-900 dark:text-[#75C9EF]">Công cụ Admin:</span>
-        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-[#222F50] border border-stone-200 dark:border-[#41537A] text-stone-600 dark:text-[#AAB8D2]">
+        <span className="text-xs font-bold uppercase tracking-wider text-sky-900 dark:text-[#83CFFF]">Công cụ Admin:</span>
+        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1D2D55] border border-stone-200 dark:border-[#4A5FA8] text-stone-600 dark:text-[#A8B8D6]">
           {isPublic ? '🟢 Đang công khai' : '🔴 Đã ẩn'}
         </span>
         {(story as any).password && (story as any).password.trim() !== '' && (
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-[#1E2C50]/60 text-sky-800 dark:text-[#75C9EF] border border-sky-300 dark:border-[#344467] flex items-center gap-1">
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-[#1D2D55]/60 text-sky-800 dark:text-[#83CFFF] border border-sky-300 dark:border-[#526FA8] flex items-center gap-1">
             <Lock className="size-3" /> Có mật khẩu
           </span>
         )}
@@ -127,7 +127,7 @@ export function AdminStoryControls({ story }: { story: Story }) {
           variant="outline"
           size="sm"
           onClick={() => setIsModalOpen(true)}
-          className="h-8 px-3 rounded-xl border-sky-300 text-sky-900 dark:text-[#75C9EF] hover:bg-sky-100 text-xs font-bold gap-1.5"
+          className="h-8 px-3 rounded-xl border-sky-300 text-sky-900 dark:text-[#83CFFF] hover:bg-sky-100 text-xs font-bold gap-1.5"
         >
           <Edit className="size-3.5" /> Sửa thông tin
         </Button>
@@ -138,7 +138,7 @@ export function AdminStoryControls({ story }: { story: Story }) {
           size="sm"
           onClick={handleTogglePublish}
           disabled={isPending}
-          className="h-8 px-3 rounded-xl border-sky-300 bg-white text-sky-900 hover:bg-sky-100 hover:text-sky-900 dark:border-[#41537A] dark:bg-transparent dark:text-inherit dark:hover:bg-accent text-xs font-semibold gap-1.5"
+          className="h-8 px-3 rounded-xl border-sky-300 bg-white text-sky-900 hover:bg-sky-100 hover:text-sky-900 dark:border-[#4A5FA8] dark:bg-transparent dark:text-inherit dark:hover:bg-accent text-xs font-semibold gap-1.5"
         >
           {isPublic ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
           {isPublic ? 'Tạm ẩn truyện' : 'Công khai truyện'}
@@ -160,9 +160,9 @@ export function AdminStoryControls({ story }: { story: Story }) {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
           <div className="fixed inset-0 bg-[#0A1022]/50 backdrop-blur-xs" onClick={() => !isPending && setIsModalOpen(false)} />
 
-          <div className="relative w-full max-w-lg p-6 sm:p-7 rounded-[28px] border border-stone-200 dark:border-[#344467] bg-white dark:bg-[#151F3B] shadow-2xl z-10 space-y-4 max-h-[88vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-[#344467]">
-              <h3 className="font-serif font-bold text-lg text-stone-800 dark:text-[#E8EFFB]">Chỉnh sửa thông tin truyện</h3>
+          <div className="relative w-full max-w-lg p-6 sm:p-7 rounded-[28px] border border-stone-200 dark:border-[#526FA8] bg-white dark:bg-[#111B3A] shadow-2xl z-10 space-y-4 max-h-[88vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-[#526FA8]">
+              <h3 className="font-serif font-bold text-lg text-stone-800 dark:text-[#E5EEFF]">Chỉnh sửa thông tin truyện</h3>
               <button type="button" onClick={() => setIsModalOpen(false)} className="text-stone-400 hover:text-stone-600 rounded-full p-1">
                 <X className="size-5" />
               </button>
@@ -170,24 +170,24 @@ export function AdminStoryControls({ story }: { story: Story }) {
 
             <form onSubmit={handleSaveInfo} className="space-y-4 text-xs font-sans">
               <div className="space-y-1">
-                <label className="font-bold text-stone-700 dark:text-[#AAB8D2]">Tên truyện:</label>
-                <Input value={title} onChange={(e) => setTitle(e.target.value)} required className="h-9 rounded-xl text-xs bg-stone-50 dark:bg-[#10182F]" />
+                <label className="font-bold text-stone-700 dark:text-[#A8B8D6]">Tên truyện:</label>
+                <Input value={title} onChange={(e) => setTitle(e.target.value)} required className="h-9 rounded-xl text-xs bg-stone-50 dark:bg-[#111B3A]" />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-stone-700 dark:text-[#AAB8D2]">Tác giả:</label>
-                <Input value={author} onChange={(e) => setAuthor(e.target.value)} required className="h-9 rounded-xl text-xs bg-stone-50 dark:bg-[#10182F]" />
+                <label className="font-bold text-stone-700 dark:text-[#A8B8D6]">Tác giả:</label>
+                <Input value={author} onChange={(e) => setAuthor(e.target.value)} required className="h-9 rounded-xl text-xs bg-stone-50 dark:bg-[#111B3A]" />
               </div>
 
               {/* ẢNH BÌA */}
               <div className="space-y-1">
-                <label className="font-bold text-stone-700 dark:text-[#AAB8D2]">Ảnh bìa:</label>
+                <label className="font-bold text-stone-700 dark:text-[#A8B8D6]">Ảnh bìa:</label>
                 <div className="flex gap-2">
                   <Input 
                     value={cover} 
                     onChange={(e) => setCover(e.target.value)} 
                     placeholder="/covers/ten-anh.png hoặc dán link URL..." 
-                    className="h-9 rounded-xl text-xs bg-stone-50 dark:bg-[#10182F] flex-1" 
+                    className="h-9 rounded-xl text-xs bg-stone-50 dark:bg-[#111B3A] flex-1" 
                   />
                   <input 
                     type="file" 
@@ -201,7 +201,7 @@ export function AdminStoryControls({ story }: { story: Story }) {
                     variant="outline" 
                     onClick={() => fileInputRef.current?.click()} 
                     disabled={isUploading} 
-                    className="h-9 text-xs rounded-xl border-stone-200 dark:border-[#344467] shrink-0 font-bold"
+                    className="h-9 text-xs rounded-xl border-stone-200 dark:border-[#526FA8] shrink-0 font-bold"
                   >
                     {isUploading ? <Loader2 className="size-3.5 animate-spin mr-1 text-sky-800" /> : <Upload className="size-3.5 mr-1" />} 
                     {isUploading ? 'Đang tải...' : 'Tải ảnh'}
@@ -215,8 +215,8 @@ export function AdminStoryControls({ story }: { story: Story }) {
               </div>
 
               {/* 🌟 NÚT CHỌN TRẠNG THÁI TRUYỆN: ĐANG TIẾN HÀNH / HOÀN THÀNH / TẠM NGƯNG */}
-              <div className="space-y-1.5 p-3 rounded-2xl bg-[#f0f9ff] dark:bg-[#10182F] border border-[#cbebf0] dark:border-[#344467]">
-                <label className="font-bold text-[#0c4a6e] dark:text-[#E8EFFB] block">Trạng thái truyện:</label>
+              <div className="space-y-1.5 p-3 rounded-2xl bg-[#f0f9ff] dark:bg-[#111B3A] border border-[#cbebf0] dark:border-[#526FA8]">
+                <label className="font-bold text-[#0c4a6e] dark:text-[#E5EEFF] block">Trạng thái truyện:</label>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {[
                     { id: 'Đang ra', label: 'Đang tiến hành' },
@@ -231,7 +231,7 @@ export function AdminStoryControls({ story }: { story: Story }) {
                         "h-8 px-4 rounded-full text-xs font-bold transition-all border select-none",
                         status === st.id
                           ? "bg-[#0284c7] text-white border-[#0284c7] shadow-xs"
-                          : "bg-stone-50 dark:bg-[#151F3B] border-stone-200 dark:border-[#344467] text-stone-600 dark:text-[#8FA0C0] hover:border-[#38bdf8] hover:text-[#0284c7]"
+                          : "bg-stone-50 dark:bg-[#111B3A] border-stone-200 dark:border-[#526FA8] text-stone-600 dark:text-[#A8B8D6] hover:border-[#38bdf8] hover:text-[#0284c7]"
                       )}
                     >
                       {st.label}
@@ -241,8 +241,8 @@ export function AdminStoryControls({ story }: { story: Story }) {
               </div>
 
               {/* Ô NHẬP MẬT KHẨU BẢO VỆ TRUYỆN */}
-              <div className="space-y-1 p-3 rounded-xl bg-sky-50/60 dark:bg-[#1B2745]/60 border border-sky-200/60 dark:border-[#344467]">
-                <label className="font-bold text-sky-900 dark:text-[#75C9EF] flex items-center gap-1.5">
+              <div className="space-y-1 p-3 rounded-xl bg-sky-50/60 dark:bg-[#17264A]/60 border border-sky-200/60 dark:border-[#526FA8]">
+                <label className="font-bold text-sky-900 dark:text-[#83CFFF] flex items-center gap-1.5">
                   <Lock className="size-3.5" /> Mật khẩu bảo vệ truyện (Để trống nếu công khai):
                 </label>
                 <Input
@@ -250,7 +250,7 @@ export function AdminStoryControls({ story }: { story: Story }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Ví dụ: leoklein (để trống nếu không đặt pass)"
-                  className="h-9 rounded-xl text-xs font-semibold bg-white dark:bg-[#151F3B] border-sky-200 dark:border-[#344467]"
+                  className="h-9 rounded-xl text-xs font-semibold bg-white dark:bg-[#111B3A] border-sky-200 dark:border-[#526FA8]"
                 />
                 <p className="text-[10px] text-stone-400 italic">
                   * Độc giả khi vào truyện này sẽ phải gõ đúng mật khẩu mới xem được nội dung.
@@ -258,21 +258,21 @@ export function AdminStoryControls({ story }: { story: Story }) {
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-stone-700 dark:text-[#AAB8D2]">Thể loại (Tag - cách nhau bằng dấu phẩy):</label>
-                <Input value={genres} onChange={(e) => setGenres(e.target.value)} className="h-9 rounded-xl text-xs bg-stone-50 dark:bg-[#10182F]" />
+                <label className="font-bold text-stone-700 dark:text-[#A8B8D6]">Thể loại (Tag - cách nhau bằng dấu phẩy):</label>
+                <Input value={genres} onChange={(e) => setGenres(e.target.value)} className="h-9 rounded-xl text-xs bg-stone-50 dark:bg-[#111B3A]" />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-stone-700 dark:text-[#AAB8D2]">Link bản gốc (Nếu có):</label>
-                <Input value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://..." className="h-9 rounded-xl text-xs bg-stone-50 dark:bg-[#10182F]" />
+                <label className="font-bold text-stone-700 dark:text-[#A8B8D6]">Link bản gốc (Nếu có):</label>
+                <Input value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://..." className="h-9 rounded-xl text-xs bg-stone-50 dark:bg-[#111B3A]" />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-stone-700 dark:text-[#AAB8D2]">Tóm tắt / Giới thiệu:</label>
-                <Textarea value={description} onChange={(e) => setDescription(e.target.value)} className="min-h-[90px] rounded-xl text-xs bg-stone-50 dark:bg-[#10182F] p-2.5" />
+                <label className="font-bold text-stone-700 dark:text-[#A8B8D6]">Tóm tắt / Giới thiệu:</label>
+                <Textarea value={description} onChange={(e) => setDescription(e.target.value)} className="min-h-[90px] rounded-xl text-xs bg-stone-50 dark:bg-[#111B3A] p-2.5" />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-stone-200 dark:border-[#344467]">
+              <div className="flex justify-end gap-2 pt-2 border-t border-stone-200 dark:border-[#526FA8]">
                 <Button type="button" variant="ghost" onClick={() => setIsModalOpen(false)} disabled={isPending} className="h-9 text-xs rounded-xl">
                   Hủy
                 </Button>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Lora, Nunito, Zhi_Mang_Xing } from 'next/font/google'
+import { Lora, Nunito, Noto_Sans_SC } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { FavoritesProvider } from '@/components/favorites-provider'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -20,10 +20,10 @@ const nunito = Nunito({
   display: 'swap',
 })
 
-// Font thư pháp cho chữ Hán (để subsets: ['latin'] đúng chuẩn type của Next.js; Google Fonts vẫn tự tải đầy đủ nét chữ Hán)
-const hanCalligraphy = Zhi_Mang_Xing({
+// Font chữ Hán dễ đọc (để subsets: ['latin'] đúng chuẩn type của Next.js; Google Fonts vẫn tự tải đầy đủ nét chữ Hán)
+const hanFont = Noto_Sans_SC({
   subsets: ['latin'],
-  weight: '400',
+  weight: ['400', '700'],
   variable: '--font-han',
   display: 'swap',
   preload: false,
@@ -44,7 +44,7 @@ export default function RootLayout({
     <ClerkProvider>
       <html
         lang="vi"
-        className={`${lora.variable} ${nunito.variable} ${hanCalligraphy.variable} bg-background`}
+        className={`${lora.variable} ${nunito.variable} ${hanFont.variable} bg-background`}
         suppressHydrationWarning
       >
         <head>

@@ -134,7 +134,7 @@ const DISABLED_SEL =
   ':disabled, [aria-disabled="true"], [data-disabled], .disabled'
 const BUSY_SEL = '[aria-busy="true"], .is-loading, .loading, .in-progress, .working'
 const PERSON_SEL =
-  '[href*="/user"], [href*="/profile"], .user-avatar, .user-profile, [data-slot="avatar"], .cl-userButtonTrigger, .cl-avatarBox'
+  '[href^="/user"], [href^="/profile"], .user-avatar, .user-profile, [data-slot="avatar"], .cl-userButtonTrigger, .cl-avatarBox'
 const HELP_SEL = 'abbr[title], [role="tooltip"], .help, [data-tooltip]'
 const LINK_SEL = [
   'a[href]',
@@ -474,6 +474,34 @@ function start(): () => void {
   }
 }
 
+/** Chế độ tĩnh: con trỏ CSS không gắn thêm hình được, nên vẽ trái tim đi theo chuột. */
+function startStaticHeart(): () => void {
+  const heart = document.createElement('div')
+  heart.id = 'anaxa-heart'
+  heart.setAttribute('aria-hidden', 'true')
+  document.body.appendChild(heart)
+
+  const onMove = (e: PointerEvent) => {
+    const over = e.pointerType !== 'touch' && !!(e.target as Element | null)?.closest?.('.kn-board .kn-pill')
+    heart.classList.toggle('is-visible', over)
+    if (over) {
+      heart.style.left = `${e.clientX + 20}px`
+      heart.style.top = `${e.clientY - 12}px`
+    }
+  }
+  const hide = () => heart.classList.remove('is-visible')
+
+  window.addEventListener('pointermove', onMove, { passive: true })
+  window.addEventListener('scroll', hide, { passive: true, capture: true })
+  document.documentElement.addEventListener('mouseleave', hide)
+  return () => {
+    window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('scroll', hide, true)
+    document.documentElement.removeEventListener('mouseleave', hide)
+    heart.remove()
+  }
+}
+
 /** Đặt trạng thái bận toàn trang: 'busy' (busy.gif) | 'working' (working.gif) | null để tắt. */
 export function setAnaxaCursorBusy(mode: 'busy' | 'working' | null) {
   if (typeof document === 'undefined') return
@@ -525,7 +553,7 @@ export function AnaxaCursor() {
 
   useEffect(() => {
     document.documentElement.dataset.cursorMode = mode
-    if (mode !== 'animated') return
+    if (mode !== 'animated') return startStaticHeart()
     const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
     let stop: (() => void) | null = null
     const sync = () => {

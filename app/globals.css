@@ -42,56 +42,56 @@
 }
 
 .dark {
-  /* ANAXA – STARRY TWILIGHT: navy sâu + tím tinh vân + cyan băng */
-  --background: #080D20;
-  --foreground: #E6ECFA;
-  --card: rgb(20 30 66 / 0.72);
-  --card-foreground: #E8EFFB;
-  --popover: #0C1430;
-  --popover-foreground: #E8EFFB;
-  --primary: #75C9EF;
-  --primary-foreground: #080D20;
-  --secondary: #2B3160;
-  --secondary-foreground: #E3D5F5;
-  --muted: #19264B;
-  --muted-foreground: #AAB8D2;
-  --accent: #263B69;
-  --accent-foreground: #E8EFFB;
+  /* ĐÊM TRĂNG: navy + xanh periwinkle + tím nhạt */
+  --background: #080F28;
+  --foreground: #E5EEFF;
+  --card: rgb(23 38 74 / 0.86);
+  --card-foreground: #E5EEFF;
+  --popover: #111B3A;
+  --popover-foreground: #E5EEFF;
+  --primary: #83CFFF;
+  --primary-foreground: #080F28;
+  --secondary: #1D2D55;
+  --secondary-foreground: #E5EEFF;
+  --muted: #111B3A;
+  --muted-foreground: #A8B8D6;
+  --accent: #1D2D55;
+  --accent-foreground: #E5EEFF;
   --destructive: oklch(0.65 0.2 22);
   --destructive-foreground: #FDEFF3;
-  --border: #2C3C69;
-  --input: #2C3C69;
-  --ring: rgb(117 201 239 / 0.55);
-  --chart-1: #75C9EF;
-  --chart-2: #A982BC;
-  --chart-3: #8F9EDC;
-  --chart-4: #66517F;
-  --chart-5: #A4DDF3;
-  --sidebar: rgb(8 13 32 / 0.82);
-  --sidebar-foreground: #E8EFFB;
-  --sidebar-primary: #83CDEB;
-  --sidebar-primary-foreground: #10182F;
-  --sidebar-accent: #263B69;
-  --sidebar-accent-foreground: #E8EFFB;
-  --sidebar-border: #2A3757;
-  --sidebar-ring: rgb(117 201 239 / 0.55);
+  --border: #526FA8;
+  --input: #526FA8;
+  --ring: rgb(131 207 255 / 0.55);
+  --chart-1: #83CFFF;
+  --chart-2: #B5A5F5;
+  --chart-3: #526FA8;
+  --chart-4: #6A62A8;
+  --chart-5: #C3D4FF;
+  --sidebar: rgb(17 27 58 / 0.9);
+  --sidebar-foreground: #E5EEFF;
+  --sidebar-primary: #83CFFF;
+  --sidebar-primary-foreground: #080F28;
+  --sidebar-accent: #1D2D55;
+  --sidebar-accent-foreground: #E5EEFF;
+  --sidebar-border: #526FA8;
+  --sidebar-ring: rgb(131 207 255 / 0.55);
 
   /* token riêng của concept (dùng được ở mọi nơi qua var(--tw-...)) */
-  --tw-bg-2: #151F3B;
-  --tw-raised: #222F50;
-  --tw-primary-hover: #A4DDF3;
-  --tw-lavender: #B5A4D6;
-  --tw-accent: #8F9EDC;
-  --tw-pink: #C5A0C7;
-  --tw-text-2: #AAB8D2;
-  --tw-text-3: #8292B1;
+  --tw-bg-2: #111B3A;
+  --tw-raised: #1D2D55;
+  --tw-primary-hover: #B8E1FF;
+  --tw-lavender: #B5A5F5;
+  --tw-accent: #83CFFF;
+  --tw-pink: #B5A5F5;
+  --tw-text-2: #A8B8D6;
+  --tw-text-3: #95A6C8;
   --widget-shadow: 0 1px 8px rgba(8, 12, 30, 0.85);
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: var(--font-nunito), 'Nunito Fallback', var(--font-han), 'Zhi Mang Xing', sans-serif;
-  --font-serif: var(--font-lora), 'Lora Fallback', var(--font-han), 'Zhi Mang Xing', serif;
+  --font-sans: var(--font-nunito), 'Nunito Fallback', var(--font-han), 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: var(--font-lora), 'Lora Fallback', var(--font-han), 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -144,24 +144,16 @@
 }
 
 /* ==========================================================================
-   NỀN GALAXY – ANAXA CELESTIAL GALAXY (chỉ Dark Theme)
-   Cấu trúc: <GalaxyBackground /> (components/galaxy-background.tsx) chỉ có vài thẻ div cố định:
-     1. html.dark            : Deep Space #080D20 + tinh vân tĩnh (dự phòng)
-     2. .gx-nebula           : mây tinh vân gradient, trôi rất chậm
-     3. .gx-clouds           : mây nhiễu fractal (SVG) tím / cyan / hồng – chỉ màn hình lớn
-     4. .gx-stars-far        : sao xa + bụi sao (SVG, tĩnh)
-     5. .gx-stars-a / -b     : sao gần có quầng sáng, lấp lánh lệch nhịp
-     6. .gx-shoot            : sao băng thỉnh thoảng mới xuất hiện
-   Tất cả position:fixed, z-index:-1, pointer-events:none -> không che nội dung.
+   NỀN ĐÊM TRĂNG (chỉ Dark Theme) – components/galaxy-background.tsx
+     .gx-decor    : trăng khuyết, sao treo, vòng quỹ đạo (neo mép trên)
+     .gx-stars-*  : sao lấp lánh
+     .gx-land     : mây, núi, hồ, lầu các, hoa trắng (neo mép dưới)
+     .gx-clouds   : mây màu nước (ảnh WebP), trôi rất chậm
+   Muốn dùng ảnh nền riêng: thay url của .gx-land bằng ảnh của bạn
+   (background-size: cover) và xoá .gx-decor.
    ========================================================================== */
 html.dark {
-  background-color: #080D20;
-  background-image:
-    radial-gradient(ellipse 65% 50% at 8% 0%, rgb(86 66 180 / 0.40), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 100% 10%, rgb(70 170 225 / 0.20), transparent 70%),
-    radial-gradient(ellipse 70% 40% at 35% 105%, rgb(180 120 185 / 0.20), transparent 75%),
-    linear-gradient(180deg, #080D20 0%, #0A1130 60%, #0D1436 100%);
-  background-attachment: fixed;
+  background: linear-gradient(180deg, #080F28 0%, #111B3A 50%, #1D2D55 80%, #080F28 100%) fixed #080F28;
 }
 .galaxy-bg { display: none; }
 .dark .galaxy-bg {
@@ -174,81 +166,109 @@ html.dark {
 }
 .galaxy-bg > div { position: absolute; pointer-events: none; }
 
-.gx-nebula {
-  inset: -14%;
-  background:
-    radial-gradient(ellipse 58% 48% at 12% 6%, rgb(96 74 196 / 0.55) 0%, rgb(66 54 140 / 0.34) 32%, rgb(44 48 112 / 0.14) 60%, transparent 84%),
-    radial-gradient(ellipse 48% 44% at 94% 14%, rgb(62 176 230 / 0.30) 0%, rgb(52 116 205 / 0.17) 38%, rgb(40 70 150 / 0.06) 65%, transparent 82%),
-    radial-gradient(ellipse 72% 40% at 46% 52%, rgb(118 86 178 / 0.20) 0%, rgb(57 48 95 / 0.13) 45%, transparent 85%),
-    radial-gradient(ellipse 66% 38% at 28% 104%, rgb(196 124 188 / 0.30) 0%, rgb(122 86 152 / 0.16) 46%, transparent 86%),
-    radial-gradient(ellipse 44% 34% at 92% 96%, rgb(60 142 205 / 0.22) 0%, rgb(40 90 160 / 0.08) 55%, transparent 82%);
-  animation: gx-drift-a 150s ease-in-out infinite alternate;
-  will-change: transform;
-}
-.gx-clouds {
-  inset: -8%;
-  background: url('/galaxy/nebula.svg') center / cover no-repeat;
-  opacity: 0.5;
-  animation: gx-drift-b 210s ease-in-out infinite alternate;
-  will-change: transform;
-}
-.gx-stars-far {
+.gx-decor {
   inset: 0;
-  background-image: url('/galaxy/stars-far.svg'), url('/galaxy/dust.svg');
-  background-size: 1500px 1500px, 1900px 1300px;
-  background-position: 0 0, 420px 260px;
-  opacity: 0.9;
+  background: url('/galaxy/moon-decor.svg') center top / max(100%, 1280px) auto no-repeat;
+}
+/* Trăng đứng riêng để luôn nằm ngoài cột nội dung trên desktop */
+.gx-moon {
+  top: 86px;
+  left: max(10px, calc((100% - 1024px) / 2 - 210px));
+  width: clamp(72px, 8.5vw, 150px);
+  aspect-ratio: 190 / 200;
+  background: url('/galaxy/moon.svg') center / contain no-repeat;
+}
+.gx-land {
+  inset: 0;
+  background: url('/galaxy/moon-landscape.svg') center bottom / max(100%, 1280px) auto no-repeat;
+}
+/* Lớp làm dịu phía sau cột nội dung để mây, hoa không lấn các thẻ */
+.gx-veil {
+  inset: 0;
+  background: linear-gradient(90deg,
+    transparent calc(50% - 740px),
+    rgb(8 15 40 / 0.58) calc(50% - 500px),
+    rgb(8 15 40 / 0.58) calc(50% + 500px),
+    transparent calc(50% + 740px));
+}
+@media (max-width: 1100px) {
+  .gx-veil { background: rgb(8 15 40 / 0.36); }
 }
 .gx-stars-a,
-.gx-stars-b { inset: 0; will-change: opacity; }
+.gx-stars-b { inset: 0 0 35% 0; will-change: opacity; }
 .gx-stars-a {
-  background: url('/galaxy/stars-near-a.svg') 0 0 / 1700px 1400px;
-  animation: gx-twinkle 6s ease-in-out infinite alternate;
+  background: url('/galaxy/twinkle-a.svg') 0 0 / 900px 900px;
+  opacity: 0.8;
 }
 .gx-stars-b {
-  background: url('/galaxy/stars-near-b.svg') 200px 120px / 1300px 1700px;
-  animation: gx-twinkle 9.5s ease-in-out -3.5s infinite alternate;
+  background: url('/galaxy/twinkle-b.svg') 300px 120px / 900px 900px;
+  animation: gx-twinkle 14s ease-in-out infinite;
 }
-/* Sao băng: ~2 giây mỗi 30–50 giây, còn lại ẩn hoàn toàn */
-.gx-shoot {
-  width: 150px;
-  height: 1.5px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, rgb(217 233 255 / 0), rgb(217 233 255 / 0.9));
-  box-shadow: 0 0 6px rgb(117 201 239 / 0.55);
-  opacity: 0;
-  will-change: transform, opacity;
-}
-.gx-shoot-1 { top: 11%; left: 78%; animation: gx-shoot 34s linear 6s infinite; }
-.gx-shoot-2 { top: 26%; left: 46%; animation: gx-shoot 52s linear 21s infinite; }
-
-@keyframes gx-drift-a {
-  from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
-  to   { transform: translate3d(2%, 1.5%, 0) scale(1.07); }
-}
-@keyframes gx-drift-b {
-  from { transform: translate3d(1.5%, 1%, 0) scale(1.04); }
-  to   { transform: translate3d(-2%, -1.5%, 0) scale(1); }
-}
+/* đứng yên gần hết thời gian, chỉ thỉnh thoảng mờ đi một chút */
 @keyframes gx-twinkle {
-  from { opacity: 0.35; }
-  to   { opacity: 1; }
+  0%, 84%, 100% { opacity: 0.8; }
+  92% { opacity: 0.45; }
 }
-@keyframes gx-shoot {
-  0%, 93% { opacity: 0; transform: translate3d(0, 0, 0) rotate(28deg); }
-  94%     { opacity: 1; }
-  100%    { opacity: 0; transform: translate3d(-380px, 210px, 0) rotate(28deg); }
+.gx-clouds {
+  inset: 0 -3%;
+  background: url('/galaxy/clouds.webp') center bottom / max(100%, 1280px) auto no-repeat;
+  animation: gx-drift 180s ease-in-out infinite alternate;
+}
+@keyframes gx-drift {
+  from { transform: translateX(-1.5%); }
+  to   { transform: translateX(1.5%); }
 }
 
-/* Máy yếu / màn hình nhỏ: bỏ lớp mây nhiễu nặng và sao băng, giữ nền gradient + sao */
 @media (max-width: 767px) {
-  .gx-clouds, .gx-shoot { display: none; }
-  .gx-nebula { animation: none; }
+  .gx-decor { background-size: 900px auto; background-position: 22% 40px; }
+  .gx-land { background-size: 950px auto; background-position: 82% bottom; }
+  .gx-clouds { background-size: 950px auto; background-position: 82% bottom; animation: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gx-nebula, .gx-clouds, .gx-stars-a, .gx-stars-b { animation: none; }
-  .gx-shoot { display: none; }
+  .gx-stars-b, .gx-clouds { animation: none; }
 }
+
+/* ---------- Khung kính trang chủ ---------- */
+html { scroll-padding-top: 5rem; } /* menu dính không che mục được cuộn tới */
+
+.dark .mn-panel {
+  border: 1px solid rgb(131 207 255 / 0.42) !important;
+  box-shadow: 0 0 12px rgb(96 140 230 / 0.18), 0 14px 34px rgb(3 8 24 / 0.5) !important;
+  backdrop-filter: blur(10px);
+}
+/* 2 thẻ bên phải: thay ảnh mây sáng bằng nền navy, chữ không cần bóng trắng */
+.dark .mn-panel[style] {
+  background-image: linear-gradient(165deg, rgb(29 45 85 / 0.92), rgb(23 38 74 / 0.92)) !important;
+  text-shadow: none !important;
+}
+.dark .mn-banner img[alt="Cover Banner"] {
+  filter: brightness(0.95);
+}
+
+/* Đường kẻ có trăng nhỏ trong thẻ giới thiệu */
+.mn-rule-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin: 12px 0 14px;
+  color: #65ade8;
+}
+.mn-rule-line::before,
+.mn-rule-line::after {
+  content: '';
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+.mn-rule-line::after { transform: scaleX(-1); }
+.dark .mn-rule-line { color: #B5A5F5; }
+
+.mn-pop:hover,
+.mn-pop:focus-visible { box-shadow: 0 0 0 1px rgb(56 189 248 / 0.5), 0 0 14px rgb(56 189 248 / 0.3); }
+.dark .mn-pop:hover,
+.dark .mn-pop:focus-visible { box-shadow: 0 0 0 1px rgb(131 207 255 / 0.55), 0 0 14px rgb(131 207 255 / 0.3); }
 
 /* Chuyển Sáng/Tối mượt, không giật */
 body, header, [data-slot='card'], [data-slot='input'] {
@@ -258,12 +278,12 @@ body, header, [data-slot='card'], [data-slot='input'] {
 /* Card kính mờ trên nền Galaxy, shadow tím xanh thay vì đen */
 .dark [data-slot='card'] {
   backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgb(40 36 110 / 0.28);
-  border-color: rgb(143 158 220 / 0.2);
+  box-shadow: 0 0 16px rgb(96 140 230 / 0.14), 0 10px 30px rgb(8 12 40 / 0.4);
+  border-color: rgb(131 207 255 / 0.28);
 }
 /* Bản đọc / chọn văn bản cho Dark Theme */
-.dark ::selection { background: rgb(131 205 235 / 0.28); color: #E8EFFB; }
-.dark { scrollbar-color: #2C3C69 #080D20; }
+.dark ::selection { background: rgb(131 207 255 / 0.3); color: #EEF2FF; }
+.dark { scrollbar-color: #526FA8 #080F28; }
 
 /* ==========================================================================
    CON TRỎ ANAXA (HONKAI: STAR RAIL) – PIXEL ART
@@ -363,7 +383,7 @@ body, header, [data-slot='card'], [data-slot='input'] {
   .in-progress, .working {
     cursor: url('/cursors/anaxa/static/working.png') 0 0, progress;
   }
-  [href*="/user"], [href*="/profile"], .user-avatar, .user-profile, [data-slot="avatar"] {
+  [href^="/user"], [href^="/profile"], .user-avatar, .user-profile, [data-slot="avatar"] {
     cursor: url('/cursors/anaxa/static/person.png') 0 0, pointer;
   }
   .cursor-crosshair, canvas {
@@ -414,17 +434,23 @@ body, header, [data-slot='card'], [data-slot='input'] {
   animation: kn-rise 0.6s ease-out both;
 }
 .dark .kn-board {
-  --kn-bg: rgb(14 22 52 / 0.80);
-  --kn-paper: rgb(22 34 72 / 0.86);
-  --kn-light: #222F50;
-  --kn-pastel: #2C3B66;
-  --kn-border: #3A4B78;
-  --kn-accent: #83CDEB;
-  --kn-deep: #A4DDF3;
-  --kn-text: #D5DFF3;
-  --kn-grid: rgba(143, 158, 220, 0.08);
-  --kn-shadow: 0 12px 28px rgba(8, 12, 30, 0.45), 0 2px 6px rgba(8, 12, 30, 0.3);
-  --kn-glow: rgba(143, 158, 220, 0.18);
+  --kn-bg: rgb(17 27 58 / 0.9);
+  --kn-paper: rgb(23 38 74 / 0.93);
+  --kn-light: #1D2D55;
+  --kn-pastel: #34497C;
+  --kn-border: #526FA8;
+  --kn-accent: #83CFFF;
+  --kn-deep: #B8E1FF;
+  --kn-text: #E5EEFF;
+  --kn-grid: rgba(131, 207, 255, 0.07);
+  --kn-shadow: 0 0 14px rgba(96, 140, 230, 0.22), 0 16px 36px rgba(3, 8, 24, 0.55);
+  --kn-glow: rgba(131, 207, 255, 0.22);
+}
+.dark .kn-board .kn-sheet {
+  border: 1px solid rgba(131, 207, 255, 0.6);
+}
+.dark .kn-board .kn-rule {
+  background: var(--kn-light);
 }
 
 /* Tờ giấy: caro mờ + viền pastel + đường may nét đứt */
@@ -436,7 +462,7 @@ body, header, [data-slot='card'], [data-slot='input'] {
     linear-gradient(90deg, var(--kn-grid) 1px, transparent 1px);
   background-size: 22px 22px;
   border: 1.5px solid var(--kn-border);
-  border-radius: 28px;
+  border-radius: 24px;
   box-shadow: var(--kn-shadow);
   padding: 38px 24px 20px;
 }
@@ -445,7 +471,7 @@ body, header, [data-slot='card'], [data-slot='input'] {
   position: absolute;
   inset: 8px;
   border: 1.5px dashed var(--kn-border);
-  border-radius: 21px;
+  border-radius: 17px;
   pointer-events: none;
 }
 
@@ -484,7 +510,8 @@ body, header, [data-slot='card'], [data-slot='input'] {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 10px;
-  margin-bottom: 34px;
+  margin-top: 0;
+  margin-bottom: 30px;
 }
 .kn-board .kn-moon {
   width: 52px;
@@ -503,58 +530,15 @@ body, header, [data-slot='card'], [data-slot='input'] {
   animation: kn-float 5s ease-in-out infinite;
 }
 
-/* Nhãn giấy dán có băng keo ở trên */
+/* Nhãn sticker "Note" */
 .kn-board .kn-title {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   margin: 0;
-  padding: 8px 26px 7px;
-  background: var(--kn-pastel);
-  border-radius: 16px;
-  box-shadow:
-    0 0 0 4px var(--kn-paper),
-    0 0 0 5.5px var(--kn-border),
-    0 8px 14px 4px var(--kn-glow);
-  transform: rotate(-2deg);
 }
-.kn-board .kn-title::before {
-  /* viền may nét đứt bên trong nhãn */
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1.5px dashed var(--kn-accent);
-  border-radius: 12px;
-  opacity: 0.7;
-  pointer-events: none;
-}
-.kn-board .kn-title::after {
-  /* băng keo washi dán trên đầu nhãn */
-  content: '';
-  position: absolute;
-  top: -16px;
-  left: 50%;
-  width: 62px;
-  height: 20px;
-  margin-left: -31px;
-  transform: rotate(3deg);
-  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0 7px, rgba(205, 232, 252, 0.95) 7px 14px);
-  border-left: 2px dotted rgba(101, 173, 232, 0.5);
-  border-right: 2px dotted rgba(101, 173, 232, 0.5);
-  box-shadow: 0 1px 3px rgba(40, 107, 158, 0.18);
-}
-.dark .kn-board .kn-title::after {
-  background: repeating-linear-gradient(135deg, rgba(110, 125, 190, 0.8) 0 7px, rgba(74, 90, 160, 0.9) 7px 14px);
-}
-.kn-board .kn-title-main {
-  font-family: var(--font-kn-hand), 'Patrick Hand', 'Comic Sans MS', ui-rounded, cursive;
-  font-size: clamp(2.2rem, 7vw, 3rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  color: var(--kn-deep);
-  text-shadow: 2px 2px 0 var(--kn-paper);
+.kn-board .kn-note {
+  display: block;
+  width: clamp(120px, 32vw, 170px);
+  height: auto;
+  filter: drop-shadow(0 6px 10px var(--kn-glow));
 }
 .kn-board .kn-title-sub {
   margin-top: 3px;
@@ -565,16 +549,6 @@ body, header, [data-slot='card'], [data-slot='input'] {
   white-space: nowrap;
   color: var(--kn-text);
 }
-.kn-board .kn-title-star {
-  position: absolute;
-  top: -15px;
-  right: -18px;
-  width: 24px;
-  height: 24px;
-  color: var(--kn-accent);
-  transform: rotate(14deg);
-  filter: drop-shadow(0 0 0 var(--kn-paper));
-}
 
 /* Tờ note lời chào (có kẹp giấy) */
 .kn-board .kn-greet {
@@ -583,7 +557,7 @@ body, header, [data-slot='card'], [data-slot='input'] {
   padding: 18px 38px 14px 20px;
   background: var(--kn-light);
   border: 1.5px solid var(--kn-border);
-  border-radius: 8px 20px 20px 20px;
+  border-radius: 8px 16px 16px 16px;
   font-style: italic;
   font-size: 0.95rem;
   line-height: 1.75;
@@ -633,7 +607,7 @@ body, header, [data-slot='card'], [data-slot='input'] {
 /* Thẻ quy tắc */
 .kn-board .kn-rules {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -649,7 +623,7 @@ body, header, [data-slot='card'], [data-slot='input'] {
   padding: 12px 14px 12px 12px;
   background: var(--kn-paper);
   border: 1.5px solid var(--kn-border);
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow: 0 2px 0 var(--kn-border);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -667,7 +641,7 @@ body, header, [data-slot='card'], [data-slot='input'] {
   box-shadow: 0 0 0 3px var(--kn-light);
 }
 .dark .kn-board .kn-rule::before {
-  color: #10182F;
+  color: #0E1640;
 }
 .kn-board .kn-rule:hover {
   transform: translateY(-3px);
@@ -775,7 +749,7 @@ body, header, [data-slot='card'], [data-slot='input'] {
 }
 .dark .kn-board .kn-pill--th .kn-pill-icon {
   background: #E8EFFB;
-  color: #10182F;
+  color: #0E1640;
 }
 .kn-board .kn-pill:hover,
 .kn-board .kn-pill:focus-visible {
@@ -921,17 +895,15 @@ body, header, [data-slot='card'], [data-slot='input'] {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
-  .kn-board .kn-sheet { padding: 36px 16px 18px; border-radius: 24px; }
-  .kn-board .kn-sheet::before { inset: 6px; border-radius: 19px; }
+  .kn-board .kn-sheet { padding: 36px 16px 18px; border-radius: 20px; }
+  .kn-board .kn-sheet::before { inset: 6px; border-radius: 15px; }
   .kn-board .kn-tape { width: 62px; }
   .kn-board .kn-tape--left { left: 18px; }
   .kn-board .kn-tape--right { right: 18px; }
   .kn-board .kn-head { gap: 6px; margin-bottom: 30px; }
   .kn-board .kn-moon { width: 40px; height: 40px; }
   .kn-board .kn-cat { width: 46px; height: 46px; }
-  .kn-board .kn-title { padding: 7px 18px 6px; }
   .kn-board .kn-title-sub { font-size: 0.66rem; }
-  .kn-board .kn-title-star { width: 20px; height: 20px; right: -14px; top: -13px; }
   .kn-board .kn-greet { padding: 16px 34px 12px 16px; }
   .kn-board .kn-clip { right: 14px; }
   .kn-board .kn-rule { grid-template-columns: 30px 1fr; gap: 11px; padding: 11px 12px 11px 11px; }
@@ -1001,13 +973,13 @@ body, header, [data-slot='card'], [data-slot='input'] {
 
 /* ===== Font phụ (đã tải 1 lần ở app/layout.tsx) + tiện ích dùng chung ===== */
 .font-cute-quicksand {
-  font-family: 'Quicksand', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
+  font-family: 'Quicksand', var(--font-han), 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
 }
 .font-cute-comfortaa {
-  font-family: 'Comfortaa', var(--font-han), 'Zhi Mang Xing', sans-serif !important;
+  font-family: 'Comfortaa', var(--font-han), 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
 }
 .font-cute-thu-phap {
-  font-family: 'Great Vibes', 'Dancing Script', var(--font-han), 'Zhi Mang Xing', cursive !important;
+  font-family: 'Great Vibes', 'Dancing Script', var(--font-han), 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', cursive !important;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -1021,4 +993,33 @@ body, header, [data-slot='card'], [data-slot='input'] {
 }
 .cl-rootBox {
   font-family: 'Quicksand', sans-serif !important;
+}
+
+/* ---- Trỏ Anaxa hiện trái tim khi rê vào nút Facebook / Threads ---- */
+#anaxa-heart {
+  position: fixed;
+  display: none;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+#anaxa-heart.is-visible { display: block; }
+html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: -10px;
+}
+#anaxa-heart,
+html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after {
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S3 15 3 8.8C3 5.9 5.2 4 7.6 4c1.9 0 3.5 1.1 4.4 2.8C12.9 5.1 14.5 4 16.4 4 18.8 4 21 5.9 21 8.8 21 15 12 21 12 21Z' fill='%237dd3fc' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: anaxa-heart 0.9s ease-in-out infinite;
+}
+@keyframes anaxa-heart {
+  50% { transform: translateY(-3px) scale(1.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #anaxa-heart,
+  html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after { animation: none; }
 }

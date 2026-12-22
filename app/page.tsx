@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Flame } from 'lucide-react'
+import { Flame, Moon } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { RibbonCarousel } from '@/components/ribbon-carousel'
 import { NoticeBoard } from '@/components/notice-board'
@@ -21,8 +21,8 @@ export default async function HomePage() {
           {/* ========================================================
               1. KHỐI BANNER ẢNH BÌA TOÀN CẢNH (ĐÃ BỎ THANH MENU DƯỚI)
               ======================================================== */}
-          <section className="mt-6 overflow-hidden rounded-2xl border border-[#cbebf0] dark:border-[#8F9EDC]/25 shadow-sm dark:shadow-[0_0_0_1px_rgba(143,158,220,0.12),0_20px_60px_rgba(76,62,170,0.42),0_0_100px_rgba(70,160,225,0.14)] bg-stone-900">
-            <div className="relative aspect-[3.3/1] min-h-[200px] sm:min-h-[250px] w-full overflow-hidden">
+          <section className="mn-panel mn-banner mt-6 overflow-hidden rounded-2xl border border-[#cbebf0] dark:border-[#7FA3E0]/25 shadow-sm dark:shadow-[0_0_0_1px_rgba(143,158,220,0.12),0_20px_60px_rgba(76,62,170,0.42),0_0_100px_rgba(70,160,225,0.14)] bg-stone-900">
+            <div className="relative aspect-[3.6/1] min-h-[190px] sm:min-h-[230px] w-full overflow-hidden">
               <Image
                 src="/anaxa.png"
                 alt="Cover Banner"
@@ -30,11 +30,11 @@ export default async function HomePage() {
                 priority
                 className="object-cover object-[65%_8%]"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/15 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
               {/* Avatar + Tên Blog */}
-              <div className="absolute inset-x-0 bottom-0 flex items-end px-4 sm:px-8 pb-3 sm:pb-5 gap-3 sm:gap-4 z-10 max-w-[55%]">
+              <div className="absolute inset-x-0 bottom-0 flex items-end px-4 sm:px-8 pb-5 sm:pb-7 gap-3 sm:gap-4 z-10 max-w-[92%] sm:max-w-[65%]">
                 <div className="relative h-14 w-14 sm:h-[72px] sm:w-[72px] shrink-0 overflow-hidden rounded-xl border-2 border-white/90 shadow-xl bg-card">
                   <Image
                     src="/linkclick.png"
@@ -46,9 +46,9 @@ export default async function HomePage() {
 
                 <div className="text-white drop-shadow-md">
                   <h1 className="font-serif text-lg sm:text-2xl md:text-3xl font-bold tracking-wide text-white leading-tight">
-                    Tàn Tinh Hiểu Nguyệt
+                    Trăng Mờ Sao Thưa
                   </h1>
-                  <p className="font-serif italic text-[10px] sm:text-xs text-stone-200/90 mt-0.5 max-w-md">
+                  <p className="font-serif italic text-xs sm:text-[13px] text-stone-200/90 mt-1 max-w-md">
                     “Chúc cho mỗi người đều sở hữu bình minh của riêng mình.”
                   </p>
                 </div>
@@ -63,7 +63,7 @@ export default async function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               
               {/* ---------------- CỘT TRÁI (8/12): NỘI DUNG CHÍNH ---------------- */}
-              <div className="lg:col-span-8 flex flex-col gap-8">
+              <div className="min-w-0 lg:col-span-8 flex flex-col gap-8">
                 
                 {/* BẢNG LƯU Ý – BLUE KAWAII NOTEBOOK (components/notice-board.tsx) */}
                 <NoticeBoard />
@@ -82,11 +82,11 @@ export default async function HomePage() {
               </div>
 
               {/* ---------------- CỘT PHẢI (4/12): SIDEBAR TIỆN ÍCH ---------------- */}
-              <aside className="lg:col-span-4 flex flex-col gap-6">
+              <aside className="min-w-0 lg:col-span-4 flex flex-col gap-6 md:grid md:grid-cols-2 lg:flex">
                 
                 {/* WIDGET 1: GIỚI THIỆU CHỦ NHÀ (ẢNH NỀN MÂY SAO OLIVIA) */}
                 <div 
-                  className="relative overflow-hidden rounded-[24px] shadow-sm min-h-[420px] p-6 sm:p-8 flex flex-col justify-center items-center text-center text-[#4a5a85] dark:text-[#DCE4F6] dark:bg-[#26335F] dark:bg-blend-multiply border border-[#cbebf0]/70"
+                  className="mn-panel relative overflow-hidden rounded-[24px] shadow-sm p-6 sm:p-7 flex flex-col justify-center items-center text-center text-[#4a5a85] dark:text-[#E5EEFF] border border-[#cbebf0]/70"
                   style={{
                     backgroundImage: "url('https://i.postimg.cc/Sx9skCSj/Our-Little-Star-Olivia.png')",
                     backgroundPosition: "center",
@@ -97,21 +97,25 @@ export default async function HomePage() {
                 >
                   <p className="text-xl m-0 select-none font-serif tracking-widest">☾ ⋆｡°✩ ☾</p>
 
-                  <p className="text-lg font-bold my-2 text-[#314268] dark:text-[#E8EFFB]">
-                    Chào mọi người, tui là Yue~
+                  <p className="font-serif text-lg font-bold leading-snug mt-3 mb-0 text-[#314268] dark:text-[#E5EEFF]">
+                    Chào mọi người, tui là Fengyu~
                   </p>
 
-                  <p className="italic text-sm my-1 text-[#3b4c73] dark:text-[#C9D5EE]">
+                  <div className="mn-rule-line" aria-hidden="true">
+                    <Moon className="size-3.5" />
+                  </div>
+
+                  <p className="italic text-sm leading-relaxed m-0 text-[#3b4c73] dark:text-[#D6E2FA]">
                     {"Các vợ muốn gọi tui là gì cũng được ฅ^>⩊<^ ฅ"}
                   </p>
 
-                  <p className="text-sm leading-relaxed my-3 font-medium">
+                  <p className="text-sm leading-7 my-4 font-medium">
                     Nơi này chủ yếu là truyện gay Trung tui edit,<br />
                     thỉnh thoảng sẽ sìn thêm vài fanfic<br />
                     của cp tui yêu nữa ✧
                   </p>
 
-                  <p className="text-sm font-semibold my-1 text-[#2d3e64] dark:text-[#DCE4F6]">
+                  <p className="text-sm font-semibold my-1 text-[#2d3e64] dark:text-[#E5EEFF]">
                     Cảm ơn các vợ đã ghé thăm ♡
                   </p>
 
@@ -122,7 +126,7 @@ export default async function HomePage() {
 
                 {/* WIDGET 2: TRUYỆN ĐƯỢC ĐỌC NHIỀU NHẤT */}
                 <div 
-                  className="relative overflow-hidden rounded-[24px] shadow-sm p-6 flex flex-col text-[#4a5a85] dark:text-[#DCE4F6] dark:bg-[#26335F] dark:bg-blend-multiply border border-[#cbebf0]/70"
+                  className="mn-panel relative overflow-hidden rounded-[24px] shadow-sm p-6 sm:p-7 flex flex-col text-[#4a5a85] dark:text-[#E5EEFF] border border-[#cbebf0]/70"
                   style={{
                     backgroundImage: "url('https://i.postimg.cc/Sx9skCSj/Our-Little-Star-Olivia.png')",
                     backgroundPosition: "center",
@@ -131,7 +135,7 @@ export default async function HomePage() {
                     textShadow: "var(--widget-shadow)"
                   }}
                 >
-                  <h4 className="font-serif text-base font-bold flex items-center gap-2 mb-4 text-[#314268] dark:text-[#E8EFFB]">
+                  <h4 className="font-serif text-base font-bold flex items-center gap-2 mb-4 text-[#314268] dark:text-[#E5EEFF]">
                     <Flame className="size-4 text-[#e06d53]" />
                     Được đọc nhiều nhất
                   </h4>
@@ -141,16 +145,26 @@ export default async function HomePage() {
                       <Link
                         key={item.slug}
                         href={`/truyen/${item.slug}`}
-                        className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/70 dark:bg-card/60 backdrop-blur-sm border border-white/90 dark:border-[#8F9EDC]/20 hover:bg-white/95 dark:hover:bg-[#222F50]/80 transition-all shadow-[0_2px_8px_rgba(186,230,253,0.25)]"
+                        className="mn-pop group flex items-center gap-3 p-2.5 rounded-xl bg-white/70 dark:bg-card/60 backdrop-blur-sm border border-white/90 dark:border-[#7FA3E0]/20 hover:bg-white/95 dark:hover:bg-[#1D2D55]/80 transition-all shadow-[0_2px_8px_rgba(186,230,253,0.25)] dark:shadow-none"
                       >
-                        <span className={`w-5 text-center font-serif font-bold text-sm ${index === 0 ? 'text-[#d97706] dark:text-[#C5A0C7]' : index === 1 ? 'text-[#475569] dark:text-[#B5A4D6]' : 'text-[#64748b] dark:text-[#8FA0C0]'}`}>
+                        <span className={`w-4 shrink-0 text-center font-serif font-bold text-xs ${index === 0 ? 'text-[#d97706] dark:text-[#B5A5F5]' : index === 1 ? 'text-[#475569] dark:text-[#B5A5F5]' : 'text-[#64748b] dark:text-[#A8B8D6]'}`}>
                           {index + 1}
                         </span>
+                        {item.cover && item.cover !== '/placeholder.svg' && (
+                          <Image
+                            src={item.cover}
+                            alt=""
+                            width={36}
+                            height={48}
+                            unoptimized
+                            className="h-12 w-9 shrink-0 rounded-md object-cover"
+                          />
+                        )}
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs sm:text-sm font-semibold text-[#1e293b] dark:text-[#E8EFFB] truncate group-hover:text-[#0284c7] transition-colors">
+                          <p className="text-sm font-bold leading-snug line-clamp-2 text-[#1e293b] dark:text-[#E5EEFF] group-hover:text-[#0284c7] dark:group-hover:text-[#83CFFF] transition-colors">
                             {item.title}
                           </p>
-                          <p className="text-[11px] text-[#62749d] dark:text-[#8FA0C0] truncate">
+                          <p className="mt-0.5 text-xs text-[#62749d] dark:text-[#A8B8D6] truncate">
                             {item.views || 0} lượt đọc
                           </p>
                         </div>

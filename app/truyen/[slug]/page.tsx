@@ -10,17 +10,11 @@ import { formatViews } from '@/lib/stories'
 import { CommentSection } from '@/components/comment-section'
 import { AddChapterButton } from '@/components/add-chapter-button' 
 import { incrementViews } from '@/app/actions/views'
-import { getMergedStories, getStoryVolumes, getStoryBySlug } from '@/app/actions/admin'
+import { getStoryVolumes, getStoryBySlug } from '@/app/actions/admin'
 import { AdminStoryControls } from '@/components/admin-story-controls'
 import { ChapterVolumeList } from '@/components/chapter-volume-list' 
 import { StoryPasswordGuard } from '@/components/story-password-guard'
 import { auth } from '@clerk/nextjs/server' 
-
-export async function generateStaticParams() {
-  const stories = await getMergedStories()
-  if (!stories || stories.length === 0) return []
-  return stories.map((s) => ({ slug: s.slug }))
-}
 
 export default async function StoryDetailPage({
   params,
@@ -52,7 +46,7 @@ export default async function StoryDetailPage({
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
         <main className="mx-auto w-full max-w-md flex-1 px-4 pt-20 pb-32 text-center font-sans">
-          <h1 className="text-2xl font-bold text-stone-800 dark:text-[#E8EFFB]">Truyện tạm ẩn</h1>
+          <h1 className="text-2xl font-bold text-stone-800 dark:text-[#E5EEFF]">Truyện tạm ẩn</h1>
           <p className="text-sm text-stone-500 mt-2">Truyện này đã được quản trị viên tạm thời ẩn khỏi chế độ công khai.</p>
           <Link href="/" className="mt-6 inline-block rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white px-5 py-2 text-sm font-semibold transition">
             Quay về trang chủ
@@ -101,7 +95,7 @@ export default async function StoryDetailPage({
           isAdmin={!!isAdmin}
         >
           <div className="grid gap-6 md:grid-cols-[260px_1fr] items-start">
-            <div className="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-[22px] border border-[#cbebf0] dark:border-[#8F9EDC]/10 bg-sky-50 dark:bg-[#10182F] shadow-md self-start shrink-0">
+            <div className="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-[22px] border border-[#cbebf0] dark:border-[#7FA3E0]/10 bg-sky-50 dark:bg-[#111B3A] shadow-md self-start shrink-0">
               <img
                 src={story.cover || '/placeholder.svg'}
                 alt={`Bìa truyện ${story.title}`}
@@ -111,11 +105,11 @@ export default async function StoryDetailPage({
 
             <div className="flex flex-col gap-4">
               <div>
-                <h1 className="font-serif text-3xl font-bold leading-tight md:text-4xl text-[#0c4a6e] dark:text-[#E8EFFB]">
+                <h1 className="font-serif text-3xl font-bold leading-tight md:text-4xl text-[#0c4a6e] dark:text-[#E5EEFF]">
                   {story.title}
                 </h1>
-                <p className="mt-1 text-stone-600 dark:text-[#8FA0C0]">
-                  Tác giả: <span className="font-semibold text-stone-800 dark:text-[#D0DAF0]">{story.author}</span>
+                <p className="mt-1 text-stone-600 dark:text-[#A8B8D6]">
+                  Tác giả: <span className="font-semibold text-stone-800 dark:text-[#D6E2FA]">{story.author}</span>
                 </p>
               </div>
 
@@ -129,7 +123,7 @@ export default async function StoryDetailPage({
                     <Link
                       key={g}
                       href={targetHref}
-                      className="rounded-full border border-[#bae6fd] dark:border-[#344467] bg-[#E0F2FE] dark:bg-[#1E2C50]/60 px-3 py-1 text-xs font-medium text-[#0369a1] dark:text-[#75C9EF] hover:border-[#0284c7] hover:text-[#0284c7] transition-colors"
+                      className="rounded-full border border-[#bae6fd] dark:border-[#526FA8] bg-[#E0F2FE] dark:bg-[#1D2D55]/60 px-3 py-1 text-xs font-medium text-[#0369a1] dark:text-[#83CFFF] hover:border-[#0284c7] hover:text-[#0284c7] transition-colors"
                     >
                       {g}
                     </Link>
@@ -137,7 +131,7 @@ export default async function StoryDetailPage({
                 })}
               </div>
 
-              <div className="flex flex-wrap gap-4 text-sm text-stone-600 dark:text-[#8FA0C0]">
+              <div className="flex flex-wrap gap-4 text-sm text-stone-600 dark:text-[#A8B8D6]">
                 <div className="flex items-center gap-1.5">
                   <StoryRating storySlug={story.slug} showCount />
                   <span>/ 5</span>
@@ -151,13 +145,13 @@ export default async function StoryDetailPage({
               </div>
 
               <div className="mt-2 space-y-4">
-                <div className="text-sm leading-relaxed text-stone-700 dark:text-[#AAB8D2] whitespace-pre-line text-pretty">
+                <div className="text-sm leading-relaxed text-stone-700 dark:text-[#A8B8D6] whitespace-pre-line text-pretty">
                   {story.description}
                 </div>
                 
                 {story.link && (
-                  <div className="text-sm font-medium text-stone-600 dark:text-[#8FA0C0]">
-                    Link bản gốc: <a href={story.link} target="_blank" rel="noopener noreferrer" className="text-[#0284c7] dark:text-[#75C9EF] hover:underline font-bold">Tại đây</a>
+                  <div className="text-sm font-medium text-stone-600 dark:text-[#A8B8D6]">
+                    Link bản gốc: <a href={story.link} target="_blank" rel="noopener noreferrer" className="text-[#0284c7] dark:text-[#83CFFF] hover:underline font-bold">Tại đây</a>
                   </div>
                 )}
               </div>
@@ -172,7 +166,7 @@ export default async function StoryDetailPage({
 
           <section className="mt-10">
             <div className="mb-4 flex items-center justify-between gap-4">
-              <h2 className="font-serif text-2xl font-bold text-[#0c4a6e] dark:text-[#E8EFFB]">
+              <h2 className="font-serif text-2xl font-bold text-[#0c4a6e] dark:text-[#E5EEFF]">
                 Danh sách chương
               </h2>
               <AddChapterButton storySlug={story.slug} currentCount={story.chapters.length} />

@@ -34,11 +34,11 @@ export default async function SearchPage({
             <Home className="size-3.5" /> Trang chủ
           </Link>
           <ChevronRight className="size-3.5" />
-          <span className="text-stone-800 dark:text-[#D0DAF0] font-semibold">Tủ truyện</span>
+          <span className="text-stone-800 dark:text-[#D6E2FA] font-semibold">Tủ truyện</span>
         </nav>
 
         <header className="mb-8 flex flex-col items-center justify-center text-center">
-          <h1 className="font-serif text-3xl font-bold text-[#5C3D2E] dark:text-[#DCE4F6] md:text-4xl">
+          <h1 className="font-serif text-3xl font-bold text-[#5C3D2E] dark:text-[#E5EEFF] md:text-4xl">
             Nguyên tác~
           </h1>
         </header>

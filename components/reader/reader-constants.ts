@@ -264,4 +264,10 @@ export const KLEIN_STICKERS = [
   { id: 'xulong', file: 'Kleinxulong.png', label: 'Xù lông' },
   { id: 'nungniu', file: 'Kleinnungniu.png', label: 'Nũng nịu' },
   { id: 'oeoe', file: 'Kleinoeoe.png', label: 'Oẹ oẹ' },
+  { id: 'emoji_khoc', file: 'emoji-khoc.webp', label: 'Khóc che miệng' },
+  { id: 'emoji_dam', file: 'emoji-dam.webp', label: 'Bịt mõm' },
+  { id: 'emoji_de', file: 'emoji-de.webp', label: 'Lổ quần' },
+  { id: 'emoji_lamduyen', file: 'emoji-lamduyen.webp', label: 'Blink' },
+  { id: 'emoji_tanghoa', file: 'emoji-tanghoa.webp', label: 'Mèo tặng hoa' },
+  { id: 'emoji_nhechmep', file: 'emoji-nhechmep.webp', label: 'Ai bt j đâu' },
 ]

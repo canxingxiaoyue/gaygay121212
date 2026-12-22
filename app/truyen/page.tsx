@@ -62,16 +62,16 @@ export default async function TruyenPage({
             <Home className="size-3.5" /> Trang chủ
           </Link>
           <ChevronRight className="size-3.5" />
-          <span className="text-[#0c4a6e] dark:text-[#A4DDF3] font-semibold">
+          <span className="text-[#0c4a6e] dark:text-[#B8E1FF] font-semibold">
             {view ? view.crumb : 'Tủ truyện'}
           </span>
         </nav>
 
         <header className="mb-8">
-          <h1 className="font-serif text-3xl font-bold text-[#0c4a6e] dark:text-[#E8EFFB] md:text-4xl">
+          <h1 className="font-serif text-3xl font-bold text-[#0c4a6e] dark:text-[#E5EEFF] md:text-4xl">
             {view ? view.title : 'Tủ truyện của chủ nhà'}
           </h1>
-          <p className="mt-1 text-sm text-[#475569] dark:text-[#8FA0C0]">
+          <p className="mt-1 text-sm text-[#475569] dark:text-[#A8B8D6]">
             {view ? view.desc : 'Nơi lưu trữ tất cả các bộ truyện.'}
           </p>
         </header>

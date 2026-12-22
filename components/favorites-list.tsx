@@ -38,7 +38,7 @@ export function FavoritesList({ allStories }: { allStories: Story[] }) { // <-- 
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="aspect-[3/4] animate-pulse rounded-xl bg-sky-100 dark:bg-[#1E2C50]/50"
+            className="aspect-[3/4] animate-pulse rounded-xl bg-sky-100 dark:bg-[#1D2D55]/50"
           />
         ))}
       </div>
@@ -58,7 +58,7 @@ export function FavoritesList({ allStories }: { allStories: Story[] }) { // <-- 
     <div className="flex flex-col gap-12">
       {/* PHẦN 1: TRUYỆN YÊU THÍCH (LẤY TỪ DATABASE VERCEL ĐỒNG BỘ VỚI TÀI KHOẢN) */}
       <section>
-        <h2 className="mb-4 font-serif text-2xl font-bold text-[#0c4a6e] dark:text-[#E8EFFB]">
+        <h2 className="mb-4 font-serif text-2xl font-bold text-[#0c4a6e] dark:text-[#E5EEFF]">
           Truyện yêu thích ({favStories.length})
         </h2>
         {favStories.length > 0 ? (
@@ -68,9 +68,9 @@ export function FavoritesList({ allStories }: { allStories: Story[] }) { // <-- 
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-[#bae6fd] dark:border-[#2A3757]/60 p-12 text-center bg-white/60 dark:bg-[#151F3B]/50">
+          <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-[#bae6fd] dark:border-[#526FA8]/60 p-12 text-center bg-white/60 dark:bg-[#111B3A]/50">
             <HeartOff className="size-10 text-sky-400 dark:text-sky-700" />
-            <p className="text-stone-500 dark:text-[#8FA0C0] font-medium text-sm">
+            <p className="text-stone-500 dark:text-[#A8B8D6] font-medium text-sm">
               Bạn chưa thêm truyện nào vào yêu thích.
             </p>
             <Button asChild className="bg-[#0284c7] hover:bg-[#0369a1] text-white rounded-full">
@@ -83,8 +83,8 @@ export function FavoritesList({ allStories }: { allStories: Story[] }) { // <-- 
       {/* PHẦN 2: ĐANG ĐỌC DỞ (GIỮ NGUYÊN LƯU Ở LOCALSTORAGE) */}
       {reading.length > 0 && (
         <section>
-          <h2 className="mb-4 flex items-center gap-2 font-serif text-2xl font-bold text-[#0c4a6e] dark:text-[#E8EFFB]">
-            <History className="size-5 text-[#0284c7] dark:text-[#75C9EF]" />
+          <h2 className="mb-4 flex items-center gap-2 font-serif text-2xl font-bold text-[#0c4a6e] dark:text-[#E5EEFF]">
+            <History className="size-5 text-[#0284c7] dark:text-[#83CFFF]" />
             Đang đọc dở
           </h2>
           <div className="flex flex-col gap-2">
@@ -92,10 +92,10 @@ export function FavoritesList({ allStories }: { allStories: Story[] }) { // <-- 
               <Link
                 key={progress.storySlug}
                 href={`/truyen/${progress.storySlug}/${progress.chapter}`}
-                className="flex items-center justify-between gap-3 rounded-lg border border-[#cbebf0] dark:border-[#8F9EDC]/10 bg-white dark:bg-[#151F3B] px-4 py-3 transition-colors hover:border-[#38bdf8] hover:bg-sky-50 dark:hover:bg-[#1E2C50]/40"
+                className="flex items-center justify-between gap-3 rounded-lg border border-[#cbebf0] dark:border-[#7FA3E0]/10 bg-white dark:bg-[#111B3A] px-4 py-3 transition-colors hover:border-[#38bdf8] hover:bg-sky-50 dark:hover:bg-[#1D2D55]/40"
               >
-                <span className="font-semibold text-stone-800 dark:text-[#D0DAF0]">{story!.title}</span>
-                <span className="shrink-0 text-sm text-stone-500 dark:text-[#8FA0C0]">
+                <span className="font-semibold text-stone-800 dark:text-[#D6E2FA]">{story!.title}</span>
+                <span className="shrink-0 text-sm text-stone-500 dark:text-[#A8B8D6]">
                   Đọc tiếp chương {progress.chapter} / {story!.chapters.length}
                 </span>
               </Link>

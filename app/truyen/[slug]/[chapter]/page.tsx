@@ -8,22 +8,12 @@ import { auth } from '@clerk/nextjs/server'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { ChapterReader } from '@/components/reader'
-import { getMergedStories } from '@/app/actions/admin' // Import hàm gộp truyện từ DB
+import { getStoryBySlug } from '@/app/actions/admin' // Chỉ đọc đúng 1 truyện
 import { incrementViews } from '@/app/actions/views'
 
 // Ép trang này luôn ở chế độ Dynamic để đọc dữ liệu PostgreSQL mới nhất, 
 // tránh tuyệt đối lỗi cache/404 khi admin đăng truyện/chương mới bằng file.
 export const dynamic = 'force-dynamic'
-
-// ĐÃ SỬA: Lấy dữ liệu từ Database để tạo đường dẫn tự động cho các chương
-export async function generateStaticParams() {
-  const stories = await getMergedStories()
-  if (!stories || stories.length === 0) return []
-
-  return stories.flatMap((s) =>
-    (s.chapters || []).map((c) => ({ slug: s.slug, chapter: String(c.number) }))
-  )
-}
 
 export default async function ChapterPage({
   params,
@@ -40,8 +30,8 @@ export default async function ChapterPage({
   const chapterNum = Number(chapter)
 
   // 2+3+7. Chạy SONG SONG: danh sách truyện, tiêu đề các chương, nội dung chương hiện tại
-  const [allStories, dbChaptersResult, dbResultRaw] = await Promise.all([
-    getMergedStories(false),
+  const [story, dbChaptersResult, dbResultRaw] = await Promise.all([
+    getStoryBySlug(slug),
     getChapterTitles(slug)
       .then((rows) => ({ rows }))
       .catch((error) => {
@@ -53,7 +43,6 @@ export default async function ChapterPage({
       .catch(() => null),
   ])
 
-  const story = allStories.find((s) => s.slug === slug)
   if (!story) notFound()
 
   const dbChapters = (dbChaptersResult?.rows || []) as { chapter_number: number; title: string }[]
@@ -82,7 +71,7 @@ export default async function ChapterPage({
       <div className="flex min-h-screen flex-col bg-[#FBF7F0] dark:bg-transparent">
         <SiteHeader />
         <main className="mx-auto w-full max-w-md flex-1 px-4 pt-32 pb-32 text-center font-sans">
-          <h1 className="text-2xl font-bold text-stone-800 dark:text-[#E8EFFB]">Chương truyện tạm ẩn</h1>
+          <h1 className="text-2xl font-bold text-stone-800 dark:text-[#E5EEFF]">Chương truyện tạm ẩn</h1>
           <p className="text-sm text-stone-500 mt-2">Truyện này đang được bảo trì hoặc đã bị quản trị viên tạm ẩn khỏi hệ thống.</p>
           <Link href="/" className="mt-6 inline-block rounded-full bg-amber-800 hover:bg-amber-900 text-white px-5 py-2 text-sm font-semibold transition">
             Quay về trang chủ

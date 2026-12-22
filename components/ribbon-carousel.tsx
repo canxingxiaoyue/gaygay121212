@@ -170,13 +170,15 @@ function BowButton({
       onPointerUp={onHoldEnd}
       onPointerLeave={onHoldEnd}
       onPointerCancel={onHoldEnd}
+      // Giữ lâu trên điện thoại không bật menu của trình duyệt
+      onContextMenu={(e) => e.preventDefault()}
       onClick={(e) => {
         // Bàn phím (Enter/Space) có detail = 0; chuột/chạm đã xử lý ở pointerdown
         if (e.detail === 0) onStep()
       }}
       className={[
-        'rb-bow-btn group absolute top-[34%] z-30 hidden h-14 w-[76px] -translate-y-1/2 items-center justify-center rounded-3xl sm:flex',
-        isPrev ? '-left-6' : '-right-6',
+        'rb-bow-btn group absolute top-[34%] z-30 flex h-10 w-14 -translate-y-1/2 touch-manipulation select-none items-center justify-center rounded-3xl sm:h-14 sm:w-[76px]',
+        isPrev ? '-left-3 sm:-left-6' : '-right-3 sm:-right-6',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:ring-offset-2',
         'transition-opacity duration-200 motion-reduce:transition-none',
         disabled ? 'pointer-events-none opacity-0' : 'opacity-100',
@@ -445,7 +447,7 @@ export function RibbonCarousel({ stories }: { stories: Story[] }) {
           <div
             key={story.slug}
             className={[
-              'snap-start shrink-0 basis-[calc(50%-0.5rem)] sm:basis-[calc((100%-2rem)/3)]',
+              'snap-start min-w-0 shrink-0 basis-[calc(50%-0.5rem)] sm:basis-[calc((100%-2rem)/3)]',
               dragging ? 'pointer-events-none' : '',
             ].join(' ')}
           >
@@ -457,8 +459,8 @@ export function RibbonCarousel({ stories }: { stories: Story[] }) {
       {/* Thanh tiến trình dạng ribbon */}
       {overflowing && (
         <div className="mt-3 flex items-center justify-center gap-2.5 select-none">
-          <MiniBow className="size-4 text-[#7cc6ea] dark:text-[#75C9EF]/80" />
-          <Sparkle className="rb-twinkle size-2 text-[#9bd8f3] dark:text-[#75C9EF]/70" />
+          <MiniBow className="size-4 text-[#7cc6ea] dark:text-[#83CFFF]/80" />
+          <Sparkle className="rb-twinkle size-2 text-[#9bd8f3] dark:text-[#83CFFF]/70" />
 
           <div
             ref={trackRef}
@@ -474,7 +476,7 @@ export function RibbonCarousel({ stories }: { stories: Story[] }) {
             onPointerUp={onTrackUp}
             onPointerCancel={onTrackUp}
             onKeyDown={onTrackKey}
-            className="relative h-2 w-full max-w-[220px] cursor-pointer touch-none rounded-full bg-[#d6eef8] shadow-[inset_0_1px_2px_rgba(56,169,220,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:ring-offset-2 dark:bg-[#1E2C50]"
+            className="relative h-2 w-full max-w-[220px] cursor-pointer touch-none rounded-full bg-[#d6eef8] shadow-[inset_0_1px_2px_rgba(56,169,220,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:ring-offset-2 dark:bg-[#1D2D55]"
           >
             <div
               className="absolute inset-y-0 rounded-full bg-gradient-to-r from-[#9bdcf7] to-[#4fb8ea] shadow-[0_1px_4px_rgba(56,169,220,0.45)] transition-[left,width] duration-150 ease-out motion-reduce:transition-none"
@@ -484,8 +486,8 @@ export function RibbonCarousel({ stories }: { stories: Story[] }) {
             </div>
           </div>
 
-          <Sparkle className="rb-twinkle rb-twinkle--late size-2 text-[#9bd8f3] dark:text-[#75C9EF]/70" />
-          <MiniBow className="size-4 -scale-x-100 text-[#7cc6ea] dark:text-[#75C9EF]/80" />
+          <Sparkle className="rb-twinkle rb-twinkle--late size-2 text-[#9bd8f3] dark:text-[#83CFFF]/70" />
+          <MiniBow className="size-4 -scale-x-100 text-[#7cc6ea] dark:text-[#83CFFF]/80" />
         </div>
       )}
     </div>

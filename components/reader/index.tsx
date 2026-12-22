@@ -15,6 +15,7 @@ import { ReaderNav } from './reader-nav'
 import { ReaderToolbar } from './reader-toolbar'
 import { AdminEditor } from './admin-editor'
 import { ParagraphComments } from './paragraph-comments'
+import { PixelCommentIcon } from './pixel-comment-icon'
 import { ChapterComments } from './chapter-comments'
 
 import { updateChapterContent, uploadImage, uploadCommentImage } from '@/app/actions/admin'
@@ -241,7 +242,7 @@ export function ChapterReader({
   useEffect(() => {
     if (!isEditing) return
     const draftKey = `draft_${story.slug}_${chapter.number}`
-    localStorage.setItem(draftKey, JSON.stringify({ title: editTitle, content: editorHtml }))
+    safeSetItem(draftKey, JSON.stringify({ title: editTitle, content: editorHtml }))
     if (!editorHtml && !editTitle) return
     setSaveStatus('saving')
     const delayDebounceFn = setTimeout(async () => {
@@ -260,6 +261,24 @@ export function ChapterReader({
     return () => clearTimeout(delayDebounceFn)
   }, [editTitle, editorHtml, isEditing, story.slug, chapter.number])
 
+  const trySetItem = (key: string, value: string) => {
+    try {
+      localStorage.setItem(key, value)
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  // Nếu vẫn đầy: xóa lịch sử của các chương khác rồi thử lại
+  const safeSetItem = (key: string, value: string) => {
+    if (trySetItem(key, value)) return true
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith('history_') && k !== key)
+      .forEach((k) => localStorage.removeItem(k))
+    return trySetItem(key, value)
+  }
+
   const saveToHistory = (title: string, content: string) => {
     const historyKey = `history_${story.slug}_${chapter.number}`
     const wCount = countWords(content)
@@ -271,8 +290,11 @@ export function ChapterReader({
     if (currentHistory.length > 0 && currentHistory[0].content === content) return
     const newVersion = { timestamp: Date.now(), title, content, wordCount: wCount }
     const updatedHistory = [newVersion, ...currentHistory].slice(0, 15)
-    localStorage.setItem(historyKey, JSON.stringify(updatedHistory))
-    setHistory(updatedHistory)
+    // Bộ nhớ đầy thì bớt dần bản cũ, không để lỗi làm hỏng trình soạn thảo
+    let count = updatedHistory.length
+    while (count > 1 && !trySetItem(historyKey, JSON.stringify(updatedHistory.slice(0, count)))) count--
+    if (count === 1) safeSetItem(historyKey, JSON.stringify(updatedHistory.slice(0, 1)))
+    setHistory(updatedHistory.slice(0, count))
   }
 
   const startEditing = () => {
@@ -817,7 +839,7 @@ export function ChapterReader({
             "mx-auto w-full transition-all duration-300 relative border shadow-lg p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl animate-fade-in",
             containerWidth === 'xl' && "max-w-xl",
             containerWidth === '2xl' && "max-w-2xl",
-            containerWidth === '3xl' && "max-w-3xl",
+            containerWidth === '3xl' && "max-w-3xl lg:max-w-[52rem]",
             THEME_MAPPING[readerTheme]?.container,
             THEME_MAPPING[readerTheme]?.text
           )}
@@ -850,7 +872,7 @@ export function ChapterReader({
                     "gap-1.5",
                     isLam
                       ? "bg-[#F2F7FC] text-[#304B65] border-[#C5D8E9] hover:bg-[#669ACB] hover:text-white hover:border-[#669ACB] transition-colors"
-                      : "text-amber-800 dark:text-[#C5A0C7] border-amber-800/30"
+                      : "text-amber-800 dark:text-[#B5A5F5] border-amber-800/30"
                   )}
                 >
                   <Edit className="size-4" /> Sửa chương này
@@ -941,13 +963,12 @@ export function ChapterReader({
                     <button
                       onClick={() => handleOpenParaComment(i, rawText)}
                       className={cn(
-                        "transition-all duration-200 flex items-center justify-center border shrink-0 rounded-full p-1 shadow-sm active:scale-90 w-10 h-8 absolute right-0 top-1/2 -translate-y-1/2 select-none",
-                        count > 0 ? "opacity-95 hover:opacity-100" : "opacity-45 hover:opacity-100",
-                        KLEIN_BTN_THEME[readerTheme] || "bg-[#F4EEE6] border-[#E5D8C8] hover:bg-[#EADBCE] text-[#5C3D2E]"
+                        "transition-all duration-200 flex items-center justify-center shrink-0 bg-transparent border-0 p-0 active:scale-90 w-10 h-8 absolute right-0 top-1/2 -translate-y-1/2 select-none",
+                        count > 0 ? "opacity-95 hover:opacity-100" : "opacity-90 hover:opacity-100"
                       )}
                       title={`Xem ${count} bình luận`}
                     >
-                      <img src="/klein.png" alt="Bình luận" className="w-7 h-5 object-contain dark:brightness-125 dark:drop-shadow-[0_0_3px_rgba(255,255,255,0.4)]" />
+                      <PixelCommentIcon dark={readerTheme === 'dark'} />
                       {count > 0 && (
                         <span className={cn("absolute -top-1.5 -right-1.5 text-[8px] font-bold h-4 w-4 rounded-full flex items-center justify-center border shadow-sm animate-fade-in scale-90 select-none", THEME_MAPPING[readerTheme]?.badge || "bg-[#8B5E3C] text-white")}>
                           {count}
