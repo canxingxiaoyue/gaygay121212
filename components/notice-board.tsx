@@ -157,7 +157,7 @@ export function NoticeBoard() {
           </li>
           <li className="kn-rule">
             <p>
-              Sau khi mình edit xong bộ nào thì sẽ pack EPUB của bộ đó. Nếu ai có nhu cầu có thể ib cho mình, các bạn tự pack mình cũng ô kê nhưng mình sẽ không chịu trách nhiệm cho nội dung trong file các bạn tự pack.
+              Nếu ai có nhu cầu muốn đọc ebook thì có thể ib cho mình nhé<div className="kn-rule-divider" />
             </p>
           </li>
           <li className="kn-rule">
