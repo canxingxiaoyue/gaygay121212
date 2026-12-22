@@ -152,12 +152,7 @@ export function NoticeBoard() {
           </li>
           <li className="kn-rule">
             <p>
-              <strong className="kn-key">Không reup, chuyển ver</strong> truyện và fanfic mình làm.
-            </p>
-          </li>
-          <li className="kn-rule">
-            <p>
-              Nếu ai có nhu cầu muốn đọc ebook thì có thể ib cho mình nhé<div className="kn-rule-divider" />
+              Nghiêm cấm việc <strong className="kn-key">reup, chuyển ver</strong> truyện cũng như fanfic mình làm, sử dụng bản edit của mình để làm audio. Còn nếu ai có nhu cầu muốn đọc ebook vì mục đích cá nhân thì có thể ib cho mình nhé.
             </p>
           </li>
           <li className="kn-rule">
