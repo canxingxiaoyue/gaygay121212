@@ -786,6 +786,36 @@ export function ChapterReader({
     return chapter.content
   }, [chapter.content])
 
+  // Chỉ vẽ lại danh sách đoạn khi nội dung, số bình luận hoặc giao diện đổi (không vẽ lại khi gõ bình luận)
+  const paragraphList = useMemo(() => parsedParagraphs.map((p, i) => {
+                const isHtml = p.trim().startsWith('<') || p.includes('<' + '/') || p.includes('<img')
+                const rawText = p.replace(/<\/?[^>]+(>|$)/g, "").trim()
+                const count = paraCommentCounts[i] || 0
+
+                return (
+                  <div key={i} className="relative group/para py-1 pr-11 md:pr-14 w-full">
+                    <div className="animate-fade-in w-full text-left">
+                      {isHtml ? <div dangerouslySetInnerHTML={{ __html: p }} className="text-pretty break-words" /> : <p className="text-pretty break-words">{p}</p>}
+                    </div>
+                    <button
+                      onClick={() => handleOpenParaComment(i, rawText)}
+                      className={cn(
+                        "transition-all duration-200 flex items-center justify-center shrink-0 bg-transparent border-0 p-0 active:scale-90 w-10 h-8 absolute right-0 top-1/2 -translate-y-1/2 select-none",
+                        count > 0 ? "opacity-95 hover:opacity-100" : "opacity-90 hover:opacity-100"
+                      )}
+                      title={`Xem ${count} bình luận`}
+                    >
+                      <PixelCommentIcon dark={readerTheme === 'dark'} />
+                      {count > 0 && (
+                        <span className={cn("absolute -top-1.5 -right-1.5 text-[8px] font-bold h-4 w-4 rounded-full flex items-center justify-center border shadow-sm animate-fade-in scale-90 select-none", THEME_MAPPING[readerTheme]?.badge || "bg-[#8B5E3C] text-white")}>
+                          {count}
+                        </span>
+                      )}
+                    </button>
+                  </div>
+                )
+              }), [parsedParagraphs, paraCommentCounts, readerTheme, story.slug, chapter.number])
+
   return (
     <div className="relative">
       {/* 🌟 LỚP 1: NỀN TOÀN TRANG XANH LAM PASTEL (#DCEAF6) CHO MÈO LAM (CHỐNG SÓT NỀN KEM 2 BÊN) */}
@@ -950,34 +980,7 @@ export function ChapterReader({
               )}
               style={{ fontSize, fontFamily: FONT_MAPPING[fontFamily] || "inherit" }}
             >
-              {parsedParagraphs.map((p, i) => {
-                const isHtml = p.trim().startsWith('<') || p.includes('<' + '/') || p.includes('<img')
-                const rawText = p.replace(/<\/?[^>]+(>|$)/g, "").trim()
-                const count = paraCommentCounts[i] || 0
-
-                return (
-                  <div key={i} className="relative group/para py-1 pr-11 md:pr-14 w-full">
-                    <div className="animate-fade-in w-full text-left">
-                      {isHtml ? <div dangerouslySetInnerHTML={{ __html: p }} className="text-pretty break-words" /> : <p className="text-pretty break-words">{p}</p>}
-                    </div>
-                    <button
-                      onClick={() => handleOpenParaComment(i, rawText)}
-                      className={cn(
-                        "transition-all duration-200 flex items-center justify-center shrink-0 bg-transparent border-0 p-0 active:scale-90 w-10 h-8 absolute right-0 top-1/2 -translate-y-1/2 select-none",
-                        count > 0 ? "opacity-95 hover:opacity-100" : "opacity-90 hover:opacity-100"
-                      )}
-                      title={`Xem ${count} bình luận`}
-                    >
-                      <PixelCommentIcon dark={readerTheme === 'dark'} />
-                      {count > 0 && (
-                        <span className={cn("absolute -top-1.5 -right-1.5 text-[8px] font-bold h-4 w-4 rounded-full flex items-center justify-center border shadow-sm animate-fade-in scale-90 select-none", THEME_MAPPING[readerTheme]?.badge || "bg-[#8B5E3C] text-white")}>
-                          {count}
-                        </span>
-                      )}
-                    </button>
-                  </div>
-                )
-              })}
+              {paragraphList}
             </div>
           )}
 
