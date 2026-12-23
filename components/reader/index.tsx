@@ -791,11 +791,15 @@ export function ChapterReader({
                 const isHtml = p.trim().startsWith('<') || p.includes('<' + '/') || p.includes('<img')
                 const rawText = p.replace(/<\/?[^>]+(>|$)/g, "").trim()
                 const count = paraCommentCounts[i] || 0
+                // Đoạn chú thích: bắt đầu bằng (*), (**)... -> in nghiêng và làm nhạt chữ
+                const isFootnote = /^\(\s*\*+\s*\)/.test(rawText.replace(/&nbsp;/g, ' ').trim())
 
                 return (
                   <div key={i} className="relative group/para py-1 pr-11 md:pr-14 w-full">
                     <div className="animate-fade-in w-full text-left">
+                      <div className={cn(isFootnote && "italic opacity-60 [&_*]:!italic")}>
                       {isHtml ? <div dangerouslySetInnerHTML={{ __html: p }} className="text-pretty break-words" /> : <p className="text-pretty break-words">{p}</p>}
+                      </div>
                     </div>
                     <button
                       onClick={() => handleOpenParaComment(i, rawText)}
