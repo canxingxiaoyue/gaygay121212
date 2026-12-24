@@ -1023,3 +1023,184 @@ html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after {
   #anaxa-heart,
   html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after { animation: none; }
 }
+
+/* ---------- Khung lời nhắn: sổ lò xo (components/chat-board.tsx) ----------
+   Baby blue × cream. Muốn đổi màu chỉ cần sửa các biến dưới đây. */
+.cb-book {
+  --cb-edge: #a8d3e8;
+  --cb-stitch: #c5e2ef;
+  --cb-paper: #fff9ef;
+  --cb-grid: #f0ebdd;
+  --cb-deco: #a8cfe5;
+  --cb-accent: #79b6d8;
+  --cb-bubble: #f5fafc;
+  --cb-ink: #536b85;
+  --cb-field: #fffefa;
+  --cb-bow: #cbe3f1;
+  --cb-cat: #fffdf8;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: clamp(27rem, 70vh, 32rem);
+  margin-top: 34px; /* chừa chỗ cho lò xo, nơ, mèo nhô lên */
+  padding: 14px;
+  border: 2.5px solid var(--cb-edge);
+  border-radius: 32px;
+  background: var(--cb-paper);
+  box-shadow: 0 0 0 6px rgb(197 226 239 / 0.55), 0 10px 22px rgb(83 107 133 / 0.14);
+  color: var(--cb-ink);
+}
+.dark .cb-book {
+  --cb-edge: #526fa8;
+  --cb-stitch: #3d5488;
+  --cb-paper: #17264a;
+  --cb-grid: #223360;
+  --cb-deco: #8fb4e6;
+  --cb-accent: #4f86b8;
+  --cb-bubble: #1d2d55;
+  --cb-ink: #c9d6f0;
+  --cb-field: #111b3a;
+  --cb-bow: #5d7fb5;
+  --cb-cat: #e8eefc;
+  box-shadow: 0 0 0 6px #1d2d55, 0 14px 34px rgb(3 8 24 / 0.55);
+}
+/* đường chỉ may bên trong */
+.cb-book::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dashed var(--cb-stitch);
+  border-radius: 25px;
+  pointer-events: none;
+}
+.cb-page {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  margin: 0 3px;
+  padding: 24px 0 36px; /* đáy chừa chỗ cho bé mèo, không che bình luận */
+  background:
+    linear-gradient(var(--cb-grid) 1px, transparent 1px) 0 0 / 100% 22px,
+    linear-gradient(90deg, var(--cb-grid) 1px, transparent 1px) 0 0 / 22px 100%;
+}
+/* thông báo khi chưa có tin: nằm giữa trang */
+.cb-page > div > p.italic:only-child {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  font-size: 15.5px;
+  font-style: normal;
+}
+
+/* chữ và bong bóng */
+.cb-book article :is(p, time, button, p > span) { color: var(--cb-ink); }
+.cb-book article p b { color: #2f86bd; }
+.dark .cb-book article p b { color: #83cfff; }
+.cb-book article button:hover { color: var(--cb-accent); }
+.cb-book article [class*='bg-[#6f9884]'],
+.cb-book article [class*='bg-[#79b6d8]'] { background: var(--cb-accent); color: #fff; }
+.cb-book [class*='rounded-tl-sm'] { border-color: var(--cb-stitch); background: var(--cb-bubble); }
+.cb-book [class*='border-l'] { border-color: var(--cb-deco); }
+
+/* khu nhập */
+.cb-foot {
+  position: relative;
+  margin: 0 3px 3px;
+  border-radius: 0 0 20px 20px;
+  background: var(--cb-paper);
+}
+/* đường ngăn bo tròn hai đầu, cùng màu viền ngoài */
+.cb-foot::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 6px;
+  right: 6px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--cb-edge);
+}
+.cb-foot > div { align-items: center; }
+.cb-book input:not([type='checkbox']) { border-color: var(--cb-stitch); background: var(--cb-field); color: var(--cb-ink); }
+.cb-book input:focus { --tw-ring-color: var(--cb-accent); }
+.cb-book input[type='checkbox'] { width: 14px; height: 14px; accent-color: var(--cb-accent); }
+.cb-book form button:not([type='submit']) { color: #4f8fb8; }
+.dark .cb-book form button:not([type='submit']) { color: #8fc8f5; }
+.cb-foot button[type='submit'] { background: var(--cb-accent); color: #fff; }
+.cb-foot button[type='submit']:disabled { opacity: 0.85; }
+.cb-foot button[type='submit'] svg { stroke-width: 2.4; }
+
+/* trang trí */
+.cb-rings {
+  position: absolute;
+  top: -12px;
+  left: 82px;
+  right: 92px;
+  display: flex;
+  justify-content: space-between;
+}
+.cb-rings span {
+  position: relative;
+  flex: 0 0 11px;
+  height: 23px;
+  border: 3px solid var(--cb-edge);
+  border-radius: 999px;
+  background: var(--cb-paper);
+}
+/* lỗ xỏ lò xo dưới mỗi vòng */
+.cb-rings span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cb-stitch);
+  transform: translateX(-50%);
+  z-index: -1;
+}
+.cb-bow { position: absolute; z-index: 2; top: -16px; left: -4px; width: 56px; }
+.cb-bow g { fill: var(--cb-bow); stroke: var(--cb-accent); }
+/* hai chân đè lên mép sổ: tâm bàn chân trùng với đường viền */
+.cb-cat-top { position: absolute; z-index: 2; top: -32px; right: 18px; width: 56px; }
+.cb-cat-bottom { position: absolute; z-index: 2; margin: 0 !important; /* bỏ lề do space-y của form */ bottom: calc(100% - 7px); left: 14px; width: 55px; }
+.cb-book svg [fill='#fffdfa'] { fill: var(--cb-cat); stroke: var(--cb-accent); }
+.cb-spark { position: absolute; pointer-events: none; font-size: 14px; line-height: 1; color: var(--cb-deco); }
+
+/* Bảng màu riêng cho chế độ Tối (chỉ đổi màu, không đổi kích thước/vị trí) */
+.dark .cb-book {
+  --cb-edge: #719ccb;
+  --cb-stitch: rgb(168 211 232 / 0.5);
+  --cb-paper: #17294b;
+  --cb-grid: #263b5c;
+  --cb-deco: #a8d3e8;
+  --cb-accent: #78aed2;
+  --cb-bubble: #203657;
+  --cb-ink: #dce9f7;
+  --cb-ink-soft: #a8bbd2;
+  --cb-field: #142440;
+  --cb-bow: #8fc0e0;
+  --cb-cat: #f4f9ff;
+  box-shadow: 0 0 10px rgb(113 156 203 / 0.35), 0 14px 30px rgb(3 8 24 / 0.5);
+}
+.dark .cb-book article time,
+.dark .cb-book article button,
+.dark .cb-book article p > span:not(:first-child),
+.dark .cb-foot label,
+.dark .cb-foot > div > span,
+.dark .cb-page > div > p,
+.dark .cb-page > div button { color: var(--cb-ink-soft); }
+.dark .cb-book article p > span[class*='bg-[#79b6d8]'] { color: #fff; }
+.dark .cb-book [class*='rounded-tl-sm'] { border-color: rgb(168 211 232 / 0.18); }
+.dark .cb-book input::placeholder { color: var(--cb-ink-soft); opacity: 1; }
+.dark .cb-book form button:not([type='submit']),
+.dark .cb-foot form button:not([type='submit']) { color: var(--cb-deco); }
+.dark .cb-foot button[type='submit'] { background: var(--cb-accent); color: #fff; }
+/* nơ và nét viền mèo rõ hơn trên nền tối */
+.dark .cb-bow g { fill: #a8d3e8; stroke: #5f95c2; }
+.dark .cb-book svg [fill='#fffdfa'] { stroke: #78aed2; stroke-width: 3; }

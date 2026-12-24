@@ -222,7 +222,11 @@ export function NotificationBell() {
                                   )}
                                   {notif.type === 'new_chapter' && ' vừa cập nhật thêm chương mới: '}
                                   {notif.type === 'new_story' && ' - Tác phẩm mới vừa ra mắt độc giả: '}
-                                  <span className="font-semibold text-amber-800 dark:text-[#B5A5F5]">Chương {notif.chapter_number}</span>.
+                                  {notif.type === 'CHAT_REPLY' && ' đã trả lời lời nhắn của bạn.'}
+                                  {notif.type === 'CHAT_NEW' && ' đã để lại lời nhắn trên trang chủ.'}
+                                  {!notif.type?.startsWith('CHAT_') && (
+                                    <><span className="font-semibold text-amber-800 dark:text-[#B5A5F5]">Chương {notif.chapter_number}</span>.</>
+                                  )}
                                 </p>
                                 {notif.preview_text && (
                                   <p className="text-[11px] text-stone-500 dark:text-[#A8B8D6] italic line-clamp-1 border-l-2 border-stone-200 dark:border-[#4A5FA8] pl-2">

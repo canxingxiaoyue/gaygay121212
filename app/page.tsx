@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Flame, Moon } from 'lucide-react'
+import { Flame } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { RibbonCarousel } from '@/components/ribbon-carousel'
 import { NoticeBoard } from '@/components/notice-board'
+import { ChatBoard } from '@/components/chat-board'
 import { getMergedStories } from '@/app/actions/admin'
 
 export default async function HomePage() {
@@ -84,45 +85,8 @@ export default async function HomePage() {
               {/* ---------------- CỘT PHẢI (4/12): SIDEBAR TIỆN ÍCH ---------------- */}
               <aside className="min-w-0 lg:col-span-4 flex flex-col gap-6 md:grid md:grid-cols-2 lg:flex">
                 
-                {/* WIDGET 1: GIỚI THIỆU CHỦ NHÀ (ẢNH NỀN MÂY SAO OLIVIA) */}
-                <div 
-                  className="mn-panel relative overflow-hidden rounded-[24px] shadow-sm p-6 sm:p-7 flex flex-col justify-center items-center text-center text-[#4a5a85] dark:text-[#E5EEFF] border border-[#cbebf0]/70"
-                  style={{
-                    backgroundImage: "url('https://i.postimg.cc/Sx9skCSj/Our-Little-Star-Olivia.png')",
-                    backgroundPosition: "center",
-                    backgroundSize: "cover",
-                    backgroundRepeat: "no-repeat",
-                    textShadow: "var(--widget-shadow)"
-                  }}
-                >
-                  <p className="text-xl m-0 select-none font-serif tracking-widest">☾ ⋆｡°✩ ☾</p>
-
-                  <p className="font-serif text-lg font-bold leading-snug mt-3 mb-0 text-[#314268] dark:text-[#E5EEFF]">
-                    Chào mọi người, tui là Fengyu~
-                  </p>
-
-                  <div className="mn-rule-line" aria-hidden="true">
-                    <Moon className="size-3.5" />
-                  </div>
-
-                  <p className="italic text-sm leading-relaxed m-0 text-[#3b4c73] dark:text-[#D6E2FA]">
-                    {"Các vợ muốn gọi tui là gì cũng được ฅ^>⩊<^ ฅ"}
-                  </p>
-
-                  <p className="text-sm leading-7 my-4 font-medium">
-                    Nơi này chủ yếu là truyện gay Trung tui edit,<br />
-                    thỉnh thoảng sẽ sìn thêm vài fanfic<br />
-                    của cp tui yêu nữa ✧
-                  </p>
-
-                  <p className="text-sm font-semibold my-1 text-[#2d3e64] dark:text-[#E5EEFF]">
-                    Cảm ơn các vợ đã ghé thăm ♡
-                  </p>
-
-                  <p className="text-xl m-0 select-none font-serif tracking-widest mt-2">
-                    ⋆｡°✩ ☾ ✩°｡⋆
-                  </p>
-                </div>
+                {/* WIDGET 1: LỜI NHẮN CHO CHỦ NHÀ (components/chat-board.tsx) */}
+                <ChatBoard />
 
                 {/* WIDGET 2: TRUYỆN ĐƯỢC ĐỌC NHIỀU NHẤT */}
                 <div 
