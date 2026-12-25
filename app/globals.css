@@ -1222,3 +1222,6 @@ html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after {
 .gx-clouds { animation: none; }
 .gx-stars-a,
 .gx-stars-b { will-change: auto; }
+
+/* lò xo nằm đè lên đường chỉ nét đứt */
+.cb-rings { z-index: 1; }
