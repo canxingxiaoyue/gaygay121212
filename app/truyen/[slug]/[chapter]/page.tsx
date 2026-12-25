@@ -9,7 +9,9 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { ChapterReader } from '@/components/reader'
 import { getStoryBySlug } from '@/app/actions/admin' // Chỉ đọc đúng 1 truyện
+import { readGuestId } from '@/app/voter-id'
 import { incrementViews } from '@/app/actions/views'
+import { getChapterStats, incrementChapterViews } from '@/lib/chapter-stats'
 
 // Ép trang này luôn ở chế độ Dynamic để đọc dữ liệu PostgreSQL mới nhất, 
 // tránh tuyệt đối lỗi cache/404 khi admin đăng truyện/chương mới bằng file.
@@ -84,7 +86,10 @@ export default async function ChapterPage({
 
   // 6. Tăng lượt xem thực tế (CHỈ KHI ĐÃ LỌT QUA ĐƯỢC BỨC TƯỜNG BẢO MẬT MỚI TÍNH VIEW)
   // Chạy sau khi đã trả trang cho người đọc -> không làm chậm việc mở chương
-  after(() => incrementViews(slug))
+  after(() => Promise.all([incrementViews(slug), incrementChapterViews(slug, chapterNum)]))
+
+  const chapterStats = await getChapterStats(slug, chapterNum, userId ?? (await readGuestId()))
+  chapterStats.views += 1 // tính luôn lượt đọc hiện tại (được ghi sau khi trả trang)
 
   let dbResult: any = null // <-- KHAI BÁO RỘNG BIẾN DB_RESULT Ở ĐÂY ĐỂ TRÁNH LỖI BLOCK-SCOPE
   let paragraphArray: string[] = []
@@ -147,7 +152,7 @@ export default async function ChapterPage({
       <SiteHeader />
       <main className="flex-1 px-4 py-8">
         {/* Truyền thêm prop isAdmin lấy trực tiếp từ Server xuống và object truyện đã gộp tiêu đề */}
-        <ChapterReader story={storyWithMergedChapters as any} chapter={chapterWithContent as any} isAdmin={!!isAdmin} />
+        <ChapterReader story={storyWithMergedChapters as any} chapter={chapterWithContent as any} isAdmin={!!isAdmin} chapterStats={chapterStats} />
       </main>
       <SiteFooter />
     </div>

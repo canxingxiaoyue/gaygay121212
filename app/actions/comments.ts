@@ -2,6 +2,8 @@
 
 import { sql } from '@vercel/postgres'
 import { auth } from '@clerk/nextjs/server'
+import { ensureGuestId, readGuestId } from '@/app/voter-id'
+import { allowPost } from '@/lib/rate-limit'
 
 // 🛠 ĐẢM BẢO BẢNG comments ĐÚNG SCHEMA (chạy 1 lần / mỗi instance server)
 // Bảng cũ trên Database có thể còn cột `story_id` NOT NULL (từ phiên bản trước),
@@ -78,10 +80,29 @@ export async function addComment(
   parentId?: number
 ) {
   try {
+    const text = String(content || '').trim()
+    if (!text) return { success: false, error: 'Bạn chưa viết gì cả.' }
+
+    // Mã người gửi lấy từ máy chủ, không tin dữ liệu trình duyệt gửi lên
+    const { userId: authId } = await auth()
+    const ownerId = authId ?? (await ensureGuestId())
+    const name = String(userName || '').trim().slice(0, 30) || 'Ẩn danh'
+    if (!authId && /feng\s*yu|admin/i.test(name)) {
+      return { success: false, error: 'Tên này dành cho chủ nhà rồi nè.' }
+    }
+    if (!authId && text.length > 2000) return { success: false, error: 'Bình luận tối đa 2000 ký tự.' }
+    const avatar = authId ? userAvatar : ''
+
+    // Điểm sao chỉ nhận số nguyên 1–5
+    const stars = Math.min(5, Math.max(1, Math.round(Number(rating) || 5)))
+    if (!(await allowPost(authId, ownerId, 'comment'))) {
+      return { success: false, error: 'Bạn gửi nhanh quá, chờ một phút rồi thử lại nhé!' }
+    }
+
     await ensureCommentsTable()
     const res = await sql`
       INSERT INTO comments (story_slug, user_id, user_name, user_avatar, content, rating, parent_id)
-      VALUES (${storySlug}, ${userId}, ${userName}, ${userAvatar}, ${content}, ${rating}, ${parentId || null})
+      VALUES (${storySlug}, ${ownerId}, ${name}, ${avatar}, ${text}, ${stars}, ${parentId || null})
       RETURNING *
     `
     return { success: true, comment: res.rows[0] }
@@ -120,12 +141,16 @@ export async function deleteComment(commentId: number) {
 
 // 4. ACTION: BẤM BẬT/TẮT THẢ STICKER KLEIN CHO BÌNH LUẬN
 export async function toggleCommentReaction(commentId: number, stickerId: string) {
-  const { userId } = await auth()
-  if (!userId) {
-    return { success: false, error: 'Bạn cần đăng nhập để thả dấu chân!' }
-  }
+  const { userId: authId } = await auth()
 
   try {
+    // Khách cũng thả được: nhận diện bằng cookie, giới hạn tần suất như bình luận
+    const userId = authId ?? (await ensureGuestId())
+    if (!/^[a-z0-9_]{1,40}$/.test(stickerId)) return { success: false, error: 'Sticker không hợp lệ.' }
+    if (!(await allowPost(authId, userId, 'reaction'))) {
+      return { success: false, error: 'Bạn thả nhanh quá, chờ một phút nhé!' }
+    }
+
     await sql`
       CREATE TABLE IF NOT EXISTS comment_reactions (
         id SERIAL PRIMARY KEY,
@@ -184,7 +209,7 @@ export async function getCommentReactions(commentIds: number[]) {
        FROM comment_reactions 
        WHERE comment_id IN (${safeIds.join(',')})
        GROUP BY comment_id, sticker_id`,
-      [userId || '']
+      [userId || (await readGuestId()) || '']
     )
 
     const reactionsMap: Record<number, Record<string, { count: number; userReacted: boolean }>> = {}
@@ -220,7 +245,7 @@ export async function getStoryRating(storySlug: string) {
       return { average: 5.0, count: 0 }
     }
 
-    const totalSum = res.rows.reduce((sum, row) => sum + (Number(row.rating) || 5), 0)
+    const totalSum = res.rows.reduce((sum, row) => sum + Math.min(5, Math.max(1, Number(row.rating) || 5)), 0)
     const count = res.rows.length
     const average = Number((totalSum / count).toFixed(1))
 

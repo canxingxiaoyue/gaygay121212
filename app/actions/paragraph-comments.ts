@@ -1,6 +1,9 @@
 'use server'
 
 import { sql } from '@vercel/postgres'
+import { auth } from '@clerk/nextjs/server'
+import { ensureGuestId, readGuestId } from '@/app/voter-id'
+import { allowPost } from '@/lib/rate-limit'
 import { revalidatePath } from 'next/cache' // 🌟 BỔ SUNG: Dùng để ép Next.js xóa cache mượt mà
 
 /**
@@ -22,6 +25,28 @@ export async function getParagraphComments(storySlug: string, chapterNum: number
   }
 }
 
+// Nội dung của khách: chữ tối đa 2000 ký tự, ảnh chỉ nhận ảnh đã tải lên web này
+function checkGuestContent(content: string) {
+  const [text, image, ...extra] = content.split(' ||IMAGE_URL||:')
+  if (text.length > 2100) return 'Bình luận tối đa 2000 ký tự.'
+  if (image === undefined) return null
+  const ok = extra.length === 0 && image.length <= 4_300_000 && (
+    /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/comment-images\/[\w.-]+$/i.test(image) ||
+    /^data:image\/(jpeg|png|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(image)
+  )
+  return ok ? null : 'Ảnh đính kèm không hợp lệ.'
+}
+
+// Số thứ tự của khách, cấp một lần theo mã khách
+async function getGuestNumber(guestId: string): Promise<number> {
+  await sql`CREATE TABLE IF NOT EXISTS guest_numbers (number SERIAL PRIMARY KEY, guest_id TEXT NOT NULL UNIQUE)`
+  const found = await sql`SELECT number FROM guest_numbers WHERE guest_id = ${guestId}`
+  if (found.rows.length > 0) return found.rows[0].number
+  await sql`INSERT INTO guest_numbers (guest_id) VALUES (${guestId}) ON CONFLICT (guest_id) DO NOTHING`
+  const { rows } = await sql`SELECT number FROM guest_numbers WHERE guest_id = ${guestId}`
+  return rows[0].number
+}
+
 /**
  * GỬI BÌNH LUẬN / THẢ CẢM XÚC VÀO ĐOẠN VĂN (TỰ ĐỘNG GỬI THÔNG BÁO CHO ĐỘC GIẢ VÀ ADMIN)
  */
@@ -33,11 +58,30 @@ export async function addParagraphComment(
   content: string,
   reaction?: string
 ) {
-  if (!senderName.trim() || !content.trim()) {
+  if (!content.trim()) {
     return { success: false, error: "Vui lòng nhập đầy đủ!" }
   }
 
   try {
+    // Mã người gửi lấy từ máy chủ; khách được để trống tên -> "Ẩn danh"
+    const { userId } = await auth()
+    const [rawName = '', rest = ''] = String(senderName || '').split(' ||USER_ID||:')
+    let name = rawName.split(' ||')[0].trim().slice(0, 30)
+    if (!userId && /feng\s*yu|admin/i.test(name)) {
+      return { success: false, error: 'Tên này dành cho chủ nhà rồi nè.' }
+    }
+    const ownerId = userId ?? (await ensureGuestId())
+    // Khách để trống tên -> "Mèo nhỏ N" (mỗi trình duyệt giữ nguyên một số)
+    if (!name) name = userId ? 'Độc giả' : `Mèo nhỏ ${await getGuestNumber(ownerId)}`
+    const avatar = userId ? rest.split(' ||AVATAR_URL||:')[1] || '' : ''
+    const invalid = userId ? null : checkGuestContent(content)
+    if (invalid) return { success: false, error: invalid }
+    const kind = content === '||DISCORD_REACTION||' ? 'reaction' : 'comment'
+    if (!(await allowPost(userId, ownerId, kind))) {
+      return { success: false, error: 'Bạn gửi nhanh quá, chờ một phút rồi thử lại nhé!' }
+    }
+    senderName = `${name} ||USER_ID||:${ownerId} ||AVATAR_URL||:${avatar}`
+
     // 1. LƯU BÌNH LUẬN VÀO DATABASE NHƯ BÌNH THƯỜNG
     await sql`
       INSERT INTO paragraph_comments (story_slug, chapter_number, paragraph_index, sender_name, content, reaction, created_at)
@@ -81,7 +125,7 @@ export async function addParagraphComment(
     }
 
     // A. BẮN THÔNG BÁO CHO ĐỘC GIẢ BỊ PHẢN HỒI (Tránh tự thông báo cho chính mình)
-    if (parentUserId && parentUserId !== actorId) {
+    if (parentUserId && parentUserId !== actorId && !parentUserId.startsWith('guest:')) {
       await sql`
         INSERT INTO notifications (recipient_id, sender_name, sender_avatar, type, story_slug, chapter_number, preview_text, created_at)
         VALUES (${parentUserId}, ${actorName}, ${actorAvatar}, 'REPLY', ${storySlug}, ${chapterNum}, ${cleanText}, NOW())
@@ -103,10 +147,33 @@ export async function addParagraphComment(
 }
 
 /**
+ * KIỂM TRA QUYỀN: người gửi lấy từ máy chủ (tài khoản hoặc cookie khách), không tin trình duyệt
+ */
+async function getCommentPermission(commentId: number) {
+  const { userId } = await auth()
+  const requesterId = userId ?? (await readGuestId())
+  const { rows } = await sql`SELECT sender_name FROM paragraph_comments WHERE id = ${commentId} LIMIT 1`
+  if (rows.length === 0) return null
+
+  const rest = String(rows[0].sender_name || '').split(' ||USER_ID||:')[1] || ''
+  const authorId = rest.split(' ||AVATAR_URL||:')[0].trim()
+  return {
+    isOwner: !!requesterId && requesterId === authorId,
+    isAdmin: !!userId && userId === process.env.NEXT_PUBLIC_ADMIN_ID,
+  }
+}
+
+/**
  * XÓA BÌNH LUẬN ĐOẠN VĂN
  */
 export async function deleteParagraphComment(commentId: number) {
   try {
+    const perm = await getCommentPermission(commentId)
+    if (!perm) return { success: false, error: 'Không tìm thấy bình luận!' }
+    if (!perm.isOwner && !perm.isAdmin) {
+      return { success: false, error: 'Bạn không có quyền xóa bình luận này!' }
+    }
+
     // 1. Xóa bình luận gốc được chọn
     await sql`DELETE FROM paragraph_comments WHERE id = ${commentId}`
 
@@ -126,6 +193,16 @@ export async function deleteParagraphComment(commentId: number) {
  */
 export async function updateParagraphComment(commentId: number, newContent: string) {
   try {
+    const perm = await getCommentPermission(commentId)
+    if (!perm) return { success: false, error: 'Không tìm thấy bình luận!' }
+    if (!perm.isOwner && !perm.isAdmin) {
+      return { success: false, error: 'Bạn không có quyền sửa bình luận này!' }
+    }
+    if (!String(newContent || '').trim()) return { success: false, error: 'Bạn chưa viết gì cả.' }
+
+    const invalid = perm.isAdmin || (await auth()).userId ? null : checkGuestContent(newContent)
+    if (invalid) return { success: false, error: invalid }
+
     await sql`UPDATE paragraph_comments SET content = ${newContent} WHERE id = ${commentId}`
     revalidatePath('/', 'layout') // Ép làm mới giao diện
     return { success: true }
@@ -170,4 +247,9 @@ export async function getChapterAllComments(storySlug: string, chapterNum: numbe
     console.error("Lỗi lấy toàn bộ bình luận chương:", error)
     return []
   }
+}
+
+/** Mã khách của trình duyệt này (bản băm), để giao diện hiện nút Sửa / Xóa đúng bình luận của họ */
+export async function getMyGuestId() {
+  return readGuestId()
 }

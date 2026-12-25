@@ -28,7 +28,7 @@ export default async function StoryDetailPage({
     auth().catch(() => ({ userId: null })),
     getStoryBySlug(slug), // 🌟 Dùng hàm chuyên biệt chỉ quét 1 truyện
     getStoryVolumes(slug),
-    getChapterTitles(slug).then((rows) => ({ rows })).catch(() => ({ rows: [] as any[] }))
+    getChapterTitles(slug).then((rows) => ({ rows })).catch(() => ({ rows: [] as any[] })),
   ])
 
   const userId = authObj?.userId
@@ -36,6 +36,7 @@ export default async function StoryDetailPage({
   const isAdmin = userId && userId === ADMIN_ID
 
   if (!story) notFound()
+
 
   // 🌟 KHÔNG ĐỢI DATABASE CỘNG LƯỢT XEM NỮA MÀ CHO CHẠY NGẦM BACKGROUND ĐỂ TRANG LOAD NGAY LẬP TỨC
   after(() => incrementViews(slug))

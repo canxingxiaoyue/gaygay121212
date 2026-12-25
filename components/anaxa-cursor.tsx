@@ -272,15 +272,23 @@ function overScrollbar(el: Element | null, x: number, y: number): boolean {
   return false
 }
 
+// Nhớ kết quả của phần tử vừa rê qua: chuột di chuyển trong cùng phần tử thì không phải dò lại cả cây DOM
+let cachedTarget: Element | null = null
+let cachedState: Resolved | null = null
+
 function resolveState(x: number, y: number): Resolved {
   const target = document.elementFromPoint(x, y)
   if (!target) return 'hide'
   if (overScrollbar(target, x, y)) return 'hide'
 
-  for (let n: Element | null = target; n; n = n.parentElement) {
-    const s = classifyNode(n)
-    if (s) return s
+  if (target !== cachedTarget) {
+    cachedTarget = target
+    cachedState = null
+    for (let n: Element | null = target; n && !cachedState; n = n.parentElement) {
+      cachedState = classifyNode(n)
+    }
   }
+  if (cachedState) return cachedState
   if (overSelectableText(target, x, y)) return 'text'
 
   // Trạng thái bận toàn trang (đặt bởi setAnaxaCursorBusy hoặc khi trang đang tải)
@@ -392,6 +400,8 @@ function start(): () => void {
     raf = 0
     if (!alive || !pointerSeen) return
     const r = resolveState(x, y)
+    // Trái tim cạnh con trỏ khi rê vào nút trong bảng lưu ý
+    wrap.classList.toggle('has-heart', !!cachedTarget?.closest('.kn-board .kn-pill'))
     if (r === 'hide') {
       hide()
       return
@@ -401,6 +411,11 @@ function start(): () => void {
   }
   const schedule = () => {
     if (!raf) raf = requestAnimationFrame(update)
+  }
+  // Nội dung / trạng thái có thể đã đổi: bỏ kết quả đã nhớ rồi kiểm tra lại
+  const refresh = () => {
+    cachedTarget = null
+    schedule()
   }
 
   const onMove = (e: PointerEvent | MouseEvent) => {
@@ -416,6 +431,7 @@ function start(): () => void {
     schedule()
   }
   const setPressed = (v: boolean) => {
+    refresh()
     if (pressed === v) return
     pressed = v
     inner.classList.toggle('is-pressed', v)
@@ -441,15 +457,15 @@ function start(): () => void {
   window.addEventListener('dragend', onUp, { passive: true, capture: true })
   window.addEventListener('blur', onUp)
   window.addEventListener('scroll', schedule, { passive: true, capture: true })
-  window.addEventListener('load', schedule)
+  window.addEventListener('load', refresh)
   document.documentElement.addEventListener('mouseleave', onLeave)
 
   // Trạng thái bận toàn trang thay đổi khi chuột đứng yên
-  const mo = new MutationObserver(schedule)
+  const mo = new MutationObserver(refresh)
   mo.observe(root, { attributes: true, attributeFilter: ['data-anaxa-busy'] })
   // Nội dung dưới con trỏ đổi khi chuột đứng yên (đổi trang, mở popup...): kiểm tra thưa
   const poll = window.setInterval(() => {
-    if (shown && !document.hidden) schedule()
+    if (shown && !document.hidden) refresh()
   }, 400)
 
   return () => {
@@ -467,7 +483,7 @@ function start(): () => void {
     window.removeEventListener('dragend', onUp, true)
     window.removeEventListener('blur', onUp)
     window.removeEventListener('scroll', schedule, true)
-    window.removeEventListener('load', schedule)
+    window.removeEventListener('load', refresh)
     document.documentElement.removeEventListener('mouseleave', onLeave)
     root.classList.remove('anaxa-cursor-on')
     wrap.remove()

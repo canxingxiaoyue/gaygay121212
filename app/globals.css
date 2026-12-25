@@ -1003,14 +1003,14 @@ body, header, [data-slot='card'], [data-slot='input'] {
   pointer-events: none;
 }
 #anaxa-heart.is-visible { display: block; }
-html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after {
+#anaxa-cursor.has-heart::after {
   content: '';
   position: absolute;
   left: 24px;
   top: -10px;
 }
 #anaxa-heart,
-html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after {
+#anaxa-cursor.has-heart::after {
   width: 18px;
   height: 18px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S3 15 3 8.8C3 5.9 5.2 4 7.6 4c1.9 0 3.5 1.1 4.4 2.8C12.9 5.1 14.5 4 16.4 4 18.8 4 21 5.9 21 8.8 21 15 12 21 12 21Z' fill='%237dd3fc' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -1021,7 +1021,7 @@ html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after {
 }
 @media (prefers-reduced-motion: reduce) {
   #anaxa-heart,
-  html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after { animation: none; }
+  #anaxa-cursor.has-heart::after { animation: none; }
 }
 
 /* ---------- Khung lời nhắn: sổ lò xo (components/chat-board.tsx) ----------
@@ -1225,3 +1225,40 @@ html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after {
 
 /* lò xo nằm đè lên đường chỉ nét đứt */
 .cb-rings { z-index: 1; }
+
+/* ---------- Sao nảy lên khi bình chọn (chỉ dùng transform + opacity cho nhẹ) ---------- */
+@keyframes star-bounce {
+  0% { transform: scale(1) rotate(0); }
+  35% { transform: scale(1.5) rotate(-18deg); }
+  65% { transform: scale(0.9) rotate(10deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.animate-star-bounce { animation: star-bounce 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+.star-burst { position: absolute; inset: 0; pointer-events: none; }
+.star-ring {
+  position: absolute; inset: -6px; border-radius: 999px; border: 2px solid currentColor;
+  animation: star-ring 0.45s ease-out both;
+}
+.star-particle {
+  position: absolute; top: 50%; left: 50%;
+  width: var(--s); height: var(--s); margin: calc(var(--s) / -2);
+  background: currentColor;
+  animation: star-particle 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.star-particle-dot { border-radius: 999px; }
+.star-particle-spark {
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+@keyframes star-ring {
+  0% { opacity: 0.6; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+@keyframes star-particle {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(-4px) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(0.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-star-bounce { animation: none; }
+  .star-burst { display: none; }
+}

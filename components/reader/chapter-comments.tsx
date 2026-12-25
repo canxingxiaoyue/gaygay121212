@@ -1,11 +1,13 @@
 'use client'
 
+import { SignInButton } from '@clerk/nextjs'
 import { Loader2, X, Image as ImageIcon, MessageSquare } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { PixelCommentIcon } from './pixel-comment-icon'
 import { EmojiPicker, renderEmojiText } from './emoji-picker'
+import { CommentReactions, useCommentReactions } from './comment-reactions'
 
 interface ChapterCommentsProps {
   chapterComments: any[]
@@ -31,6 +33,9 @@ interface ChapterCommentsProps {
   handleDeleteComment: (id: number) => void
   setEditingCommentId: (id: number | null) => void 
   isSignedIn: boolean
+  myId: string
+  guestName: string
+  setGuestName: (name: string) => void
   user: any
   isAdmin: boolean
   POPUP_THEME_MAPPING: any
@@ -65,6 +70,9 @@ export function ChapterComments({
   handleDeleteComment,
   setEditingCommentId, 
   isSignedIn,
+  myId,
+  guestName,
+  setGuestName,
   user,
   isAdmin,
   POPUP_THEME_MAPPING,
@@ -79,6 +87,10 @@ export function ChapterComments({
 }: ChapterCommentsProps) {
   const rootComments = chapterComments.filter(
     c => c.content && c.content !== '||DISCORD_REACTION||' && !c.content?.includes('||PARENT_ID||:')
+  )
+
+  const { reactions, toggle } = useCommentReactions(
+    chapterComments.filter(c => c.id > 0 && c.content !== '||DISCORD_REACTION||').map(c => c.id)
   )
 
   const getReplies = (parentId: number) => {
@@ -103,16 +115,28 @@ export function ChapterComments({
         <h3 className="font-serif font-bold text-lg">Bình luận chương ({rootComments.length})</h3>
       </div>
 
-      {!isSignedIn ? (
-        <div className="text-center py-4 bg-stone-50/50 dark:bg-[#111B3A]/20 rounded-2xl border border-dashed mb-6">
-          <p className="text-xs text-stone-500">Vui lòng đăng nhập để bình luận chương.</p>
-        </div>
-      ) : (
         <div className="space-y-2.5 mb-8">
+          {!isSignedIn && (
+            <div className="flex items-center gap-2">
+              <Input
+                value={guestName}
+                onChange={(e) => setGuestName(e.target.value)}
+                maxLength={30}
+                placeholder="Tên của bạn (để trống = Mèo nhỏ)"
+                aria-label="Tên hiển thị"
+                className={cn("h-8 flex-1 rounded-lg px-3 text-[11px] md:text-[11px] border", POPUP_THEME_MAPPING[readerTheme]?.input)}
+              />
+              <SignInButton mode="modal">
+                <Button type="button" variant="outline" className={cn("h-8 shrink-0 rounded-lg px-3 text-[11px] font-bold", POPUP_THEME_MAPPING[readerTheme]?.input)}>
+                  Đăng nhập
+                </Button>
+              </SignInButton>
+            </div>
+          )}
           {commentImgUrl && (
             <div className="relative inline-block mt-1">
-              <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-[#E5D8C8]">
-                <img src={commentImgUrl} alt="Preview" className="object-cover w-full h-full" />
+              <div className="relative w-fit rounded-xl overflow-hidden border border-[#E5D8C8]">
+                <img src={commentImgUrl} alt="Preview" className="block h-auto w-auto max-h-20 max-w-[160px]" />
               </div>
               <button onClick={() => setCommentImgUrl('')} className={cn("absolute -top-1.5 -right-1.5 rounded-full p-0.5 border shadow", POPUP_THEME_MAPPING[readerTheme]?.sendBtn)}>
                 <X className="size-2.5" />
@@ -151,7 +175,6 @@ export function ChapterComments({
             </Button>
           </div>
         </div>
-      )}
 
       <div className="space-y-4">
         {isLoading ? (
@@ -181,7 +204,7 @@ export function ChapterComments({
               return (
                 <div key={comm.id} className="flex gap-2.5 items-start text-xs border-b border-stone-150/50 dark:border-[#526FA8] pb-4">
                   {displayAvatar ? (
-                    <img src={displayAvatar} alt={rawName} className="size-8 rounded-full object-cover shrink-0 border border-stone-200 dark:border-[#4A5FA8] shadow-sm" />
+                    <img loading="lazy" decoding="async" src={displayAvatar} alt={rawName} className="size-8 rounded-full object-cover shrink-0 border border-stone-200 dark:border-[#4A5FA8] shadow-sm" />
                   ) : (
                     <div className={cn("flex h-8 w-8 items-center justify-center rounded-full font-bold shrink-0 text-xs border border-stone-200/20", POPUP_THEME_MAPPING[readerTheme]?.fallback)}>
                       {rawName.charAt(0).toUpperCase()}
@@ -218,8 +241,8 @@ export function ChapterComments({
                     )}
 
                     {imgPart && (
-                      <div className="relative mt-2 max-w-[150px] rounded-lg overflow-hidden border border-stone-200 dark:border-[#526FA8] shadow-sm cursor-zoom-in">
-                        <img src={imgPart} alt="Ảnh đính kèm" className="object-cover w-full max-h-32" onClick={() => window.open(imgPart, '_blank')} />
+                      <div className="relative mt-2 w-fit max-w-full rounded-lg overflow-hidden border border-stone-200 dark:border-[#526FA8] shadow-sm cursor-zoom-in">
+                        <img src={imgPart} alt="Ảnh đính kèm" className="block h-auto w-auto max-w-full sm:max-w-[240px] max-h-60" onClick={() => window.open(imgPart, '_blank')} />
                       </div>
                     )}
 
@@ -232,10 +255,9 @@ export function ChapterComments({
                         </>
                       ) : (
                         <>
-                          {isSignedIn && (
-                            <button onClick={() => handleReplyClick(comm.id, rawName)} className={cn("px-2 py-1 rounded-[6px] transition-all duration-200", POPUP_THEME_MAPPING[readerTheme]?.actionBtn)}>Phản hồi</button>
-                          )}
-                          {(isAdmin || (isSignedIn && user?.id === commentUserId)) && (
+                          <button onClick={() => handleReplyClick(comm.id, rawName)} className={cn("px-2 py-1 rounded-[6px] transition-all duration-200", POPUP_THEME_MAPPING[readerTheme]?.actionBtn)}>Phản hồi</button>
+                          <CommentReactions data={reactions[comm.id]} onToggle={(s) => toggle(comm.id, s)} buttonClassName={POPUP_THEME_MAPPING[readerTheme]?.actionBtn} theme={POPUP_THEME_MAPPING[readerTheme]} />
+                          {(isAdmin || (!!myId && myId === commentUserId)) && (
                             <>
                               <button onClick={() => handleStartCommentEdit(comm.id, textPart)} className={cn("px-2 py-1 rounded-[6px] transition-all duration-200", POPUP_THEME_MAPPING[readerTheme]?.actionBtn)}>Sửa</button>
                               <button onClick={() => handleDeleteComment(comm.id)} className={cn("px-2 py-1 rounded-[6px] transition-all duration-200", POPUP_THEME_MAPPING[readerTheme]?.actionBtn)}>Xóa</button>
@@ -283,7 +305,7 @@ export function ChapterComments({
                               return (
                                 <div key={reply.id} className="flex gap-2 items-start">
                                   {rDisplayAvatar ? (
-                                    <img src={rDisplayAvatar} alt={rRawName} className="size-6 rounded-full object-cover shrink-0 border" />
+                                    <img loading="lazy" decoding="async" src={rDisplayAvatar} alt={rRawName} className="size-6 rounded-full object-cover shrink-0 border" />
                                   ) : (
                                     <div className={cn("flex h-6 w-6 items-center justify-center rounded-full font-bold shrink-0 text-[10px]", POPUP_THEME_MAPPING[readerTheme]?.fallback)}>
                                       {rRawName.charAt(0).toUpperCase()}
@@ -322,10 +344,9 @@ export function ChapterComments({
                                         </>
                                       ) : (
                                         <>
-                                          {isSignedIn && (
-                                            <button onClick={() => handleReplyClick(reply.id, rRawName)} className={cn("px-2 py-1 rounded-[6px] transition-all duration-200", POPUP_THEME_MAPPING[readerTheme]?.actionBtn)}>Phản hồi</button>
-                                          )}
-                                          {(isAdmin || (isSignedIn && user?.id === rCommentUserId)) && (
+                                          <button onClick={() => handleReplyClick(reply.id, rRawName)} className={cn("px-2 py-1 rounded-[6px] transition-all duration-200", POPUP_THEME_MAPPING[readerTheme]?.actionBtn)}>Phản hồi</button>
+                                          <CommentReactions data={reactions[reply.id]} onToggle={(s) => toggle(reply.id, s)} buttonClassName={POPUP_THEME_MAPPING[readerTheme]?.actionBtn} theme={POPUP_THEME_MAPPING[readerTheme]} />
+                                          {(isAdmin || (!!myId && myId === rCommentUserId)) && (
                                             <>
                                               <button onClick={() => handleStartCommentEdit(reply.id, rTextPart)} className={cn("px-2 py-1 rounded-[6px] transition-all duration-200", POPUP_THEME_MAPPING[readerTheme]?.actionBtn)}>Sửa</button>
                                               <button onClick={() => handleDeleteComment(reply.id)} className={cn("px-2 py-1 rounded-[6px] transition-all duration-200", POPUP_THEME_MAPPING[readerTheme]?.actionBtn)}>Xóa</button>

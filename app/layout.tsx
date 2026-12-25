@@ -51,9 +51,11 @@ export default function RootLayout({
           {/* Tải tất cả font phụ MỘT LẦN ở root, không để trong component (tránh nháy font khi mount/unmount) */}
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Comfortaa:wght@400;600;700&family=Dancing+Script:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Lexend:wght@400;600;700&family=Literata:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Quicksand:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+          {/* Nạp font phụ bằng script để CSS của Google không chặn lần vẽ đầu tiên */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Comfortaa:wght@400;600;700&family=Dancing+Script:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Lexend:wght@400;600;700&family=Literata:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Quicksand:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap';document.head.appendChild(l)`,
+            }}
           />
           <script
             dangerouslySetInnerHTML={{

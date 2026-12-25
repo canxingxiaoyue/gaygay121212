@@ -62,10 +62,8 @@ export async function getStoryViews(storySlug: string) {
   if (!storySlug) return 0
 
   try {
-    // Ép thêm cột lúc đọc luôn để an toàn tuyệt đối 100%
-    try {
-      await sql`ALTER TABLE story_views ADD COLUMN IF NOT EXISTS views INT DEFAULT 0;`
-    } catch (_) {}
+    // Chỉ kiểm tra bảng/cột 1 lần mỗi tiến trình, không chạy ALTER TABLE mỗi lượt đọc
+    await ensureViewsSchema()
 
     const res = await sql`
       SELECT views FROM story_views WHERE story_slug = ${storySlug} LIMIT 1

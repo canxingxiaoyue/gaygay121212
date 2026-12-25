@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Trash2, Loader2, Star, User as UserIcon, MessageSquare, CornerDownRight, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { StickerPopup, popupPosition } from '@/components/reader/sticker-popup'
 
 // 🌟 DANH SÁCH TOÀN BỘ 19 STICKER MÈO KLEIN TRONG THƯ MỤC PUBLIC/STICKERS
 export const KLEIN_STICKERS = [
@@ -70,6 +71,8 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
   // STATE QUẢN LÝ TÍNH NĂNG THẢ STICKER KLEIN
   const [activePickerCommentId, setActivePickerCommentId] = useState<number | null>(null)
   const [reactions, setReactions] = useState<Record<number, Record<string, { count: number; userReacted: boolean }>>>({})
+
+  const [pickerPos, setPickerPos] = useState({ left: 8, top: 8 })
 
   // TỰ ĐỘNG NHẬN DIỆN QUYỀN ADMIN TRÊN CLIENT
   const isAdmin = !!(user?.id && user?.id === process.env.NEXT_PUBLIC_ADMIN_ID)
@@ -464,7 +467,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                     <div className="relative">
                       <button
                         type="button"
-                        onClick={() => setActivePickerCommentId(activePickerCommentId === comment.id ? null : comment.id)}
+                        onClick={(e) => { setPickerPos(popupPosition(e.currentTarget)); setActivePickerCommentId(comment.id) }}
                         className="hover:text-sky-700 dark:hover:text-[#83CFFF] transition-colors flex items-center gap-1 text-xs text-stone-500 dark:text-[#A8B8D6] font-semibold"
                       >
                         <span>🐾 Thả dấu chân</span>
@@ -472,34 +475,12 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
 
                       {/* POPUP BẢNG CHỌN 19 STICKER KLEIN NỔI LÊN TRÊN (bottom-full mb-2) */}
                       {activePickerCommentId === comment.id && (
-                        <div className="absolute left-0 bottom-full mb-2 z-[99999] w-[280px] sm:w-[330px] p-3.5 rounded-[22px] border-2 border-[#38bdf8] bg-[#f0f9ff] dark:bg-[#111B3A] shadow-[0_12px_35px_rgba(0,0,0,0.3)] animate-in fade-in zoom-in-95 duration-200 font-sans">
-                          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#e0f2fe] dark:border-[#526FA8]">
-                            <span className="text-[11px] font-extrabold text-[#0c4a6e] dark:text-[#83CFFF] uppercase tracking-wider flex items-center gap-1">
-                              <span>🐾</span> Thả dấu chân Mèo Klein
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setActivePickerCommentId(null)}
-                              className="text-stone-400 hover:text-stone-600 rounded-full p-0.5"
-                            >
-                              <X className="size-3.5" />
-                            </button>
-                          </div>
-
-                          <div className="grid grid-cols-5 gap-2 max-h-52 overflow-y-auto pr-1">
-                            {KLEIN_STICKERS.map((st) => (
-                              <button
-                                key={st.id}
-                                type="button"
-                                onClick={() => handleReactSticker(comment.id, st.id)}
-                                className="p-1.5 rounded-xl hover:bg-[#f0f9ff] dark:hover:bg-[#1D2D55] transition-all hover:scale-110 active:scale-90 flex flex-col items-center justify-center group"
-                                title={st.label}
-                              >
-                                <img src={st.url} alt={st.label} className="size-10 object-contain select-none" />
-                              </button>
-                            ))}
-                          </div>
-                        </div>
+                        <StickerPopup
+                          position={pickerPos}
+                          stickers={KLEIN_STICKERS}
+                          onPick={(id) => handleReactSticker(comment.id, id)}
+                          onClose={() => setActivePickerCommentId(null)}
+                        />
                       )}
                     </div>
 
@@ -523,7 +504,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                             )}
                             title={`${data.count} người đã thả dấu chân ${stickerObj.label}`}
                           >
-                            <img src={stickerObj.url} alt={stickerObj.label} className="size-4.5 object-contain" />
+                            <img loading="lazy" decoding="async" src={stickerObj.url} alt={stickerObj.label} className="size-4.5 object-contain" />
                             <span>{data.count}</span>
                           </button>
                         )
@@ -596,37 +577,19 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                             <div className="relative inline-block">
                               <button
                                 type="button"
-                                onClick={() => setActivePickerCommentId(activePickerCommentId === reply.id ? null : reply.id)}
+                                onClick={(e) => { setPickerPos(popupPosition(e.currentTarget)); setActivePickerCommentId(reply.id) }}
                                 className="hover:text-sky-700 dark:hover:text-[#83CFFF] transition-colors flex items-center gap-1 text-stone-500 dark:text-[#A8B8D6] font-semibold"
                               >
                                 <span>🐾 Thả dấu chân</span>
                               </button>
 
                               {activePickerCommentId === reply.id && (
-                                <div className="absolute left-0 bottom-full mb-2 z-[99999] w-[260px] sm:w-[300px] p-3.5 rounded-[22px] border-2 border-[#38bdf8] bg-[#f0f9ff] dark:bg-[#111B3A] shadow-[0_12px_35px_rgba(0,0,0,0.3)] animate-in fade-in zoom-in-95 duration-200 font-sans">
-                                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#e0f2fe] dark:border-[#526FA8]">
-                                    <span className="text-[11px] font-extrabold text-[#0c4a6e] dark:text-[#83CFFF] uppercase tracking-wider flex items-center gap-1">
-                                      <span>🐾</span> Thả dấu chân Mèo Klein
-                                    </span>
-                                    <button type="button" onClick={() => setActivePickerCommentId(null)} className="text-stone-400 hover:text-stone-600 rounded-full p-0.5">
-                                      <X className="size-3.5" />
-                                    </button>
-                                  </div>
-
-                                  <div className="grid grid-cols-5 gap-1.5 max-h-44 overflow-y-auto pr-1">
-                                    {KLEIN_STICKERS.map((st) => (
-                                      <button
-                                        key={st.id}
-                                        type="button"
-                                        onClick={() => handleReactSticker(reply.id, st.id)}
-                                        className="p-1 rounded-xl hover:bg-[#f0f9ff] dark:hover:bg-[#1D2D55] transition-all hover:scale-110 active:scale-90 flex items-center justify-center"
-                                        title={st.label}
-                                      >
-                                        <img src={st.url} alt={st.label} className="size-8 object-contain" />
-                                      </button>
-                                    ))}
-                                  </div>
-                                </div>
+                                <StickerPopup
+                                  position={pickerPos}
+                                  stickers={KLEIN_STICKERS}
+                                  onPick={(id) => handleReactSticker(reply.id, id)}
+                                  onClose={() => setActivePickerCommentId(null)}
+                                />
                               )}
                             </div>
                           )}
@@ -658,7 +621,7 @@ export function CommentSection({ storySlug }: { storySlug: string }) {
                                   )}
                                   title={`${data.count} người đã thả dấu chân ${stickerObj.label}`}
                                 >
-                                  <img src={stickerObj.url} alt={stickerObj.label} className="size-3.5 object-contain" />
+                                  <img loading="lazy" decoding="async" src={stickerObj.url} alt={stickerObj.label} className="size-3.5 object-contain" />
                                   <span>{data.count}</span>
                                 </button>
                               )

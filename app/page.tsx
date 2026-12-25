@@ -29,6 +29,7 @@ export default async function HomePage() {
                 alt="Cover Banner"
                 fill
                 priority
+                sizes="(max-width: 1024px) 100vw, 976px"
                 className="object-cover object-[65%_8%]"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/15 to-transparent" />
@@ -41,6 +42,7 @@ export default async function HomePage() {
                     src="/linkclick.png"
                     alt="Avatar"
                     fill
+                    sizes="72px"
                     className="object-cover"
                   />
                 </div>

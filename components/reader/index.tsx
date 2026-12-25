@@ -17,6 +17,7 @@ import { AdminEditor } from './admin-editor'
 import { ParagraphComments } from './paragraph-comments'
 import { PixelCommentIcon } from './pixel-comment-icon'
 import { ChapterComments } from './chapter-comments'
+import { ChapterStats, type ChapterStatsData } from './chapter-stats'
 
 import { updateChapterContent, uploadImage, uploadCommentImage } from '@/app/actions/admin'
 import { 
@@ -25,7 +26,8 @@ import {
   deleteParagraphComment, 
   updateParagraphComment, 
   getChapterParagraphCommentCounts, 
-  getChapterAllComments 
+  getChapterAllComments,
+  getMyGuestId 
 } from '@/app/actions/paragraph-comments'
 import { cn } from '@/lib/utils'
 
@@ -38,10 +40,12 @@ export function ChapterReader({
   story,
   chapter,
   isAdmin,
+  chapterStats,
 }: {
   story: Story
   chapter: Chapter
   isAdmin: boolean
+  chapterStats: ChapterStatsData
 }) {
   const { theme, setTheme } = useTheme()
   const { recordReading } = useApp()
@@ -103,6 +107,33 @@ export function ChapterReader({
   const [historyOpen, setHistoryOpen] = useState(false)
 
   const [paraCommentCounts, setParaCommentCounts] = useState<Record<number, number>>({})
+
+  // Khách: tên hiển thị (nhớ trên máy) và mã khách để sửa / xóa bình luận của mình
+  const [guestName, setGuestName] = useState('')
+  const [guestId, setGuestId] = useState('')
+  const myId: string = user?.id || guestId
+
+  useEffect(() => {
+    try { setGuestName(localStorage.getItem('reader-guest-name') || '') } catch {}
+    getMyGuestId().then((id) => setGuestId(id || '')).catch(() => {})
+  }, [])
+
+  const changeGuestName = (name: string) => {
+    setGuestName(name)
+    try { localStorage.setItem('reader-guest-name', name) } catch {}
+  }
+
+  // Cùng định dạng sender_name cho mọi bình luận; máy chủ tự gắn mã người gửi
+  const buildSenderName = () => {
+    if (!user) return guestName.trim()
+    const base = `${user.fullName || user.username || 'Độc giả'} ||USER_ID||:${user.id}`
+    return user.imageUrl ? `${base} ||AVATAR_URL||:${user.imageUrl}` : base
+  }
+
+  // Cookie khách được tạo ở lần gửi đầu tiên
+  const refreshGuestId = () => {
+    if (!user) getMyGuestId().then((id) => setGuestId(id || '')).catch(() => {})
+  }
 
   const [contextMenuVisible, setContextMenuVisible] = useState(false)
   const [contextMenuPosition, setContextMenuPosition] = useState({ top: 0, left: 0 })
@@ -497,9 +528,7 @@ export function ChapterReader({
   }
 
   const handleSendParaComment = async () => {
-    const finalName = user?.fullName || user?.username || 'Khách ẩn danh'
-    const senderAvatar = user?.imageUrl || ''
-    const dbSenderName = senderAvatar ? `${finalName} ||USER_ID||:${user?.id} ||AVATAR_URL||:${senderAvatar}` : `${finalName} ||USER_ID||:${user?.id}`
+    const dbSenderName = buildSenderName()
     const textToSend = commentText.trim()
     if (!textToSend && !commentImgUrl) { alert("Vui lòng nhập bình luận!"); return }
     setIsSending(true)
@@ -508,6 +537,7 @@ export function ChapterReader({
       const res = await addParagraphComment(story.slug, chapter.number, activeParaIndex, dbSenderName, dbContent)
       if (res.success) {
         setCommentText(''); setCommentImgUrl('')
+        refreshGuestId()
         const list = await getParagraphComments(story.slug, chapter.number, activeParaIndex)
         setParaComments(list); loadCommentCounts()
       } else alert("Lỗi gửi bình luận: " + res.error)
@@ -515,14 +545,11 @@ export function ChapterReader({
   }
 
   const handleSendChapterComment = async () => {
-    if (!isSignedIn || !user) { alert("Vui lòng đăng nhập!"); return }
     const textToSend = chapterCommentText.trim()
     if (!textToSend && !chapterCommentImgUrl) return
 
     setIsSending(true)
-    const dbSenderName = user.imageUrl 
-      ? `${user.fullName || user.username} ||USER_ID||:${user.id} ||AVATAR_URL||:${user.imageUrl}`
-      : `${user.fullName || user.username} ||USER_ID||:${user.id}`
+    const dbSenderName = buildSenderName()
 
     const dbContent = chapterCommentImgUrl ? `${textToSend} ||IMAGE_URL||:${chapterCommentImgUrl}` : textToSend
 
@@ -530,6 +557,7 @@ export function ChapterReader({
       const res = await addParagraphComment(story.slug, chapter.number, -1, dbSenderName, dbContent, undefined)
       if (res.success) {
         setChapterCommentText('')
+        refreshGuestId()
         setChapterCommentImgUrl('')
         loadChapterComments()
         loadCommentCounts()
@@ -579,20 +607,18 @@ export function ChapterReader({
   }
 
   const handleSendReplyGeneral = async (parentId: number, isChapterArea: boolean) => {
-    if (!isSignedIn || !user) { alert("Vui lòng đăng nhập để phản hồi bình luận!"); return }
     const currentReplyText = isChapterArea ? chapterReplyText : replyText
     const textToSend = currentReplyText.trim()
     if (!textToSend) return
 
     setIsSending(true)
-    const dbSenderName = user.imageUrl 
-      ? `${user.fullName || user.username} ||USER_ID||:${user.id} ||AVATAR_URL||:${user.imageUrl}`
-      : `${user.fullName || user.username} ||USER_ID||:${user.id}`
+    const dbSenderName = buildSenderName()
     const dbContent = `${textToSend} ||PARENT_ID||:${parentId}`
 
     try {
       const res = await addParagraphComment(story.slug, chapter.number, isChapterArea ? -1 : activeParaIndex, dbSenderName, dbContent, undefined)
       if (res.success) {
+        refreshGuestId()
         if (isChapterArea) {
           setChapterReplyText('')
           setChapterReplyingToId(null)
@@ -653,10 +679,6 @@ export function ChapterReader({
   }
 
   const handleStickerClick = async (stickerId: string) => {
-    if (!isSignedIn || !user) {
-      alert("Vui lòng đăng nhập!")
-      return
-    }
     const previousComments = [...paraComments]
     const isSelected = userReactions.includes(stickerId)
     let updatedComments = [...paraComments]
@@ -664,12 +686,12 @@ export function ChapterReader({
     if (isSelected) {
       updatedComments = updatedComments.filter(comm => {
         const idParts = (comm.sender_name || '').split(' ||USER_ID||:')
-        return !((idParts[1] || '').split(' ||AVATAR_URL||:')[0] === user.id && comm.reaction === stickerId)
+        return !((idParts[1] || '').split(' ||AVATAR_URL||:')[0].trim() === myId && !!myId && comm.reaction === stickerId)
       })
     } else {
       updatedComments.push({
         id: -Date.now(),
-        sender_name: `${user.fullName || user.username} ||USER_ID||:${user.id} ||AVATAR_URL||:${user.imageUrl}`,
+        sender_name: user ? buildSenderName() : ` ||USER_ID||:${myId}`,
         content: '||DISCORD_REACTION||',
         reaction: stickerId,
         created_at: new Date().toISOString()
@@ -680,7 +702,7 @@ export function ChapterReader({
     try {
       const existing = previousComments.find(comm => {
         const idParts = (comm.sender_name || '').split(' ||USER_ID||:')
-        return (idParts[1] || '').split(' ||AVATAR_URL||:')[0] === user.id && comm.reaction === stickerId
+        return (idParts[1] || '').split(' ||AVATAR_URL||:')[0].trim() === myId && !!myId && comm.reaction === stickerId
       })
       if (existing) {
         if (existing.id < 0) return
@@ -694,7 +716,7 @@ export function ChapterReader({
           loadCommentCounts() 
         }
       } else {
-        const dbSenderName = `${user.fullName || user.username} ||USER_ID||:${user.id} ||AVATAR_URL||:${user.imageUrl}`
+        const dbSenderName = buildSenderName()
         const res = await addParagraphComment(story.slug, chapter.number, activeParaIndex, dbSenderName, '||DISCORD_REACTION||', stickerId)
         if (!res.success) { 
           setParaComments(previousComments)
@@ -703,6 +725,7 @@ export function ChapterReader({
           const list = await getParagraphComments(story.slug, chapter.number, activeParaIndex)
           setParaComments(list)
           loadCommentCounts() 
+          refreshGuestId()
         }
       }
     } catch (err) { 
@@ -738,6 +761,7 @@ export function ChapterReader({
         const list = await getParagraphComments(story.slug, chapter.number, activeParaIndex)
         setParaComments(list); loadCommentCounts(); loadChapterComments()
       }
+      else alert("Lỗi: " + res.error)
     } finally { setIsSending(false) }
   }
 
@@ -765,9 +789,9 @@ export function ChapterReader({
   }, [paraComments])
 
   const userReactions = useMemo(() => {
-    if (!isSignedIn || !user) return []
-    return paraComments.filter(comm => (comm.sender_name || '').split(' ||USER_ID||:')[1]?.split(' ||AVATAR_URL||:')[0] === user.id).map(comm => comm.reaction)
-  }, [paraComments, isSignedIn, user])
+    if (!myId) return []
+    return paraComments.filter(comm => (comm.sender_name || '').split(' ||USER_ID||:')[1]?.split(' ||AVATAR_URL||:')[0].trim() === myId).map(comm => comm.reaction)
+  }, [paraComments, myId])
 
   const chapterUserReactions = useMemo(() => {
     if (!isSignedIn || !user) return []
@@ -931,6 +955,13 @@ export function ChapterReader({
             )}>
               {chapter.title}
             </h1>
+            <ChapterStats
+              key={`${story.slug}-${chapter.number}`}
+              storySlug={story.slug}
+              chapterNumber={chapter.number}
+              initial={chapterStats}
+              accentClassName={isLam ? 'text-[#4F83B7]' : 'text-primary'}
+            />
           </header>
 
           <ReaderNav
@@ -1024,6 +1055,9 @@ export function ChapterReader({
               handleDeleteComment={handleDeleteComment}
               setEditingCommentId={setEditingCommentId}
               isSignedIn={!!isSignedIn}
+              myId={myId}
+              guestName={guestName}
+              setGuestName={changeGuestName}
               user={user}
               isAdmin={!!isAdmin}
               POPUP_THEME_MAPPING={POPUP_THEME_MAPPING}
@@ -1065,6 +1099,9 @@ export function ChapterReader({
             handleDeleteComment={handleDeleteComment}
             setEditingCommentId={setEditingCommentId}
             isSignedIn={!!isSignedIn}
+            myId={myId}
+            guestName={guestName}
+            setGuestName={changeGuestName}
             user={user}
             isAdmin={!!isAdmin}
             POPUP_THEME_MAPPING={POPUP_THEME_MAPPING}

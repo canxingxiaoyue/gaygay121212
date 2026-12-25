@@ -126,7 +126,7 @@ export function ChatBoard() {
   const renderMessage = (m: ChatMessage, small = false) => (
     <article className="flex gap-2 text-left">
       {m.avatar ? (
-        <img src={m.avatar} alt="" className={cn('shrink-0 rounded-full object-cover', small ? 'size-6' : 'size-8')} />
+        <img loading="lazy" decoding="async" src={m.avatar} alt="" className={cn('shrink-0 rounded-full object-cover', small ? 'size-6' : 'size-8')} />
       ) : (
         <span className={cn('flex shrink-0 items-center justify-center rounded-full bg-[#dceef2] dark:bg-[#1D2D55] text-xs font-bold text-[#3A6EA5] dark:text-[#8FC8F5]', small ? 'size-6' : 'size-8')}>
           {m.name.charAt(0).toUpperCase()}

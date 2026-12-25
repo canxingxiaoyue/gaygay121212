@@ -185,7 +185,7 @@ export function NotificationBell() {
                               className="flex gap-3 flex-1"
                             >
                               {notif.sender_avatar ? (
-                                <img src={notif.sender_avatar} alt="Avatar" className="size-9 rounded-full object-cover shrink-0 border" />
+                                <img loading="lazy" decoding="async" src={notif.sender_avatar} alt="Avatar" className="size-9 rounded-full object-cover shrink-0 border" />
                               ) : (
                                 <div className="size-9 rounded-full bg-stone-100 dark:bg-[#1D2D55] flex items-center justify-center font-bold text-stone-500 shrink-0 text-xs">
                                   {safeName.charAt(0).toUpperCase()}

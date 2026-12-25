@@ -1,12 +1,14 @@
 'use server'
 
 import { sql } from '@vercel/postgres'
+import { removeChapterStats } from '@/lib/chapter-stats'
 import { auth } from '@clerk/nextjs/server'
 import fs from 'fs/promises'
 import path from 'path'
 import { put } from '@vercel/blob' 
 import { unstable_cache, updateTag } from 'next/cache'
 import { coverUrl } from '@/lib/cover'
+import { getIpKey, hitLimit } from '@/lib/rate-limit'
 import { Story } from '@/lib/stories'
 const STORIES: Story[] = []
 
@@ -405,6 +407,10 @@ async function deleteStory_impl(storySlug: string) {
       } catch (_) {}
     }
     await sql`DELETE FROM notifications WHERE story_slug = ${storySlug}`
+    try {
+      await sql`DELETE FROM chapter_views WHERE story_slug = ${storySlug}`
+      await sql`DELETE FROM chapter_star_votes WHERE story_slug = ${storySlug}`
+    } catch (_) {}
     await sql`DELETE FROM stories WHERE slug = ${storySlug}`
 
     return { success: true }
@@ -624,22 +630,41 @@ export async function uploadImage(formData: FormData) {
 // ACTION: UPLOAD ẢNH BÌNH LUẬN
 export async function uploadCommentImage(formData: FormData) {
   const { userId } = await auth()
-  if (!userId) return { success: false, error: 'Bạn cần đăng nhập để tải ảnh!' }
 
   try {
     const file = formData.get('file') as File
-    if (!file) return { success: false, error: 'Không tìm thấy file ảnh!' }
+    if (!file || typeof file === 'string') return { success: false, error: 'Không tìm thấy file ảnh!' }
+    if (file.size > 3 * 1024 * 1024) return { success: false, error: 'Ảnh đính kèm bình luận tối đa 3MB!' }
+
+    // Kiểm tra nội dung file thật, không tin tên file hay loại do trình duyệt khai
+    const head = Buffer.from(await file.slice(0, 12).arrayBuffer()).toString('hex')
+    const type = head.startsWith('ffd8ff') ? 'jpeg'
+      : head.startsWith('89504e47') ? 'png'
+      : head.startsWith('47494638') ? 'gif'
+      : head.startsWith('52494646') && head.slice(16) === '57454250' ? 'webp'
+      : null
+    if (!type) return { success: false, error: 'Chỉ nhận ảnh JPG, PNG, GIF hoặc WEBP!' }
+
+    // Khách: mỗi IP tối đa 3 ảnh / phút và 20 ảnh / ngày
+    if (!userId) {
+      const ip = await getIpKey()
+      if (!(await hitLimit(`upload-min:${ip}`, 3, 60)) || !(await hitLimit(`upload-day:${ip}`, 20, 86400))) {
+        return { success: false, error: 'Bạn gửi nhiều ảnh quá, thử lại sau nhé!' }
+      }
+    }
 
     if (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID) {
-      const blob = await put(`comment-images/${Date.now()}-${file.name.replace(/\s+/g, '-')}`, file, {
+      const blob = await put(`comment-images/${Date.now()}.${type}`, file, {
         access: 'public',
+        addRandomSuffix: true,
+        contentType: `image/${type}`,
       })
       return { success: true, url: blob.url }
     }
 
     const bytes = await file.arrayBuffer()
     const buffer = Buffer.from(bytes)
-    const mimeType = file.type || 'image/jpeg'
+    const mimeType = `image/${type}`
     const base64String = `data:${mimeType};base64,${buffer.toString('base64')}`
 
     return { success: true, url: base64String }
@@ -864,6 +889,7 @@ async function deleteChapter_impl(storySlug: string, chapterNum: number) {
       SET chapter_number = (chapter_number * -1)
       WHERE story_slug = ${storySlug} AND chapter_number < 0
     `
+    await removeChapterStats(storySlug, [chapterNum])
 
     const dbStoryResult = await sql`SELECT chapter_count FROM stories WHERE slug = ${storySlug} LIMIT 1`
     
@@ -1052,6 +1078,8 @@ async function bulkDeleteChapters_impl(storySlug: string, chapterNums: number[])
         WHERE story_slug = ${storySlug} AND chapter_number = ${targetOldNum}
       `
     }
+
+    await removeChapterStats(storySlug, safeChapterNums)
 
     const newTotalCount = remaining.rows.length
     const dbStoryResult = await sql`SELECT slug FROM stories WHERE slug = ${storySlug} LIMIT 1`
