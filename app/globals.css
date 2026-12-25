@@ -153,7 +153,7 @@
    (background-size: cover) và xoá .gx-decor.
    ========================================================================== */
 html.dark {
-  background: linear-gradient(180deg, #080F28 0%, #111B3A 50%, #1D2D55 80%, #080F28 100%) fixed #080F28;
+  background: linear-gradient(180deg, #080F28 0%, #111B3A 50%, #1D2D55 80%, #080F28 100%) #080F28;
 }
 .galaxy-bg { display: none; }
 .dark .galaxy-bg {
@@ -1204,3 +1204,21 @@ html:has(.kn-board .kn-pill:hover) #anaxa-cursor::after {
 /* nơ và nét viền mèo rõ hơn trên nền tối */
 .dark .cb-bow g { fill: #a8d3e8; stroke: #5f95c2; }
 .dark .cb-book svg [fill='#fffdfa'] { stroke: #78aed2; stroke-width: 3; }
+
+/* ---------- Tối ưu tốc độ cho chế độ Tối ----------
+   Làm mờ kính (backdrop-filter) + nền chuyển động bắt máy vẽ lại liên tục nên bị giật. */
+.dark .mn-panel,
+.dark [data-slot='card'],
+.dark [class*='backdrop-blur'] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* bỏ làm mờ thì tăng độ đặc của nền để chữ vẫn rõ */
+.dark header.sticky { background-color: rgb(8 15 40 / 0.96); } /* chỉ thanh menu, không đụng tiêu đề chương */
+.dark [data-slot='card'] { background-color: rgb(23 38 74 / 0.94); }
+/* nền đêm đứng yên, nằm trên một lớp riêng nên cuộn trang không phải vẽ lại */
+.dark .galaxy-bg { transform: translateZ(0); contain: strict; }
+.gx-stars-b,
+.gx-clouds { animation: none; }
+.gx-stars-a,
+.gx-stars-b { will-change: auto; }

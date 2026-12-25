@@ -64,13 +64,16 @@ export default async function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               
               {/* ---------------- CỘT TRÁI (8/12): NỘI DUNG CHÍNH ---------------- */}
-              <div className="min-w-0 lg:col-span-8 flex flex-col gap-8">
+              {/* Điện thoại: "contents" để xếp lại thứ tự bằng order-*; máy tính vẫn 2 cột */}
+              <div className="contents min-w-0 lg:col-span-8 lg:flex lg:flex-col lg:gap-8">
                 
                 {/* BẢNG LƯU Ý – BLUE KAWAII NOTEBOOK (components/notice-board.tsx) */}
-                <NoticeBoard />
+                <div className="order-1 min-w-0">
+                  <NoticeBoard />
+                </div>
 
                 {/* KHU VỰC TRUYỆN MỚI CẬP NHẬT */}
-                <div id="main-content" className="scroll-mt-24">
+                <div id="main-content" className="order-3 min-w-0 scroll-mt-24">
                   <div className="flex items-center justify-between pb-3 mb-5 border-b border-[#cbebf0] dark:border-border">
                     <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2c3e66] dark:text-foreground">
                       Mới cập nhật
@@ -83,14 +86,16 @@ export default async function HomePage() {
               </div>
 
               {/* ---------------- CỘT PHẢI (4/12): SIDEBAR TIỆN ÍCH ---------------- */}
-              <aside className="min-w-0 lg:col-span-4 flex flex-col gap-6 md:grid md:grid-cols-2 lg:flex">
+              <aside className="contents min-w-0 lg:col-span-4 lg:flex lg:flex-col lg:gap-6">
                 
                 {/* WIDGET 1: LỜI NHẮN CHO CHỦ NHÀ (components/chat-board.tsx) */}
-                <ChatBoard />
+                <div className="order-2 min-w-0">
+                  <ChatBoard />
+                </div>
 
                 {/* WIDGET 2: TRUYỆN ĐƯỢC ĐỌC NHIỀU NHẤT */}
                 <div 
-                  className="mn-panel relative overflow-hidden rounded-[24px] shadow-sm p-6 sm:p-7 flex flex-col text-[#4a5a85] dark:text-[#E5EEFF] border border-[#cbebf0]/70"
+                  className="order-4 mn-panel relative overflow-hidden rounded-[24px] shadow-sm p-6 sm:p-7 flex flex-col text-[#4a5a85] dark:text-[#E5EEFF] border border-[#cbebf0]/70"
                   style={{
                     backgroundImage: "url('https://i.postimg.cc/Sx9skCSj/Our-Little-Star-Olivia.png')",
                     backgroundPosition: "center",

@@ -52,10 +52,10 @@ export function ChatBoard() {
     }
   }, [])
 
-  // Tải lại mỗi 15 giây, chỉ khi đang mở tab
+  // Tải lại mỗi 30 giây, chỉ khi đang mở tab
   useEffect(() => {
     load()
-    const timer = setInterval(() => !document.hidden && load(), 15000)
+    const timer = setInterval(() => !document.hidden && load(), 30000)
     return () => clearInterval(timer)
   }, [load, user?.id])
 
@@ -185,7 +185,7 @@ export function ChatBoard() {
           const el = e.currentTarget
           stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60
         }}
-        className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-2"
+        className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-2"
       >
         {messages === null ? (
           <p className="pt-10 text-center text-xs italic text-[#687c8b] dark:text-[#A8B8D6]">

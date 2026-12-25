@@ -50,7 +50,7 @@ export const THEME_MAPPING: Record<string, {
     activeSelection: "bg-[#A9794F] border-[#A9794F] text-white hover:bg-[#8B5E3C] hover:border-[#8B5E3C] hover:text-white dark:bg-[#A9794F] dark:border-[#A9794F] dark:hover:bg-[#8B5E3C] dark:hover:border-[#8B5E3C]"
   },
   dark: {
-    name: "🌙 Mèo Đêm Sao",
+    name: "🌙 Mèo Đêm",
     container: "bg-[#141D38] border-[#2F3F66] shadow-[inset_0_1px_0_rgba(143,158,220,0.08)]",
     sidebar: "bg-[#121A33] border-[#2F3F66]",
     title: "text-[#A4DDF3]",

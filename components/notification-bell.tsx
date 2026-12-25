@@ -21,7 +21,8 @@ export function NotificationBell() {
 
   useEffect(() => {
     fetchNotifs()
-    const interval = setInterval(fetchNotifs, 15000)
+    // chỉ hỏi máy chủ khi tab đang mở
+    const interval = setInterval(() => !document.hidden && fetchNotifs(), 60000)
     return () => clearInterval(interval)
   }, [isSignedIn, user])
 
